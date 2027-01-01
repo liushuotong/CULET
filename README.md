@@ -1,6 +1,6 @@
 # CULET
 
-[中文说明](README.zh-CN.md) · [Command reference](docs/CLI.md) · [Source changes](docs/CHANGES.md) · [Benchmarks](benchmarks/README.md)
+[Command reference](docs/CLI.md) · [Source changes](docs/CHANGES.md) · [Benchmarks](benchmarks/README.md)
 
 CULET is an experimental version of [DIAMOND 2.2.8](https://github.com/bbuchfink/diamond/tree/v2.2.8) for protein sequence search. We are exploring how to reduce repeated work on CPUs and how to find distant homologs that a standard search may miss.
 
