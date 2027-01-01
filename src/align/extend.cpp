@@ -37,6 +37,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "search/hit_buffer.h"
 #include "load_hits.h"
 #include "culet/seed_span.h"
+#include "culet/linked_hits.h"
 #include "def.h"
 #include "util/memory/mem_profile.h"
 
@@ -295,13 +296,14 @@ vector<Match> extend(
 {
 	const unsigned UNIFIED_TARGET_LEN = 50;
 	if (config.log_query || (flag_any(flags, DP::Flags::PARALLEL) && !config.swipe_all))
-		*log_stream << "Query=" << query.title << " Hits=" << (l.deferred ? l.deferred->hits : l.seed_hits.data_size()) << endl;
+		*log_stream << "Query=" << query.title << " Hits=" << (l.deferred ? l.deferred->hits : l.linked ? l.linked->hits() : l.seed_hits.data_size()) << endl;
 
 	const unsigned query_len = (unsigned)query.sequence.front().length();
 	const size_t target_count = l.target_block_ids.size();
 	if (cfg.extension_mode == Mode::NONE) { std::sort(l.target_scores.begin(), l.target_scores.end()); return seed_only_matches(query, cfg, l); }
 	const int64_t chunk_size = ranking_chunk_size(target_count, cfg.target->seqs().letters(), cfg.max_target_seqs);
 	vector<TargetScore>::const_iterator i0 = l.target_scores.cbegin(), i1 = i0 + std::min((ptrdiff_t)chunk_size, l.target_scores.cend() - i0);
+	if (l.linked) l.linked->ensure(l.target_scores,i1-l.target_scores.cbegin());
 
 	if (config.toppercent.blank() && config.min_bit_score == 0.0 && (i1 - i0) < cfg.max_target_seqs && (config.ext_chunk_size == 0 || config.lin_stage1_query))
 #ifdef EVAL_TARGET
@@ -333,7 +335,14 @@ vector<Match> extend(
 			const int64_t current_chunk_size = i1 - i0;
 			const bool multi_chunk = current_chunk_size < (int64_t)l.target_scores.size();
 
-			if (l.deferred) {
+			if (l.linked) {
+				seed_hits_chunk.clear();
+				target_block_ids_chunk.clear();
+				for (auto i=i0;i<i1;++i) {
+					target_block_ids_chunk.push_back(l.target_block_ids[i->target]);
+					l.linked->append(i->target,seed_hits_chunk);
+				}
+			} else if (l.deferred) {
 				// Keep the unsorted, single-batch path in target order, even
 				// if i1 grew past the original chunk during lookahead.
 				auto& row=*l.deferred;
@@ -362,9 +371,9 @@ vector<Match> extend(
 
 			TargetList v = extend_chunk(
 				query,
-				(multi_chunk || l.deferred) ? seed_hits_chunk.begin() : l.seed_hits.begin(),
-				(multi_chunk || l.deferred) ? seed_hits_chunk.end() : l.seed_hits.end(),
-				(multi_chunk || l.deferred) ? target_block_ids_chunk.cbegin() : l.target_block_ids.cbegin(),
+				(multi_chunk || l.deferred || l.linked) ? seed_hits_chunk.begin() : l.seed_hits.begin(),
+				(multi_chunk || l.deferred || l.linked) ? seed_hits_chunk.end() : l.seed_hits.end(),
+				(multi_chunk || l.deferred || l.linked) ? target_block_ids_chunk.cbegin() : l.target_block_ids.cbegin(),
 				cfg,
 				stat,
 				flags,
@@ -380,6 +389,7 @@ vector<Match> extend(
 
 			i0 = i1;
 			i1 += std::min((ptrdiff_t)chunk_size, l.target_scores.cend() - i1);
+			if (l.linked) l.linked->ensure(l.target_scores,i1-l.target_scores.cbegin());
 			previous_tail_score = tail_score;
 			if (new_hits)
 				tail_score = (i1 - 1)->score;
@@ -415,6 +425,7 @@ vector<Match> extend(BlockId query_id, Search::Hit* begin, Search::Hit* end, con
 		query.sequence.front().length() <= int(culet::seed_span::limit);
 	SeedHitList l;
 	culet::anchors::Row row;
+	culet::anchors::Linked linked;
 	const auto* directory=cfg.seed_hit_buf ? cfg.seed_hit_buf->directory() : nullptr;
 	if (directory) {
 		directory->lookup(query_id,row);
@@ -425,6 +436,9 @@ vector<Match> extend(BlockId query_id, Search::Hit* begin, Search::Hit* end, con
 			l.target_block_ids.push_back(row.target(i));
 			l.target_scores.push_back({uint32_t(i),row.maximum(i)});
 		}
+	} else if (culet::architecture::linked() && begin &&
+		linked.prepare(cfg,begin,end,ranking_chunk_size(end-begin,cfg.target->seqs().letters(),cfg.max_target_seqs),l)) {
+		l.linked=&linked;
 	} else l = load_hits(begin, end, cfg.target->seqs(), &cfg.target_positions, restore_order);
 	stat.inc(Statistics::TARGET_HITS0, l.target_block_ids.size());
 	stat.inc(Statistics::TIME_LOAD_HIT_TARGETS, timer.microseconds());
@@ -444,7 +458,7 @@ vector<Match> extend(BlockId query_id, Search::Hit* begin, Search::Hit* end, con
 	}
 	const int64_t chunk_size = ranking_chunk_size(target_count, cfg.target->seqs().letters(), cfg.max_target_seqs);
 
-	if (chunk_size < target_count || config.global_ranking_targets > 0) {
+	if (!l.linked && (chunk_size < target_count || config.global_ranking_targets > 0)) {
 		timer.go("Sorting targets by score");
 		culet::rank_targets(l.target_scores);
 		stat.inc(Statistics::TIME_SORT_TARGETS_BY_SCORE, timer.microseconds());

@@ -36,7 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "dp/long_profile/score_profile.h"
 
 struct SequenceSet;
-namespace culet { namespace anchors { struct Row; } }
+namespace culet { namespace anchors { struct Row; class Linked; } }
 
 namespace Search {
 
@@ -170,6 +170,7 @@ struct SeedHitList {
 	std::vector<uint32_t> target_block_ids;
 	std::vector<TargetScore> target_scores;
 	culet::anchors::Row* deferred = nullptr;
+	culet::anchors::Linked* linked = nullptr;
 };
 
 void culling(TargetList& targets, bool sort_only, const Search::Config& cfg);

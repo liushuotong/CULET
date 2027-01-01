@@ -68,6 +68,7 @@ struct Scope {
     Scope(const DP::Params& p, bool second, bool ordinary) {
 #ifdef STRICT_BAND
         if (!requested() || !ordinary || config.command != Config::blastp
+            || (!second && architecture::second() && !std::getenv("CULET_DP_BOUNDS"))
             || p.flags != DP::Flags::NONE || p.reverse_targets || p.frame.index() != 0
             || align_mode.query_translated || p.query.empty() || !p.composition_bias
             || config.cbs_matrix_scale != 1 || !config.matrix_file.empty()

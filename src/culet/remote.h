@@ -34,6 +34,23 @@ struct Projection { unsigned a,b,c; };
 constexpr Projection projections[] = {{1,2,3},{1,3,4},{2,5,6}};
 constexpr unsigned word_count=16*16*16*16;
 
+// The first two projections share the window, anchor and X-drop start.
+// They differ only at offset 2 vs 4. Check the OTHER complete word's
+// original cap before coalescing. A rejected word has no ownership.
+struct Ownership {
+    const U32* other=nullptr;
+    size_t cap=0;
+    bool first=false;
+    unsigned copies(const uint8_t* a,const uint8_t* b) const noexcept {
+        if (!other) return 1;
+        const unsigned offset=first?4:2;
+        if (a[offset]>=20 || b[offset]>=20 || map16[a[offset]]!=map16[b[offset]]) return 1;
+        const unsigned key=16*map16[b[0]] + map16[b[first?3:2]]
+            + parts*(16*map16[b[1]]+map16[b[first?4:3]]);
+        return other[key]>cap ? 1u : (first?2u:0u);
+    }
+};
+
 // Private 32-byte gaps prevent comparisons across sequence ends. Query
 // and reference have distinct fillers so that padding cannot match.
 struct Block {
@@ -274,7 +291,7 @@ inline std::vector<U32> frequencies(const Block& target,Projection shape,unsigne
 
 inline void stream(Search::Config& cfg,const Block& query,const Block& target,
                    Projection shape,const std::vector<U32>& freq,
-                   size_t cap,Compare compare,size_t first,size_t last,bool pack) {
+                   size_t cap,Compare compare,size_t first,size_t last,bool pack,Ownership owner={}) {
     const auto* matrix=score_matrix.matrix8();
     const auto& stop=cfg.search_pool.stop();
     const size_t lanes=config.threads_, words=freq.size();
@@ -377,12 +394,18 @@ inline void stream(Search::Config& cfg,const Block& query,const Block& target,
                     const unsigned n=std::min(tile,range.end-i);
                     const unsigned count=test(target.window(b),k,i,n,hits);
                     for (unsigned j=0;j<count;++j) {
-                        const U32 a=position[i+hits[j]], qid=query.locate(a);
+                        const U32 a=position[i+hits[j]];
+                        const unsigned copies=owner.copies(query.ptr(a),target.ptr(b));
+                        if (!copies) continue;
                         const int s=score(query.ptr(a)+shape.a,target.ptr(b)+shape.a,matrix,config.raw_ungapped_xdrop);
                         if (s<min_score) continue;
-                        const U32 tid=target.locate(b);
+                        const U32 tid=target.locate(b), qid=query.locate(a);
                         out.new_query(qid,a-query.start[qid]+shape.a);
                         out.write(qid,PackedLoc(b-32ull*tid+shape.a),uint16_t(s),tid);
+                        if (copies==2) {
+                            architecture::add(architecture::shared_scores);
+                            out.write(qid,PackedLoc(b-32ull*tid+shape.a),uint16_t(s),tid);
+                        }
                     }
                 }
             });
@@ -506,16 +529,28 @@ inline void search(Search::Config& cfg) {
     Index qi(query), ti(target);
     const auto* matrix=score_matrix.matrix8();
     const auto& stop=cfg.search_pool.stop();
+    const bool share=architecture::second() && culet::enabled() &&
+        config.command==Config::blastp && !config.no_reorder && !config.frame_shift;
+    std::array<std::vector<U32>,2> counts;
+    if (share) {
+        for (unsigned s=0;s<2;++s) counts[s]=frequencies(target,projections[s],word_count);
+    }
     // Ignore very frequent target words (>32 times uniform expectation),
     // keeping the floor high enough for small libraries.
-    for (const Projection shape:projections) {
+    for (size_t sid=0;sid<std::size(projections);++sid) {
+        const Projection shape=projections[sid];
         const size_t cap=std::max<size_t>(64,target.input.letters()/(word_count/32));
+        const Ownership owner{share && sid<2 ? counts[1-sid].data() : nullptr,cap,sid==0};
         TaskTimer timer;
         if (query.input.letters() * sizeof(Window) <= (32u<<20) &&
                 target.input.letters()>4*query.input.letters()) {
             timer.go("Streaming target protein seeds");
-            const auto freq=frequencies(target,shape,word_count);
-            stream(cfg,query,target,shape,freq,cap,compare,0,query.input.size(),false);
+            if (share && sid<2)
+                stream(cfg,query,target,shape,counts[sid],cap,compare,0,query.input.size(),false,owner);
+            else {
+                const auto freq=frequencies(target,shape,word_count);
+                stream(cfg,query,target,shape,freq,cap,compare,0,query.input.size(),false);
+            }
             timer.finish();
             continue;
         }
@@ -571,11 +606,17 @@ inline void search(Search::Config& cfg) {
                             const U32 qid=query.locate(a);
                             for (unsigned h=0;h<count;++h) {
                                 const U32 b=t.loc[i+hits[h]];
+                                const unsigned copies=owner.copies(query.ptr(a),target.ptr(b));
+                                if (!copies) continue;
                                 const int s=score(query.ptr(a)+shape.a,target.ptr(b)+shape.a,matrix,config.raw_ungapped_xdrop);
                                 if (s<min_score) continue;
                                 const U32 tid=target.locate(b);
                                 out.new_query(qid,a-query.start[qid]+shape.a);
                                 out.write(qid,PackedLoc(b-32ull*tid+shape.a),uint16_t(s),tid);
+                                if (copies==2) {
+                                    architecture::add(architecture::shared_scores);
+                                    out.write(qid,PackedLoc(b-32ull*tid+shape.a),uint16_t(s),tid);
+                                }
                             }
                         }
                     }
