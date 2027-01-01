@@ -20,6 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <array>
 #include "target.h"
 #include "dp/dp.h"
+#include "culet/dp_bounds.h"
 #include "output/output_format.h"
 #include "util/util.h"
 #include "def.h"
@@ -140,6 +141,19 @@ vector<Match> align(TargetList& targets, const int64_t previous_matches, const Q
 				cfg.thread_pool.get(),
 				&pool
 			};
+			culet::dp_bounds::Scope bounds(params, true, first_round == HspValues::NONE &&
+				(cfg.extension_mode == Mode::BANDED_FAST || cfg.extension_mode == Mode::BANDED_SLOW));
+			if (bounds.owner) {
+				// The result index assigned before sorting the DP targets is
+				// stable. Keep the first-round HSPs read-only through dispatch.
+				size_t idx = size_t(matches_begin);
+				for (auto i = it; i < it + step_size; ++i) {
+					if (i->done) continue;
+					if (i->hsp[frame].size() == 1)
+						bounds.remember(idx, i->hsp[frame].front());
+					++idx;
+				}
+			}
 			list<Hsp> hsp = DP::BandedSwipe::swipe(dp_targets[frame], params);
 			while (!hsp.empty())
 				r[hsp.front().swipe_target].add_hit(hsp, hsp.begin());

@@ -23,6 +23,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <numeric>
 #include "target.h"
 #include "dp/dp.h"
+#include "culet/dp_bounds.h"
 #include "util/geo/interval.h"
 #include "def.h"
 #include "util/geo/geo.h"
@@ -219,6 +220,8 @@ TargetList align(vector<WorkTarget>& targets, const Query& query, DP::Flags flag
 			&tp,
 			&pool
 		};
+		const culet::dp_bounds::Scope bounds(params, false,
+			mode == Mode::BANDED_FAST || mode == Mode::BANDED_SLOW);
 		list<Hsp> hsp = DP::BandedSwipe::swipe(dp_targets[frame], params);
 		while (!hsp.empty())
 			r[hsp.front().swipe_target].add_hit(hsp, hsp.begin());

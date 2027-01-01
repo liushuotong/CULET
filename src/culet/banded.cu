@@ -8,6 +8,8 @@
 #include <atomic>
 #include <condition_variable>
 #include <cstdio>
+#include <cstring>
+#include <cstdlib>
 #include <mutex>
 #include <thread>
 #include <vector>
@@ -117,8 +119,22 @@ __global__ void align_bands(const Task* jobs, const int8_t* letters,
             }
             top = better(top, Peak{h,i,j});
         }
-        if constexpr (Threads == 32) __syncwarp();
-        else __syncthreads();
+        // The caller always recomputes saturated jobs at wider precision,
+        // never consumes their endpoint or trace. Vote uniformly across
+        // the complete block; there must be no divergent early return.
+        if ((s&31)==31) {
+            const bool saturated=Threads==32
+                ? __any_sync(0xffffffffu,top.score==task.cap)
+                : __syncthreads_or(top.score==task.cap);
+            if (saturated) {
+                if (!lane) results[task.result]=Result{task.cap,0,0,0};
+                return;
+            }
+            if constexpr (Threads==32) __syncwarp();
+        } else {
+            if constexpr (Threads==32) __syncwarp();
+            else __syncthreads();
+        }
     }
     for (int delta = 16; delta; delta >>= 1) {
         Peak other{__shfl_down_sync(0xffffffffu,top.score,delta),
@@ -164,6 +180,8 @@ struct Request {
 class Device {
     cudaStream_t stream = nullptr;
     Buffer<int8_t> text, matrix;
+    std::array<int8_t,1024> resident{};
+    bool uploaded = false;
     Buffer<Task> jobs;
     Buffer<Result> values;
     Buffer<uint8_t> trace, paths;
@@ -209,7 +227,9 @@ public:
         auto receive = [&](void* dst,const void* src,size_t bytes) {
             return cudaMemcpyAsync(dst,src,bytes,cudaMemcpyDeviceToHost,stream) == cudaSuccess;
         };
-        bool ok = send(matrix.ptr,head->batch->substitution,1024)
+        const auto* model=head->batch->substitution;
+        const bool refresh=!uploaded || std::memcmp(model,resident.data(),resident.size())!=0;
+        bool ok = (!refresh || send(matrix.ptr,model,resident.size()))
             && send(text.ptr,input.data(),input.size())
             && send(jobs.ptr,packed.data(),packed.size()*sizeof(Task));
         if (ok && path_size)
@@ -228,7 +248,14 @@ public:
         }
         ok = ok && receive(output.data(),values.ptr,output.size()*sizeof(Result));
         if (ok && path_size) ok = receive(operations.data(),paths.ptr,path_size);
-        if (cudaStreamSynchronize(stream) != cudaSuccess || !ok) return false;
+        if (cudaStreamSynchronize(stream) != cudaSuccess || !ok) {
+            uploaded=false;
+            return false;
+        }
+        if (refresh) {
+            std::memcpy(resident.data(),model,resident.size());
+            uploaded=true;
+        }
         size_t oi = 0, pi = 0;
         for (auto* r = head; r; r = r->next) {
             auto& batch = *r->batch;

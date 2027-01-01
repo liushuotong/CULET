@@ -34,6 +34,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "util/util.h"
 #include "global_ranking/global_ranking.h"
 #include "search/hit.h"
+#include "search/hit_buffer.h"
 #include "load_hits.h"
 #include "culet/seed_span.h"
 #include "def.h"
@@ -294,7 +295,7 @@ vector<Match> extend(
 {
 	const unsigned UNIFIED_TARGET_LEN = 50;
 	if (config.log_query || (flag_any(flags, DP::Flags::PARALLEL) && !config.swipe_all))
-		*log_stream << "Query=" << query.title << " Hits=" << l.seed_hits.data_size() << endl;
+		*log_stream << "Query=" << query.title << " Hits=" << (l.deferred ? l.deferred->hits : l.seed_hits.data_size()) << endl;
 
 	const unsigned query_len = (unsigned)query.sequence.front().length();
 	const size_t target_count = l.target_block_ids.size();
@@ -332,7 +333,22 @@ vector<Match> extend(
 			const int64_t current_chunk_size = i1 - i0;
 			const bool multi_chunk = current_chunk_size < (int64_t)l.target_scores.size();
 
-			if (multi_chunk) {
+			if (l.deferred) {
+				// Keep the unsorted, single-batch path in target order, even
+				// if i1 grew past the original chunk during lookahead.
+				auto& row=*l.deferred;
+				seed_hits_chunk.clear();
+				target_block_ids_chunk.clear();
+				for (int64_t k=0;k<current_chunk_size;++k) {
+					const auto idx=multi_chunk ? (i0+k)->target : uint32_t(k);
+					cfg.seed_hit_buf->directory()->materialize(row,idx,query_len);
+					const int score=row.maximum(idx);
+					target_block_ids_chunk.push_back(l.target_block_ids[idx]);
+					seed_hits_chunk.next();
+					for (const auto& ji:row.points)
+						seed_hits_chunk.push_back({ji.second,ji.first,score,0});
+				}
+			} else if (multi_chunk) {
 				MEM_SCOPE("extend/chunk-buffers");
 				target_block_ids_chunk.clear();
 				seed_hits_chunk.clear();
@@ -346,9 +362,9 @@ vector<Match> extend(
 
 			TargetList v = extend_chunk(
 				query,
-				multi_chunk ? seed_hits_chunk.begin() : l.seed_hits.begin(),
-				multi_chunk ? seed_hits_chunk.end() : l.seed_hits.end(),
-				multi_chunk ? target_block_ids_chunk.cbegin() : l.target_block_ids.cbegin(),
+				(multi_chunk || l.deferred) ? seed_hits_chunk.begin() : l.seed_hits.begin(),
+				(multi_chunk || l.deferred) ? seed_hits_chunk.end() : l.seed_hits.end(),
+				(multi_chunk || l.deferred) ? target_block_ids_chunk.cbegin() : l.target_block_ids.cbegin(),
 				cfg,
 				stat,
 				flags,
@@ -397,7 +413,19 @@ vector<Match> extend(BlockId query_id, Search::Hit* begin, Search::Hit* end, con
 	timer.go("Loading seed hits");
 	const bool restore_order = culet::seed_span::enabled() &&
 		query.sequence.front().length() <= int(culet::seed_span::limit);
-	SeedHitList l = load_hits(begin, end, cfg.target->seqs(), &cfg.target_positions, restore_order);
+	SeedHitList l;
+	culet::anchors::Row row;
+	const auto* directory=cfg.seed_hit_buf ? cfg.seed_hit_buf->directory() : nullptr;
+	if (directory) {
+		directory->lookup(query_id,row);
+		l.deferred=&row;
+		l.target_block_ids.reserve(row.size());
+		l.target_scores.reserve(row.size());
+		for (size_t i=0;i<row.size();++i) {
+			l.target_block_ids.push_back(row.target(i));
+			l.target_scores.push_back({uint32_t(i),row.maximum(i)});
+		}
+	} else l = load_hits(begin, end, cfg.target->seqs(), &cfg.target_positions, restore_order);
 	stat.inc(Statistics::TARGET_HITS0, l.target_block_ids.size());
 	stat.inc(Statistics::TIME_LOAD_HIT_TARGETS, timer.microseconds());
 	timer.finish();

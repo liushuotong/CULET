@@ -14,6 +14,7 @@
 #include <stdexcept>
 #include "banded_matrix.h"
 #include "target_iterator.h"
+#include "culet/dp_envelope.h"
 #include "util/data_structures/range_partition.h"
 
 namespace DP::BandedSwipe::DISPATCH_ARCH::Score16 {
@@ -262,17 +263,27 @@ inline bool eligible(const Targets16& t, const Params& p, int base) {
 
 static NO_INLINE void run(const Targets16& t, const Sequence& query, const Bias& correction,
         const Parts& parts, Matrix<Vec>& matrix, int origin, Vec open, Vec extend,
-        Result& result, Audit* stats) {
+        Result& result, Audit* stats, culet::dp_bounds::Frontier* bounds) {
     const int band = matrix.band(), qlen = query.length();
     const int unmasked = parts.begin(parts.count()-1);
     Panel panel(t);
-    const Word stop = _mm256_load_si256(reinterpret_cast<const Word*>(panel.end));
+    Word stop = _mm256_load_si256(reinterpret_cast<const Word*>(panel.end));
     const Costs cost{open.data_,extend.data_};
     const Vec* bias = correction.data.data();
     Vec* const h = matrix.score_.begin();
     Vec* const e = matrix.hgap_.begin();
     Profiles prof;
     Winners win;
+    const auto retire = [&](int done, Word peak) {
+        if (!bounds || !bounds->due(done)) return false;
+        alignas(32) int16_t best[16], last[16];
+        _mm256_store_si256(reinterpret_cast<Word*>(best), win.best);
+        _mm256_store_si256(reinterpret_cast<Word*>(last), peak);
+        const bool finished = bounds->freeze(done, best, last,
+            [&](int k, int a) { return extract_channel(h[k], a); }, panel.end);
+        stop = _mm256_load_si256(reinterpret_cast<const Word*>(panel.end));
+        return finished;
+    };
     constexpr int direct_limit = 22;
     for (int j=0; j<panel.last;) {
         const int base = origin+j;
@@ -296,6 +307,7 @@ static NO_INLINE void run(const Targets16& t, const Sequence& query, const Bias&
             }
             win.submit(left.peak,j,stop);
             ++j;
+            if (retire(j,left.peak)) break;
             continue;
         }
         prof.set<true>(panel.letters(j));
@@ -321,6 +333,7 @@ static NO_INLINE void run(const Targets16& t, const Sequence& query, const Bias&
         win.submit(left.peak,j,stop);
         win.submit(right.peak,j+1,stop);
         j+=2;
+        if (retire(j,right.peak)) break;
     }
     _mm256_store_si256(reinterpret_cast<Word*>(result.scores),win.best);
     _mm256_store_si256(reinterpret_cast<Word*>(result.columns),win.col);

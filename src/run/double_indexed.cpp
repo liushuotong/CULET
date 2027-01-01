@@ -205,6 +205,7 @@ static void run_ref_chunk(SequenceFile &db_file, const unsigned query_iteration,
 		else {	
 			EnumCfg enum_cfg{ nullptr, 0, 0, cfg.seed_encoding, nullptr, false, false, cfg.seed_complexity_cut, cfg.soft_masking, cfg.minimizer_window,
 				false, false, cfg.sketch_size, cfg.target_seed_hits.get() };
+			enum_cfg.catalog_reference = true;
 			cfg.target->hst() = SeedHistogram(*cfg.target, false, &no_filter, enum_cfg, cfg.seedp_bits);
 		}
 

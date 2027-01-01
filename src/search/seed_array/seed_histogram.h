@@ -22,6 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "flags.h"
 #include "basic/seed.h"
 #include "seed_routes.h"
+#include "culet/seed_catalog.h"
 
 using ShapeHistogram = std::vector<std::vector<size_t>>;
 
@@ -99,9 +100,19 @@ struct SeedHistogram
 	const culet::SeedRoutes* routes(const EnumCfg& cfg, const ShapeHistogram& hst,
 		SeedPartitionRange range, int bits) const;
 	void release_routes() { routes_.clear(); }
+	const culet::seeds::Catalog* catalog(const EnumCfg& cfg, const ShapeHistogram& hst, int bits) const {
+		if (!catalog_ || cfg.partition!=&p_ || bits!=catalog_->bits || cfg.shape_begin<0 ||
+			size_t(cfg.shape_begin)>=data_.size() || cfg.shape_end!=cfg.shape_begin+1 ||
+			&hst!=&data_[cfg.shape_begin] || cfg.soft_masking!=route_masking_ ||
+			cfg.skip || cfg.skip_seed_positions || cfg.minimizer_window || cfg.sketch_size ||
+			cfg.filter_masked_seeds || cfg.filter_low_complexity_seeds || cfg.mask_low_complexity_seeds ||
+			cfg.code!=SeedEncoding::SPACED_FACTOR) return nullptr;
+		return catalog_.get();
+	}
 
 private:
 
+	std::shared_ptr<const culet::seeds::Catalog> catalog_;
 	std::vector<culet::SeedRoutes> routes_;
 	MaskingAlgo route_masking_ = MaskingAlgo::NONE;
 	std::vector<uint32_t> p_;

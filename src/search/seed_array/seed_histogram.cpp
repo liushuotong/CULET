@@ -125,6 +125,46 @@ SeedHistogram::SeedHistogram(Block& seqs, bool serial, const Filter* filter, Enu
 
 	enum_cfg.partition = &p_;
 	if constexpr (std::is_same_v<Filter, NoFilter>) {
+		if (!serial && culet::seeds::eligible(seqs,enum_cfg,seedp_bits)) {
+			using Catalog=culet::seeds::Catalog;
+			route_masking_=enum_cfg.soft_masking;
+			enum_cfg.shape_begin=0;
+			enum_cfg.shape_end=shapes.count();
+			if (route_masking_!=MaskingAlgo::NONE) seqs.soft_mask(route_masking_);
+			culet::seeds::Identity identity(seqs,enum_cfg,seedp_bits);
+			if ((catalog_=identity.open(data_,seedp_bits))) {
+				if (route_masking_!=MaskingAlgo::NONE)
+					seqs.remove_soft_masking(std::max(shapes[0].length_,shapes[1].length_),false);
+				return;
+			}
+			struct Collect : Callback {
+				Collect(size_t lane,int bits,vector<ShapeHistogram>& h,vector<Catalog::Cell>& dst):
+					Callback(lane,bits,h),bits(bits),dst(dst) {}
+				bool operator()(PackedSeed seed,uint64_t pos,uint32_t id,size_t s) {
+					const auto part=seed_partition(seed,this->seedp_mask);
+					++this->ptr[s][part];
+					dst.push_back({uint32_t(seed_partition_offset(seed,bits)),uint32_t(pos),
+						uint32_t(s*seedp_count(bits)+part)});
+					return true;
+				}
+				const int bits;
+				vector<Catalog::Cell>& dst;
+			};
+			Catalog::PerLane lanes(p_.size()-1);
+			PtrVector<Collect> cb;
+			for (size_t i=0;i<lanes.size();++i) {
+				const auto& seq=seqs.seqs();
+				lanes[i].reserve(size_t(seq.position(p_[i+1],0)-seq.position(p_[i],0))*shapes.count());
+				cb.push_back(new Collect(i,seedp_bits,data_,lanes[i]));
+			}
+			enum_seeds(seqs,cb,filter,enum_cfg);
+			auto built=std::make_shared<Catalog>(seedp_bits);
+			built->build(data_,lanes);
+			identity.save(*built,data_);
+			*log_stream<<"CULET CSR: indexed "<<built->keys.size()<<" distinct partition keys"<<std::endl;
+			catalog_=std::move(built);
+			return;
+		}
 		if (!serial && can_route(enum_cfg, seedp_bits)) {
 			const size_t lane_bytes = route_bytes_per_side() / (p_.size() - 1);
 			if (lane_bytes >= 64) {

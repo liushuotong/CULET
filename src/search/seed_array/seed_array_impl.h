@@ -144,6 +144,30 @@ SeedArray<SeedLoc>::SeedArray(Block& seqs, const ShapeHistogram& hst, const Seed
 	for (SeedPartition i = range.begin(); i < range.end(); ++i)
 		begin_.push_back(begin_.back() + partition_size(hst, i));
 
+	if constexpr (std::is_same_v<Filter, NoFilter> && std::is_same_v<SeedLoc,PackedLoc>) {
+		if (const auto* catalog=seqs.hst().catalog(enum_cfg,hst,seedp_bits)) {
+			// Replay the same mask transitions as a cold enumeration, but do
+			// not encode all residues again. Decode to fresh mutable join input.
+			if (enum_cfg.soft_masking!=MaskingAlgo::NONE) seqs.soft_mask(enum_cfg.soft_masking);
+			std::atomic<unsigned> next{0};
+			culet::seed_workers().run(config.threads_,[&](size_t) {
+				for (;;) {
+					const unsigned i=next.fetch_add(1,std::memory_order_relaxed);
+					if (i>=range.size()) break;
+					const size_t n=size(i);
+					auto* dest=n ? begin(i) : nullptr;
+					if (!catalog->read(enum_cfg.shape_begin,range.begin()+i,n,
+						[&](size_t ordinal,uint32_t key,uint32_t position) {
+							if (position>=seqs.seqs().raw_len()) throw std::runtime_error("CULET CSR position outside reference");
+							dest[ordinal]=Entry(key,PackedLoc(position));
+						})) throw std::runtime_error("CULET CSR position count mismatch");
+				}
+			});
+			if (enum_cfg.soft_masking!=MaskingAlgo::NONE)
+				seqs.remove_soft_masking(shapes[enum_cfg.shape_begin].length_,enum_cfg.mask_seeds);
+			return;
+		}
+	}
 	PtrSet<SeedLoc> iterators(build_iterators(*this, hst, range));
 	const culet::SeedRoutes* routes = nullptr;
 	if constexpr (std::is_same_v<Filter, NoFilter>)

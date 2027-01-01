@@ -134,11 +134,13 @@ static void search_query_offset(const SeedLoc& q,
 		int expected[N], pending=0;
 		auto flush = [&](bool scalar) {
 			if (!pending) return;
-			if (scalar) {
+			const bool reused = reuse_window_scores(query_clipped.data(), subjects,
+				pending, window_clipped, window_left, scalar, UINT64_MAX, scores);
+			if (!reused && scalar) {
 				for (int j=0; j<pending; ++j)
 					scores[j] = ::ungapped_window(query_clipped.data(),subjects[j],window_clipped);
 			}
-			else {
+			else if (!reused) {
 				// Even a single survivor of a vector batch must stay in the
 				// saturating path. Pad with valid pointers, ignore extra lanes.
 				for (int j=pending; j<4; ++j) subjects[j]=subjects[0];
@@ -204,12 +206,14 @@ static void search_query_offset(const SeedLoc& q,
 		// Never compress the surviving lanes into a new batch. Fewer than
 		// four original lanes use unsaturated scalar scores; all other
 		// batches retain their original dispatch, lane count and layout.
-		if (dedup_first && n < 4) {
+		const bool reused = score_cutoff && reuse_window_scores(query_clipped.data(), subjects,
+			n, window_clipped, window_left, n < 4, keep, scores);
+		if (!reused && dedup_first && n < 4) {
 			for (int j = 0; j < n; ++j)
 				if (keep & (uint64_t(1) << j))
 					scores[j] = ::ungapped_window(query_clipped.data(), subjects[j], window_clipped);
 		}
-		else if (score_cutoff)
+		else if (!reused && score_cutoff)
 			DP::window_ungapped_best(query_clipped.data(), subjects, n, window_clipped, scores);
 
 #ifdef WITH_GLOBAL_RANKING

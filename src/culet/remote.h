@@ -8,12 +8,14 @@
 #include "stats/score_matrix.h"
 #include "culet/seed_span.h"
 #include "culet/bitmap.h"
+#include "culet/fingerprint_pairs.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <limits>
 #include <iterator>
 #include <memory>
+#include <new>
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 #include <immintrin.h>
 #define CULET_REMOTE_AVX2 1
@@ -150,6 +152,11 @@ inline int score(const uint8_t* q,const uint8_t* t,const int8_t* matrix,int drop
 
 struct alignas(32) Window { uint8_t residues[32]; };
 using Compare=unsigned (*)(const uint8_t*, const Window*, unsigned, unsigned*);
+using PairPanel=fingerprint::PairPanel;
+static_assert(tile==PairPanel::capacity && identities==9,"remote cover assumptions");
+inline std::array<unsigned,4> seed_offsets(Projection shape) {
+    return {left,left+shape.a,left+shape.b,left+shape.c};
+}
 // A 16-residue exact run ending at the third letter contains earlier
 // candidate starts. Suppress redundant interior seeds (heuristic).
 inline unsigned portable(const uint8_t* q,const Window* t,unsigned n,unsigned* matches) {
@@ -317,7 +324,45 @@ inline void stream(Search::Config& cfg,const Block& query,const Block& target,
             counts_by_key.flush();
         }
     }
+    // Streaming indexes query postings. The target frequency is still
+    // computed on the complete target block, before any query tiling.
+    std::vector<PairPanel> pair_panels;
+    std::vector<U32> pair_bases;
+    // The legacy bitmap tracer counts all visits before scanning. Keep its
+    // original dispatch while those counters are being collected.
+    if (fingerprint::remote_pairs_enabled() && !(use_bitmap && bitmap::tracing())) {
+        constexpr size_t max_panels=(16u<<20)/sizeof(PairPanel);
+        try {
+            pair_bases.assign(words,UINT32_MAX);
+            size_t total_pairs=0;
+            for (unsigned k=0;k<words;++k) {
+                const U32 n=span[k].end-span[k].begin;
+                const size_t blocks=n/tile+(n%tile>=PairPanel::min_columns);
+                if (freq[k]<PairPanel::min_reuse || !blocks || blocks>max_panels-total_pairs) continue;
+                pair_bases[k]=U32(total_pairs);
+                total_pairs+=blocks;
+            }
+            pair_panels.resize(total_pairs);
+            for (unsigned k=0;k<words;++k) {
+                if (pair_bases[k]==UINT32_MAX) continue;
+                const U32 n=span[k].end-span[k].begin;
+                for (size_t j=0;j+PairPanel::min_columns<=n;j+=tile) {
+                    const unsigned count=unsigned(std::min<size_t>(tile,n-j));
+                    pair_panels[pair_bases[k]+j/tile].build(
+                        context.data()+span[k].begin+j,count,seed_offsets(shape));
+                }
+            }
+        } catch (const std::bad_alloc&) {
+            pair_panels.clear();
+            pair_bases.clear();
+        }
+    }
     auto test=[&](const uint8_t* x,U32 k,U32 i,unsigned n,unsigned* hits) {
+        if (!pair_panels.empty() && n>=PairPanel::min_columns && pair_bases[k]!=UINT32_MAX) {
+            unsigned found;
+            const auto& panel=pair_panels[pair_bases[k]+(i-span[k].begin)/tile];
+            if (panel.select(x,context.data()+i,n,hits,found,compare)) return found;
+        }
         if (use_bitmap && n>=bitmap::lanes && bases[k]!=UINT32_MAX)
             return panels.select(x,context.data()+i,n,bases[k]+(i-span[k].begin)/bitmap::lanes,hits,compare);
         return compare(x,context.data()+i,n,hits);
@@ -487,6 +532,9 @@ inline void search(Search::Config& cfg) {
             unsigned hits[tile];
             Panels panels;
             const bool bitmap_on=bitmap::enabled(), direct=direct_bitmap();
+            std::unique_ptr<PairPanel> pairs;
+            if (fingerprint::remote_pairs_enabled() && !(bitmap_on && bitmap::tracing()))
+                pairs.reset(new (std::nothrow) PairPanel);
             bitmap::Counts activity;
             for (;;) {
                 const unsigned sh=next.fetch_add(1);
@@ -499,6 +547,9 @@ inline void search(Search::Config& cfg) {
                         for (unsigned j=0;j<n;++j)
                             std::memcpy(windows[j].residues,target.window(t.loc[i+j]),32);
                         const size_t reuse=q.begin[k+1]-q.begin[k];
+                        // Nonstreaming mode indexes target postings instead.
+                        const bool indexed=pairs && reuse>=PairPanel::min_reuse && n>=PairPanel::min_columns
+                            && pairs->build(windows,n,seed_offsets(shape));
                         const unsigned blocks=(bitmap_on && reuse>=bitmap::lanes) ? n/bitmap::lanes : 0;
                         if (blocks) {
                             panels.resize(blocks);
@@ -512,9 +563,10 @@ inline void search(Search::Config& cfg) {
                         }
                         for (size_t j=q.begin[k];j<q.begin[k+1];++j) {
                             const U32 a=q.loc[j];
-                            const unsigned count=blocks
-                                ? panels.select(query.window(a),windows,n,0,hits,compare)
-                                : compare(query.window(a),windows,n,hits);
+                            unsigned count;
+                            if (!indexed || !pairs->select(query.window(a),windows,n,hits,count,compare))
+                                count=blocks ? panels.select(query.window(a),windows,n,0,hits,compare)
+                                    : compare(query.window(a),windows,n,hits);
                             if (!count) continue;
                             const U32 qid=query.locate(a);
                             for (unsigned h=0;h<count;++h) {

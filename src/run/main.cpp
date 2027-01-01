@@ -27,6 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "legacy/dmnd/dmnd.h"
 #include "util/command_line_parser.h"
 #include "culet/bitmap.h"
+#include "culet/architecture.h"
 #include "util/log_stream.h"
 #include "util/system/system.h"
 #include "tools/tools.h"
@@ -100,6 +101,7 @@ int main(int ac, const char* av[])
 		case Config::blastp:
 		case Config::blastx:
 			Search::run(target_seed_hits);
+			culet::architecture::report(cerr);
 			if (config.command == Config::blastp || config.mode_remote) culet::bitmap::report(cerr);
 			if (culet::device_requested() && !config.quiet)
 				cerr << "CULET GPU score jobs=" << culet::gpu_score_jobs.load()

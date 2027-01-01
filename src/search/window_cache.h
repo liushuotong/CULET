@@ -1,5 +1,31 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "culet/fingerprint_reuse.h"
+#include "dp/ungapped_simd.h"
+#include "dp/ungapped.h"
+
+namespace Search { namespace DISPATCH_ARCH {
+static inline bool reuse_window_scores(const Letter* query, const Letter** subjects,
+        int count, int width, int left, bool scalar, uint64_t keep, int* scores) {
+    auto* cache = culet::fingerprint::active_scores;
+    if (!cache) return false;
+#ifdef SEQ_MASK
+    constexpr unsigned char mask = LETTER_MASK;
+#else
+    constexpr unsigned char mask = 0xff;
+#endif
+    return cache->apply(query, subjects, count, width, left, scalar, keep, mask,
+        scores, [=](const Letter** input, unsigned n, int* out) {
+            if (scalar) {
+                for (unsigned i = 0; i < n; ++i)
+                    out[i] = ::ungapped_window(query, input[i], width);
+            } else {
+                DP::window_ungapped_best(query, input, int(n), width, out);
+            }
+        });
+}
+}}
+
 #if ARCH_AVX2_KERNELS && defined(SEQ_MASK) && !defined(FREQUENCY_MASKING) && !defined(COUNT_ONLY) && !defined(UNGAPPED_SPOUGE)
 #include "left_most.h"
 #include <cstring>

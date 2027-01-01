@@ -212,11 +212,12 @@ inline bool eligible(const Targets8& t,const Params& p,int base) {
 }
 
 static NO_INLINE void run(const Targets8& t,const Sequence& query,const ::CBSBuffer<Vec,const int8_t*>& corr,
-        const Parts& parts, Matrix<Vec>& dp, int origin,Vec open,Vec extend,Result& ret) {
+        const Parts& parts, Matrix<Vec>& dp, int origin,Vec open,Vec extend,Result& ret,
+        culet::dp_bounds::Frontier* bounds) {
     const int band=dp.band(),qlen=query.length(),unmasked=parts.begin(parts.count()-1);
     Panel first(t),second(t,16);
-    const Word end0=_mm256_load_si256(reinterpret_cast<const Word*>(first.end));
-    const Word end1=_mm256_load_si256(reinterpret_cast<const Word*>(second.end));
+    Word end0=_mm256_load_si256(reinterpret_cast<const Word*>(first.end));
+    Word end1=_mm256_load_si256(reinterpret_cast<const Word*>(second.end));
     const Score16::Costs cost{open.data_,extend.data_};
     const Vec* bias=corr.data.data();
     Vec* const h=dp.score_.begin();
@@ -231,6 +232,7 @@ static NO_INLINE void run(const Targets8& t,const Sequence& query,const ::CBSBuf
         const Word low=_mm256_set1_epi16(255);
         const Word seq=Profiles::combine(_mm256_and_si256(x,low),_mm256_and_si256(y,low));
         Column left;
+        Word last_peak;
         if(!pair) {
             if(hi-lo<AMINO_ACID_COUNT)Rows::prefix<true>(h,e,query,bias,nullptr,seq,parts,base,lo,hi,left,cost);
             else {
@@ -238,6 +240,7 @@ static NO_INLINE void run(const Targets8& t,const Sequence& query,const ::CBSBuf
                 Rows::prefix<false>(h,e,query,bias,prof.a,seq,parts,base,lo,hi,left,cost);
             }
             win.submit(left.peak,j,end0,end1);
+            last_peak=left.peak;
             ++j;
         } else {
             Column right;
@@ -257,7 +260,18 @@ static NO_INLINE void run(const Targets8& t,const Sequence& query,const ::CBSBuf
             Rows::paired(h,e,query,bias,prof,base,start,hi,hi2,left,right,cost);
             win.submit(left.peak,j,end0,end1);
             win.submit(right.peak,j+1,end0,end1);
+            last_peak=right.peak;
             j+=2;
+        }
+        if (bounds && bounds->due(j)) {
+            alignas(32) int8_t best[32],last[32];
+            _mm256_store_si256(reinterpret_cast<Word*>(best),win.best);
+            _mm256_store_si256(reinterpret_cast<Word*>(last),last_peak);
+            if (bounds->freeze(j,best,last,[&](int k,int a) {
+                    return extract_channel(h[k],a);
+                },first.end,second.end)) break;
+            end0=_mm256_load_si256(reinterpret_cast<const Word*>(first.end));
+            end1=_mm256_load_si256(reinterpret_cast<const Word*>(second.end));
         }
         // All remaining lanes have already reached 255. No subsequent
         // column can improve a saturated maximum or change its first index.

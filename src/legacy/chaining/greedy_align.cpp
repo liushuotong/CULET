@@ -50,7 +50,7 @@ static const double SPACE_PENALTY = 0.1;
 void DiagGraph::clear_edges()
 {
 	edges.clear();
-	index.clear();
+	index.clear(culet::chaining::enabled());
 	for (vector<DiagonalNode>::iterator i = nodes.begin(); i < nodes.end(); ++i)
 		i->deactivate();
 }
@@ -100,6 +100,8 @@ void DiagGraph::sort()
 }
 
 void DiagGraph::prune() {
+	if (culet::chaining::enabled() && culet::chaining::prune_covered(nodes, config.chaining_range_cover))
+		return;
 	vector<DiagonalNode> finished;
 	list<DiagonalNode> window;
 	for (const DiagonalNode&d : nodes) {

@@ -480,6 +480,8 @@ set(OBJECTS
         #src/util/algo/mcl.cpp
         src/stats/matrix_adjust/ncbi.cpp
         src/search/hit_buffer.cpp
+        src/culet/hit_directory.cpp
+        src/culet/seed_catalog.cpp
         src/data/blastdb/phr.cpp
         src/data/blastdb/psq.cpp
         src/data/blastdb/pin.cpp
@@ -599,6 +601,12 @@ enable_testing()
 add_executable(culet-bitmap-test src/test/bitmap_threshold.cpp)
 target_include_directories(culet-bitmap-test PRIVATE ${CMAKE_SOURCE_DIR}/src)
 add_test(NAME culet-bitmap-test COMMAND culet-bitmap-test)
+foreach(unit anchor_codec dp_bounds chaining fingerprint)
+  add_executable(culet-${unit}-test tools/test_${unit}.cpp)
+  target_include_directories(culet-${unit}-test PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/lib)
+  add_test(NAME culet-${unit}-test COMMAND culet-${unit}-test)
+endforeach()
+set_tests_properties(culet-chaining-test PROPERTIES ENVIRONMENT "CULET_ENGINE=cpu;CULET_CHAIN_INDEX=1")
 SET(TD ${CMAKE_SOURCE_DIR}/src/test)
 SET(SP -DTEST_DIR=${CMAKE_SOURCE_DIR}/src/test -P ${CMAKE_SOURCE_DIR}/src/test/test.cmake)
 SET(SP_EC -DTEST_DIR=${CMAKE_SOURCE_DIR}/src/test -P ${CMAKE_SOURCE_DIR}/src/test/test_exit_code.cmake)

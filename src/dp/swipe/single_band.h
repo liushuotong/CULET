@@ -14,6 +14,7 @@
 #include <type_traits>
 #include "swipe.h"
 #include "../dp.h"
+#include "culet/dp_envelope.h"
 
 namespace DP::BandedSwipe::DISPATCH_ARCH::SingleBand {
 
@@ -122,7 +123,8 @@ struct Rows {
 // padding from another lane. The first target column may be nonzero.
 template<typename Sv>
 static bool score(const DpTarget& target, Params& p,
-	typename ::DISPATCH_ARCH::ScoreTraits<Sv>::Score& best, int& best_col) {
+	typename ::DISPATCH_ARCH::ScoreTraits<Sv>::Score& best, int& best_col,
+	culet::dp_bounds::Frontier* bounds) {
 	using Traits = ::DISPATCH_ARCH::ScoreTraits<Sv>;
 	using Score = typename Traits::Score;
 	constexpr bool byte = std::is_same_v<Score, int8_t>;
@@ -156,11 +158,17 @@ static bool score(const DpTarget& target, Params& p,
 	std::fill_n(h, band + 8, int16_t(SHRT_MIN));
 	std::fill_n(gap, band + 8, int16_t(SHRT_MIN));
 	Rows<Sv> table;
-	int highest = SHRT_MIN, column = 0;
+	int highest = SHRT_MIN, column = 0, previous_peak = 0;
 #ifdef DP_STAT
 	uint64_t net = 0, gross = 0;
 #endif
 	for (int j = 0; j < cols; ++j) {
+		if (bounds && previous_peak == 0) {
+			// A slot entering at the top has never been live. A slot that
+			// already left at the bottom will never be read again.
+			j = bounds->skip_zero(j, previous_peak);
+			if (j == cols) break;
+		}
 		const unsigned symbol = uint8_t(target.seq.data()[pos + j]);
 		if (symbol >= AMINO_ACID_COUNT)
 			return false;
@@ -221,10 +229,16 @@ static bool score(const DpTarget& target, Params& p,
 			col_best = maximum(col_best, current);
 		}
 		const int col_score = peak(col_best);
+		previous_peak = col_score - SHRT_MIN;
 		if (col_score > highest) {
 			highest = col_score;
 			column = j;
 		}
+		if (bounds && bounds->due(j + 1) &&
+			(highest - SHRT_MIN == Traits::max_int_score() ||
+			bounds->stop(0, j + 1, highest - SHRT_MIN, col_score - SHRT_MIN,
+				[&](int k) { return int(h[k]) - SHRT_MIN; })))
+			break;
 	}
 #ifdef DP_STAT
 	p.stat.inc(Statistics::GROSS_DP_CELLS, gross);

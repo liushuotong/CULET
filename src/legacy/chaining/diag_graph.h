@@ -20,7 +20,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #pragma once
 #include <stddef.h>
 #include "culet/edge_index.h"
-#include "culet/policy.h"
+#include "culet/chaining_coverage.h"
 #include <assert.h>
 #include <vector>
 #include "util/geo/diagonal_segment.h"
@@ -118,7 +118,7 @@ struct DiagGraph
 	{
 		nodes.clear();
 		edges.clear();
-		index.clear();
+		index.clear(culet::chaining::enabled());
 		indexed = false;
 	}
 

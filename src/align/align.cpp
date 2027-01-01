@@ -172,7 +172,8 @@ static void align_worker(HitIterator* hit_it, Search::Config* cfg, int64_t next)
 		vector<HitIterator::Hits> hits;
 		{
 			MEM_SCOPE("align/hit-iterator");
-			hits = hit_it->fetch(next);
+			if (hit_it) hits = hit_it->fetch(next);
+			else hits.push_back({BlockId(next),nullptr,nullptr});
 		}
 		assert(!hits.empty());
 		Statistics stat;
@@ -187,7 +188,8 @@ static void align_worker(HitIterator* hit_it, Search::Config* cfg, int64_t next)
 				output_sink->push(h->query, buf);
 				continue;
 			}
-			if (h->begin == nullptr && !HitIterator::single_query()) {
+			if (h->begin == nullptr && !HitIterator::single_query() &&
+				(hit_it || !cfg->seed_hit_buf->directory()->has(h->query))) {
 				output_sink->push(h->query, nullptr);
 				continue;
 			}
@@ -232,6 +234,25 @@ void align_queries(File* output_file, Search::Config& cfg, uint32_t first_query)
 	if (!cfg.blocked_processing && !cfg.iterated())
 		cfg.db->init_random_access(cfg.current_query_block, 0, false);
 
+	// All shapes have been committed. Schedule query IDs directly instead
+	// of loading, sorting and partitioning an array of every seed hit.
+	if (cfg.seed_hit_buf->directory()) {
+		timer.go("Extending indexed candidate rows");
+		OutputWriter writer{ output_file, cfg.blocked_processing ? '\0' : cfg.output_format->query_separator };
+		output_sink.reset(new ReorderQueue<TextBuffer*, OutputWriter>(0,writer,true));
+		auto task=[&cfg](ThreadPool&,int64_t i){align_worker(nullptr,&cfg,i);};
+		const int threads=config.load_balancing==Config::target_parallel ? 1 :
+			(config.threads_align ? config.threads_align : config.threads_);
+		cfg.thread_pool.reset(new ThreadPool(task,0,cfg.query->seqs().size()));
+		cfg.thread_pool->run(threads);
+		cfg.thread_pool->join();
+		cfg.thread_pool.reset();
+		output_sink.reset();
+		statistics.inc(Statistics::TIME_EXT,timer.microseconds());
+		statistics.max(Statistics::SEARCH_TEMP_SPACE,cfg.seed_hit_buf->total_disk_size());
+		if (!cfg.blocked_processing) cfg.db->end_random_access(false);
+		return;
+	}
 	const uint64_t res_size = cfg.query->mem_size() + (cfg.target.get() == cfg.query.get() ? 0 : cfg.target->mem_size());
 	const uint64_t avail = mem_limit > res_size ? mem_limit - res_size : 0;
 	cfg.seed_hit_buf->plan_bin_groups(std::min<uint64_t>(avail / 2, config.trace_pt_fetch_size));

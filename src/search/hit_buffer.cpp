@@ -45,10 +45,11 @@ namespace Search {
 HitBuffer::HitBuffer(const vector<Key>& key_partition, const string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, Config& cfg) :
 	HitBuffer(key_partition, tmpdir, long_subject_offsets, query_contexts, thread_count,
 		(uint32_t)cfg.query->seqs().size(), (uint64_t)cfg.target->seqs().raw_len(),
-		cfg.search_pool, cfg.lin_index.get() != nullptr)
+		cfg.search_pool, cfg.lin_index.get() != nullptr, &cfg)
 {}
 
-HitBuffer::HitBuffer(const vector<Key>& key_partition, const string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, uint32_t max_query, uint64_t max_target, SimpleThreadPool& search_pool, bool hash_key) :
+HitBuffer::HitBuffer(const vector<Key>& key_partition, const string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, uint32_t max_query, uint64_t max_target, SimpleThreadPool& search_pool, bool hash_key, Config* owner) :
+	directory_(owner && culet::anchors::Store::eligible(*owner) ? new culet::anchors::Store(*owner,key_partition) : nullptr),
 	key_partition_(key_partition),
 	hash_key_(hash_key),
 	long_subject_offsets_(long_subject_offsets),
@@ -67,16 +68,18 @@ HitBuffer::HitBuffer(const vector<Key>& key_partition, const string& tmpdir, boo
 
 	try {
 		writer_.reserve(key_partition.size());
-		if (config.trace_pt_membuf) membuf_out_queue_.reserve(key_partition.size());
+		if (memory_queue()) membuf_out_queue_.reserve(key_partition.size());
 		else out_queue_.reserve(key_partition.size());
 		for (size_t i = 0; i < key_partition.size(); ++i) {
 			count_[i].store(0, std::memory_order_relaxed);
 			if (config.swipe_all)
 				continue;
-			if (config.trace_pt_membuf) {
-				membuf_out_queue_.push_back(new Queue<std::pair<int, std::vector<Hit>*>>(thread_count * 4, thread_count, 1, pair<int, vector<Hit>*>(0, nullptr)));
-				hit_buf_.emplace_back();
-				hit_buf_.back().reserve(1 * GIGABYTES / sizeof(Hit));
+			if (memory_queue()) {
+				membuf_out_queue_.push_back(new Queue<std::pair<int, std::vector<Hit>*>>(directory_ ? 8 : thread_count * 4, thread_count, 1, pair<int, vector<Hit>*>(0, nullptr)));
+				if (!directory_) {
+					hit_buf_.emplace_back();
+					hit_buf_.back().reserve(1 * GIGABYTES / sizeof(Hit));
+				}
 			}
 			else {
 				out_queue_.push_back(new Queue<tuple<int, TextBuffer*, uint32_t>>(thread_count * 4, thread_count, 1, tuple<int, TextBuffer*, uint32_t>(0, nullptr, 0)));
@@ -98,15 +101,19 @@ HitBuffer::HitBuffer(const vector<Key>& key_partition, const string& tmpdir, boo
 
 void HitBuffer::write_worker(const std::atomic<bool>& stop, int bin) {
 	try {
-		if (config.trace_pt_membuf) {
+		if (memory_queue()) {
 			while(!stop) {
 				pair<int, vector<Hit>*> buf;
 				if (!membuf_out_queue_[bin]->wait_and_dequeue(buf))
 					break;
-				vector<Hit>& hits = hit_buf_[buf.first];
-				hits.insert(hits.end(), buf.second->begin(), buf.second->end());
-				delete buf.second;
+				std::unique_ptr<vector<Hit>> input(buf.second);
+				if (directory_) directory_->append(bin,*input);
+				else {
+					vector<Hit>& hits = hit_buf_[buf.first];
+					hits.insert(hits.end(), input->begin(), input->end());
+				}
 			}
+			if (directory_ && !stop) directory_->seal(bin);
 		}
 		else {
 			while (!stop) {
@@ -161,7 +168,7 @@ void HitBuffer::finish_writing() {
 		membuf_out_queue_.clear();
 		out_queue_.clear();
 		};
-	if (config.trace_pt_membuf) {
+	if (memory_queue()) {
 		for (int i = 0; i < membuf_out_queue_[0]->producer_count(); ++i)
 			for (int j = 0; j < bins(); ++j)
 				membuf_out_queue_[j]->close();
@@ -173,6 +180,13 @@ void HitBuffer::finish_writing() {
 			}
 	try {
 		search_pool_.join(writer_.begin(), writer_.end());
+		if (directory_) {
+			if (aborted_) throw runtime_error("CULET interrupted deferred hit writer");
+			for (int i=0;i<bins();++i)
+				if (directory_->count(i)!=count_[i])
+					throw runtime_error("CULET incomplete deferred hit stream");
+			total_disk_size_=int64_t(directory_->disk_size());
+		}
 	}
 	catch (...) {
 		cleanup();

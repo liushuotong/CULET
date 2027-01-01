@@ -29,6 +29,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "util/data_structures/range_partition.h"
 #include "banded_matrix.h"
 #include "culet/policy.h"
+#include "dp_limits.h"
 #include "single_band.h"
 #include "score16.h"
 #include "score8.h"
@@ -268,6 +269,18 @@ list<Hsp> swipe(const TargetVec::const_iterator subject_begin, const TargetVec::
 	std::fill(best, best + CHANNELS, ScoreTraits<Sv>::zero_score());
 	std::fill(max_col, max_col + CHANNELS, 0);
 	std::fill(max_band_row, max_band_row + CHANNELS, 0);
+	culet::dp_bounds::Frontier storage;
+	culet::dp_bounds::Frontier* bounds = nullptr;
+	int goals[CHANNELS]{};
+	bool use_goals = false;
+	if constexpr (std::is_same_v<Cell, Sv> &&
+		(Cfg::traceback || std::is_same_v<RowCounter, DummyRowCounter<Sv>>)) {
+		if (optimize && culet::dp_bounds::requested()
+			&& Limits::prepare<Sv, Cfg>(targets, p, i0, band, storage, goals)) {
+			if constexpr (Cfg::traceback) use_goals = true;
+			else bounds = &storage;
+		}
+	}
 	bool scored = false;
 #ifdef CULET_SINGLE_BAND_SIMD
 	// Only the score-only instantiation leaves max_band_row at zero.
@@ -277,7 +290,7 @@ list<Hsp> swipe(const TargetVec::const_iterator subject_begin, const TargetVec::
 		&& (std::is_same_v<Sv, ::DISPATCH_ARCH::ScoreVector<int8_t, SCHAR_MIN>>
 			|| std::is_same_v<Sv, ::DISPATCH_ARCH::ScoreVector<int16_t, SHRT_MIN>>)) {
 		if (optimize && target_count == 1)
-			scored = SingleBand::score<Sv>(*subject_begin, p, best[0], max_col[0]);
+			scored = SingleBand::score<Sv>(*subject_begin, p, best[0], max_col[0], bounds);
 	}
 #endif
 	const auto* cbs_buf = scored ? nullptr : &batch_bias.get(composition_bias, qlen, cbs_mask, optimize);
@@ -305,10 +318,11 @@ list<Hsp> swipe(const TargetVec::const_iterator subject_begin, const TargetVec::
             if (verify8) {
                 Matrix scratch(band, targets.cols, p.pool);
                 Score8::run(targets, p.query, *cbs_buf, band_parts, scratch, i0,
-                    open_penalty, extend_penalty, bytes);
+                    open_penalty, extend_penalty, bytes, bounds);
+                bounds = nullptr; // leave the independent reference sweep complete
             } else {
                 Score8::run(targets, p.query, *cbs_buf, band_parts, dp, i0,
-                    open_penalty, extend_penalty, bytes);
+                    open_penalty, extend_penalty, bytes, bounds);
                 for (int lane=0; lane<target_count; ++lane) {
                     best[lane] = bytes.scores[lane];
                     max_col[lane] = bytes.columns[lane];
@@ -328,10 +342,11 @@ list<Hsp> swipe(const TargetVec::const_iterator subject_begin, const TargetVec::
 			if (verify16) {
 				Matrix scratch(band, targets.cols, p.pool);
 				Score16::run(targets, p.query, *cbs_buf, band_parts, scratch, i0,
-					open_penalty, extend_penalty, checked, &Score16::audit());
+					open_penalty, extend_penalty, checked, &Score16::audit(), bounds);
+				bounds = nullptr;
 			} else {
 				Score16::run(targets, p.query, *cbs_buf, band_parts, dp, i0,
-					open_penalty, extend_penalty, checked, nullptr);
+					open_penalty, extend_penalty, checked, nullptr, bounds);
 				for (int lane=0; lane<target_count; ++lane) {
 					best[lane] = checked.scores[lane];
 					max_col[lane] = checked.columns[lane];
@@ -413,18 +428,38 @@ list<Hsp> swipe(const TargetVec::const_iterator subject_begin, const TargetVec::
 		Score col_best_[CHANNELS], i_max[CHANNELS];
 		store_sv(col_best, col_best_);
 		row_counter.store(i_max);
+		const bool check = !replaying && bounds && bounds->due(j + 1);
 		for (int i = 0; i < targets.active.size();) {
 			int channel = targets.active[i];
-			if (!targets.inc(channel))
-				targets.active.erase(i);
-			else
-				++i;
+			bool live_lane = targets.inc(channel);
 			if (!replaying && col_best_[channel] > best[channel]) {
 				best[channel] = col_best_[channel];
 				max_col[channel] = j;
 				max_band_row[channel] = ScoreTraits<Sv>::int_score(i_max[channel]);
 				stats[channel] = extract_stats(dp[max_band_row[channel]], channel);
 			}
+			// Freeze only after the full column's tie-selected row and
+			// direction tape have been committed. Never prune a replay.
+			if constexpr (Cfg::traceback) {
+				if (live_lane && !replaying && use_goals && goals[channel] > 0
+					&& ScoreTraits<Sv>::int_score(best[channel]) == goals[channel]) {
+					culet::architecture::add(culet::architecture::trace_stops);
+					live_lane = false;
+				}
+			}
+			else if constexpr (std::is_same_v<Cell, Sv> && std::is_same_v<RowCounter, DummyRowCounter<Sv>>) {
+				if (live_lane && check) {
+					const auto read = [&](int k) {
+						return ScoreTraits<Sv>::int_score(extract_channel(dp.score_[k], channel));
+					};
+					if (best[channel] == ScoreTraits<Sv>::max_score() ||
+						bounds->stop(channel, j + 1, ScoreTraits<Sv>::int_score(best[channel]),
+							ScoreTraits<Sv>::int_score(col_best_[channel]), read))
+						live_lane = false;
+				}
+			}
+			if (live_lane) ++i;
+			else targets.active.erase(i);
 		}
 		return true;
 	};

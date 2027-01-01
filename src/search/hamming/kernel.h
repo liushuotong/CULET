@@ -21,6 +21,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "search/search.h"
 #include "finger_print.h"
 #include "tile_filter.h"
+#include "culet/fingerprint_reuse.h"
+#include <memory>
 
 using std::array;
 using ::DISPATCH_ARCH::FingerPrint;
@@ -80,11 +82,30 @@ static void FLATTEN stage1(const SeedLoc* __restrict q, uint_fast32_t nq, const 
 	::DISPATCH_ARCH::load_fps(s, ns, vs, work_set.cfg.target->seqs());
 	::DISPATCH_ARCH::load_fps(q, nq, vq, work_set.cfg.query->seqs());
 	const uint_fast32_t qs = (uint_fast32_t)vq.size(), ss = (uint_fast32_t)vs.size();
+	std::unique_ptr<culet::fingerprint::Scope> reuse;
+	bool grouped = false;
+	if (work_set.fast_fingerprints && culet::fingerprint::reuse_enabled()) {
+		try {
+			reuse=std::make_unique<culet::fingerprint::Scope>();
+			grouped = reuse->classes.build(vq.data(), qs, vs.data(), ss,
+				[threshold](const array<char, 48>& a, const array<char, 48>& b) {
+					return FingerPrint(a).match(FingerPrint(b)) >= threshold;
+				});
+		}
+		catch (const std::bad_alloc&) {
+			reuse.reset();
+		}
+	}
 	for (uint_fast32_t i = 0; i < qs; i += tile_size) {
 		for (uint_fast32_t j = 0; j < ss; j += tile_size) {
 			const uint_fast32_t tq = std::min(tile_size, qs - i);
 			const uint_fast32_t ts = std::min(tile_size, ss - j);
-			if (work_set.fast_fingerprints)
+			if (grouped) {
+				work_set.hits.init_words(tq, ts);
+				for (size_t r = 0; r < tq; ++r)
+					reuse->classes.copy_row(i + r, j, ts, work_set.hits.row(r));
+			}
+			else if (work_set.fast_fingerprints)
 				FingerprintTile::filter(vq.data() + i, tq, vs.data() + j, ts,
 					threshold, shapes[work_set.shape_id], work_set.hits);
 			else {

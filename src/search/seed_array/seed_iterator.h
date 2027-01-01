@@ -164,7 +164,7 @@ private:
 		}
 	};
 	std::vector<Kmer> data_;
-	std::vector<Kmer>::const_iterator it_;
+	typename std::vector<Kmer>::const_iterator it_;
 };
 
 /* Computes the spaced seed of a window by masking instead of by gathering the letters of

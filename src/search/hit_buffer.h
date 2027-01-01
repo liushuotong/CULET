@@ -30,6 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "util/text_buffer.h"
 #include "run/config.h"
 #include "culet/policy.h"
+#include "culet/hit_directory.h"
 #include <algorithm>
 
 namespace Search {
@@ -41,9 +42,11 @@ struct HitBuffer
 	using Key = uint32_t;
 	
 	HitBuffer(const std::vector<Key>& key_partition, const std::string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, Config& cfg);
-	HitBuffer(const std::vector<Key>& key_partition, const std::string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, uint32_t max_query, uint64_t max_target, SimpleThreadPool& search_pool, bool hash_key = false);
+	HitBuffer(const std::vector<Key>& key_partition, const std::string& tmpdir, bool long_subject_offsets, int query_contexts, int thread_count, uint32_t max_query, uint64_t max_target, SimpleThreadPool& search_pool, bool hash_key = false, Config* owner = nullptr);
 	~HitBuffer() noexcept;
 	void finish_writing();
+	const culet::anchors::Store* directory() const { return directory_.get(); }
+	bool memory_queue() const { return config.trace_pt_membuf || directory_ != nullptr; }
 		
 	Key begin(int bin) const
 	{
@@ -81,16 +84,16 @@ struct HitBuffer
 	struct Writer
 	{
 		Writer(HitBuffer& parent, size_t thread_num) :
-			buffer_size(config.trace_pt_membuf ? 8192 : 65535),
+			buffer_size(parent.directory() ? 2048 : (parent.memory_queue() ? 8192 : 65535)),
 			last_bin_(0),
-			buffer_(config.trace_pt_membuf ? parent.bins() : 0),
-			text_buffer_(config.trace_pt_membuf ? 0 : parent.bins()),
+			buffer_(parent.memory_queue() ? parent.bins() : 0),
+			text_buffer_(parent.memory_queue() ? 0 : parent.bins()),
 			count_(parent.bins(), 0),
 			buf_count_(parent.bins(), 0),
 			parent_(parent)
 		{
 			const int bins = parent.bins();
-			if (!config.trace_pt_membuf)
+			if (!parent_.memory_queue())
 				for (int i = 0; i < bins; ++i)
 					text_buffer_[i] = new TextBuffer();
 			else
@@ -103,7 +106,7 @@ struct HitBuffer
 			last_bin_ = parent_.bin(query / parent_.query_contexts_);
 			seed_offset_ = seed_offset;
 			query_ = query;
-			if (!config.trace_pt_membuf) {
+			if (!parent_.memory_queue()) {
 				text_buffer_[last_bin_]->write((uint16_t)0);
 				text_buffer_[last_bin_]->write(query);
 				text_buffer_[last_bin_]->write(seed_offset);
@@ -113,7 +116,7 @@ struct HitBuffer
 		{
 			assert(score > 0);			
 			assert(last_bin_ < parent_.bins());
-			if (config.trace_pt_membuf) {
+			if (parent_.memory_queue()) {
 				if (buffer_[last_bin_]->size() >= buffer_size)
 					flush(last_bin_, false);
 			}
@@ -126,7 +129,7 @@ struct HitBuffer
 				}
 			++count_[last_bin_];
 			++buf_count_[last_bin_];
-			if (config.trace_pt_membuf) {
+			if (parent_.memory_queue()) {
 #ifdef HIT_KEEP_TARGET_ID
 				buffer_[last_bin_]->emplace_back(query, subject, seed_offset_, score, target_block_id);
 #else
@@ -146,7 +149,7 @@ struct HitBuffer
 		}
 		void flush(int bin, bool done)
 		{
-			if(config.trace_pt_membuf) {
+			if(parent_.memory_queue()) {
 				if (buffer_[bin] == nullptr)
 					return;
 				if (buffer_[bin]->size() == 0) {
@@ -161,6 +164,7 @@ struct HitBuffer
 						throw std::runtime_error("Write error in HitBuffer");
 					return;
 				}
+				buffer_[bin] = nullptr;
 				if (!done) {
 					buffer_[bin] = new std::vector<Hit>();
 					buffer_[bin]->reserve(buffer_size);
@@ -195,7 +199,7 @@ struct HitBuffer
 				try {
 					flush(bin, true);
 				}
-				catch (...) {}
+				catch (...) { parent_.abort(); }
 				parent_.count_[bin] += count_[bin];
 			}
 		}
@@ -276,6 +280,7 @@ private:
 	void abort() noexcept;
 	void cancel_writers() noexcept;
 
+	std::unique_ptr<culet::anchors::Store> directory_;
 	const std::vector<Key> key_partition_;
 	const bool hash_key_;
 	std::vector<int> bin_group_end_;
