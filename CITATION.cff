@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Cite CULET for this software fork and the original DIAMOND paper for its underlying alignment algorithms."
+title: "CULET"
+type: software
+version: "0.1-dev"
+authors:
+  - name: "CULET contributors"
+license: GPL-3.0-or-later
+references:
+  - type: article
+    title: "Sensitive protein alignments at tree-of-life scale using DIAMOND"
+    authors:
+      - family-names: "Buchfink"
+        given-names: "Benjamin J."
+      - family-names: "Reuter"
+        given-names: "Klaus"
+      - family-names: "Drost"
+        given-names: "Hajk-Georg"
+    doi: "10.1038/s41592-021-01101-x"
+    year: 2021
+  - type: software
+    title: "PARALLAX"
+    authors:
+      - family-names: "Tarashansky"
+        given-names: "Alexander"
+      - name: "OpenEvidence"
+    version: "1.5.1"
+    repository-code: "https://github.com/openevidence/parallax"

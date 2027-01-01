@@ -1,0 +1,11 @@
+{
+  "saved_vs_dp16": 67.81040160999999,
+  "wall_reduction_vs_dp16": 0.14907424673661818,
+  "speedup_vs_diamond": 1.4703310592602095,
+  "seconds": 387.066299728,
+  "gap_to_400": -12.93370027200001,
+  "goal": true,
+  "second_seconds": 388.756453387,
+  "both_under_400": true,
+  "mean_s": 387.91137655750003
+}

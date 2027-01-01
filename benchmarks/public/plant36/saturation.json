@@ -1,0 +1,18 @@
+{
+  "trials8": 8309114,
+  "sat8": 1901095,
+  "valid8": 287510952874,
+  "suffix_after_cap": 38279307843,
+  "rematch": 1901057,
+  "layout": 353037,
+  "clean": 163710,
+  "prefix_all": 57059190048,
+  "prefix_layout": 10293469143,
+  "prefix_clean": 4437585220,
+  "retry_cells": 95544669923,
+  "valid16": 1326419427398,
+  "vector8": 622206153088,
+  "tail_safe": 21476184128,
+  "all_done_batches": 45566,
+  "duplicate_keys": 0
+}

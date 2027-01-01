@@ -1,0 +1,163 @@
+long	short	commands	origin	help
+--K		blastp,blastx	DIAMOND	K parameter for custom matrix
+--al		blastp,blastx	DIAMOND	file or aligned queries
+--alfmt		blastp,blastx	DIAMOND	format of aligned query file (fasta/fastq)
+--algo		blastp,blastx	DIAMOND	Seed search algorithm (0=double-indexed/1=query-indexed/ctg=contiguous-seed)
+--aln-out		cluster,linclust,recluster	DIAMOND	Output file for clustering alignments
+--approx-id		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	minimum approx. identity% to report an alignment/to cluster sequences
+--band		blastp,blastx	DIAMOND	band for dynamic programming computation
+--bin		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	number of query bins for seed search
+--block-size	-b	blastp,blastx	DIAMOND	sequence block size in billions of letters (default=2.0)
+--cbs-angle		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Matrix adjust threshold
+--centroid-out		greedy-vertex-cover	DIAMOND	Output file for centroids
+--cluster-steps		cluster,linclust,recluster	DIAMOND	Clustering rounds for cascaded clustering
+--clusters		realign,recluster,reassign	DIAMOND	Clustering input file mapping sequences to representatives
+--comp-based-stats		blastp,blastx,cluster,linclust,realign,recluster,reassign	DIAMOND	composition based statistics mode (0-6)
+--compress		blastp,blastx	DIAMOND	compression for output files (0=none, 1=gzip, zstd)
+--culling-overlap		blastp,blastx	DIAMOND	minimum range overlap with higher scoring hit to delete a hit (default=50%)
+--custom-matrix		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	file containing custom scoring matrix
+--daa	-a	blastp,blastx,view	DIAMOND	DIAMOND alignment archive (DAA) file
+--daa-build-version		blastp,blastx	DIAMOND	diamond build version to write to DAA file
+--db	-d	makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,getseq,dbinfo,makeidx,greedy-vertex-cover	DIAMOND	database file
+--dbsize		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	effective database size (in letters)
+--double-hit-window		blastp,blastx	DIAMOND	window for double hits
+--edge-format		greedy-vertex-cover	DIAMOND	Edge format for greedy vertex cover (default/triplet)
+--edges		greedy-vertex-cover	DIAMOND	Input file for greedy vertex cover
+--evalue	-e	blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	maximum e-value to report alignments (default=0.001)
+--ext		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Extension mode (banded-fast/banded-slow/full/global/none)
+--ext-chunk-size		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	chunk size for adaptive ranking (default=auto)
+--fast		blastp,blastx,makeidx	DIAMOND	enable fast mode
+--faster		blastp,blastx,makeidx	DIAMOND	enable faster mode
+--file-buffer-size		makedb,blastp,blastx,cluster,linclust,reassign	DIAMOND	file buffer size in bytes (default=67108864)
+--forwardonly		view	DIAMOND	only show alignments of forward strand
+--fpu-compat		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Floating point operations compatibility mode
+--frameshift	-F	blastp,blastx	DIAMOND	frame shift penalty (default=disabled)
+--freq-masking		blastp,blastx	DIAMOND	mask seeds based on frequency
+--freq-sd		blastp,blastx	DIAMOND	number of standard deviations for ignoring frequent seeds
+--gapextend		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	gap extension penalty
+--gapopen		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	gap open penalty
+--gapped-filter-evalue		blastp,blastx	DIAMOND	E-value threshold for gapped filter (auto)
+--gapped-xdrop	-X	blastp,blastx	DIAMOND	xdrop for gapped alignment in bits
+--global-ranking	-g	blastp,blastx	DIAMOND	number of targets for global ranking
+--header		blastp,blastx,cluster,linclust,realign,recluster,reassign,view,greedy-vertex-cover	DIAMOND	Use header lines in tabular output format (0/simple/verbose).
+--hit-band		blastp,blastx	DIAMOND	band for hit verification
+--hit-membuf		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Buffer intermediate hits in memory
+--hit-score		blastp,blastx	DIAMOND	minimum score to keep a tentative alignment
+--id		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	minimum identity% to report an alignment
+--id2		blastp,blastx	DIAMOND	minimum number of identities for stage 1 hit
+--ignore-warnings		makedb,blastp,blastx,cluster,linclust,reassign	DIAMOND	Ignore warnings
+--in		makedb,merge-daa,countdistinct	DIAMOND	input reference file in FASTA format/input DAA files for merge-daa
+--include-lineage		blastp,blastx	DIAMOND	Include lineage in the taxonomic classification format
+--index-chunks	-c	blastp,blastx	DIAMOND	number of chunks for index processing (default=4)
+--iterate		blastp,blastx	DIAMOND	iterated search with increasing sensitivity
+--keep-temp-files		makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,dbinfo,makeidx,greedy-vertex-cover,countdistinct	DIAMOND	do not delete temporarary files
+--kmer-prefilter		cluster,linclust,recluster	DIAMOND	Aggressiveness of the 3-mer prefilter of linear rounds at approx-id >= 70 (default=1.0)
+--kmer-ranking		cluster,linclust,recluster	DIAMOND	Rank sequences based on kmer frequency in linear stage
+--lambda		blastp,blastx	DIAMOND	lambda parameter for custom matrix
+--length-ratio-threshold		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Matrix adjust threshold
+--lin-stage1		blastp,blastx	DIAMOND	only consider seed hits against longest query for identical seeds
+--linclust-20		blastp,blastx,makeidx	DIAMOND	enable mode for linear search at 20% identity
+--linclust-minichunk		cluster,linclust,recluster	DIAMOND	Minimal chunk size for linclust (default=auto)
+--linsearch		blastp,blastx	DIAMOND	only consider seed hits against longest target for identical seeds
+--load-threads		blastp,blastx	DIAMOND	number of CPU threads for file I/O
+--log		makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,dbinfo,makeidx,greedy-vertex-cover,countdistinct	DIAMOND	enable debug log
+--long-reads		blastp,blastx	DIAMOND	short for --range-culling --top 10 -F 15
+--masking		blastp,blastx,cluster,linclust,realign,recluster,reassign	DIAMOND	masking algorithm (none, seg, seg-all, tantan=default)
+--matrix		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	score matrix for protein alignment (default=BLOSUM62)
+--max-hsps		blastp,blastx	DIAMOND	maximum number of HSPs per target sequence to report for each query (default=1)
+--max-oid		greedy-vertex-cover	DIAMOND	Maximum ordinal vertex ID (enables direct numeric indexing)
+--max-target-seqs	-k	blastp,blastx,view	DIAMOND	maximum number of target sequences to report alignments for (default=25)
+--member-cover		cluster,linclust,recluster,reassign,greedy-vertex-cover	DIAMOND	Minimum coverage% of the cluster member sequence (default=80.0)
+--memory-limit	-M	cluster,linclust,realign,recluster,reassign,greedy-vertex-cover,countdistinct	DIAMOND	Memory limit in GB (default = 16G)
+--mid-sensitive		blastp,blastx,makeidx	DIAMOND	enable mid-sensitive mode
+--min-len-ratio		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	sequence length ratio cutoff for mutual coverage
+--min-orf	-l	blastp,blastx	DIAMOND	ignore translated sequences without an open reading frame of at least this length
+--min-query-len		blastp,blastx	DIAMOND	filter query sequences shorter than this length
+--min-score		blastp,blastx	DIAMOND	minimum bit score to report alignments (overrides e-value setting)
+--minichunk		blastp,blastx	DIAMOND	Mini chunk size for file I/O
+--more-sensitive		blastp,blastx,makeidx	DIAMOND	enable more sensitive mode
+--motif-masking		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	softmask abundant motifs (0/1)
+--mp-init		blastp,blastx	DIAMOND	initialize multiprocessing run
+--mp-query-chunk		blastp,blastx	DIAMOND	process only a single query chunk as specified
+--mp-recover		blastp,blastx	DIAMOND	enable continuation of interrupted multiprocessing run
+--multiprocessing		blastp,blastx	DIAMOND	enable distributed-memory parallel processing
+--mutual-cover		cluster,linclust,recluster,reassign,greedy-vertex-cover	DIAMOND	Minimum mutual coverage% of the cluster member and representative sequence
+--new-ext		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Enable new extension pipeline
+--no-auto-append		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	disable auto appending of DAA and DMND file extensions
+--no-mempool		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Disable per-thread memory pool
+--no-parse-seqids		makedb,blastp,blastx,cluster,linclust,reassign	DIAMOND	Print raw seqids without parsing
+--no-ranking		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	disable ranking heuristic
+--no-reassign		cluster,linclust,recluster,reassign,greedy-vertex-cover	DIAMOND	Do not reassign to closest representative
+--no-reorder		blastp,blastx	DIAMOND	Do not reorder alignment output
+--no-self-hits		blastp,blastx	DIAMOND	suppress reporting of identical self hits
+--no-unlink		makedb,blastp,blastx,cluster,linclust,reassign	DIAMOND	Do not unlink temporary files.
+--oid-output		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Output OIDs instead of accessions (clustering)
+--out	-o	blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,greedy-vertex-cover,countdistinct	DIAMOND	output file
+--outfmt	-f	blastp,blastx,realign,view	DIAMOND	output format
+--parallel-tmpdir		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	directory for temporary files used by multiprocessing
+--query	-q	blastp,blastx	DIAMOND	input query file
+--query-cover		blastp,blastx	DIAMOND	minimum query cover% to report an alignment
+--query-gencode		blastp,blastx	DIAMOND	genetic code to use to translate query (see user manual)
+--query-match-distance-threshold		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	Matrix adjust threshold
+--quiet		makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,dbinfo,makeidx,greedy-vertex-cover,countdistinct	DIAMOND	disable console output
+--range-cover		blastp,blastx	DIAMOND	percentage of query range to be covered for range culling (default=50%)
+--range-culling		blastp,blastx	DIAMOND	restrict hit culling to overlapping query ranges
+--rank-ratio		blastp,blastx	DIAMOND	include subjects within this ratio of last hit
+--rank-ratio2		blastp,blastx	DIAMOND	include subjects within this ratio of last hit (stage 2)
+--relative-entropy-tolerance		blastp,blastx,cluster,linclust,realign,recluster,reassign	DIAMOND	tolerance for matrix adjust relative entropy (default=0.001)
+--remote		blastp,blastx	CULET	search for remote homologs with compact seeds (CPU, BLOSUM62)
+--reps		cluster,linclust,recluster	DIAMOND	Output file for representative sequences in FASTA format
+--reseek-diags		blastp,blastx	DIAMOND	recompute diagonals prior to chaining
+--reseek-xdrop		blastp,blastx	DIAMOND	xdrop for ungapped alignment (using --reseek-diags)
+--round-approx-id		cluster,linclust,recluster	DIAMOND	Per-round approx-id cutoffs for cascaded clustering
+--round-coverage		cluster,linclust,recluster	DIAMOND	Per-round coverage cutoffs for cascaded clustering
+--sallseqid		blastp,blastx	DIAMOND	include all subject ids in DAA file
+--salltitles		blastp,blastx	DIAMOND	include full subject titles in DAA file
+--sam-query-len		blastp,blastx	DIAMOND	add the query length to the SAM format (tag ZQ)
+--seed-cut		blastp,blastx	DIAMOND	cutoff for seed complexity
+--self		blastp,blastx	DIAMOND	Enable self-alignment
+--sensitive		blastp,blastx,makeidx	DIAMOND	enable sensitive mode)
+--seq		getseq	DIAMOND	Space-separated list of sequence numbers to display.
+--seqidlist		blastp,blastx	DIAMOND	filter the database by list of accessions
+--shape-mask		blastp,blastx	DIAMOND	seed shapes
+--shapes	-s	blastp,blastx,makeidx	DIAMOND	number of seed shapes (default=all available)
+--shapes-30x10		blastp,blastx,makeidx	DIAMOND	enable mode using 30 seed shapes of weight 10
+--shapes-6x10		blastp,blastx,makeidx	DIAMOND	enable mode using 30 seed shapes of weight 10
+--short-query-ungapped-bitscore		blastp,blastx	DIAMOND	Bit score threshold for ungapped alignments for short queries
+--single-step		cluster,linclust,recluster	DIAMOND	Perform one computational step of clustering then exit
+--sketch-size		blastp,blastx	DIAMOND	Subsample seeds based on minimizer sketch of the given size
+--skip-missing-seqids		blastp,blastx	DIAMOND	ignore accessions missing in the database
+--soft-masking		blastp,blastx,cluster,linclust,realign,recluster,reassign	DIAMOND	soft masking (none=default, seg, tantan)
+--stop-match-score		blastp,blastx	DIAMOND	Set the match score of stop codons against each other.
+--strand		blastp,blastx	DIAMOND	query strands to search (both/minus/plus)
+--subject-cover		blastp,blastx	DIAMOND	minimum subject cover% to report an alignment
+--swipe		blastp,blastx	DIAMOND	exhaustive alignment against all database sequences
+--swipe-task-size		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	task size for DP parallelism (100000000)
+--symmetric		greedy-vertex-cover	DIAMOND	Edges are symmetric
+--symmetrize-evalue		blastp,blastx	DIAMOND	symmetrize evalues over queries and targets
+--tantan-minMaskProb		blastp,blastx,cluster,linclust,recluster,reassign	DIAMOND	minimum repeat probability for masking (default=0.9)
+--target-indexed		blastp,blastx	DIAMOND	Enable target-indexed mode
+--taxdump		blastp,blastx	DIAMOND	directory containing NCBI taxdump files
+--taxon-exclude		blastp,blastx	DIAMOND	exclude list of taxon ids (comma-separated)
+--taxon-k		blastp,blastx	DIAMOND	maximum number of targets to report per species
+--taxonlist		blastp,blastx	DIAMOND	restrict search to list of taxon ids (comma-separated)
+--taxonmap		makedb	DIAMOND	protein accession to taxid mapping file
+--taxonnames		makedb	DIAMOND	taxonomy names.dmp from NCBI
+--taxonnodes		makedb	DIAMOND	taxonomy nodes.dmp from NCBI
+--threads	-p	makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,dbinfo,makeidx,greedy-vertex-cover,countdistinct	DIAMOND	number of CPU threads
+--tile-size		blastp,blastx	DIAMOND	Loop tiling size (default=1024)
+--tmpdir	-t	makedb,blastp,blastx,cluster,linclust,realign,recluster,reassign,view,merge-daa,getseq,dbinfo,makeidx,greedy-vertex-cover,countdistinct	DIAMOND	directory for temporary files
+--top		blastp,blastx,view	DIAMOND	report alignments within this percentage range of top alignment score (overrides --max-target-seqs)
+--ultra-sensitive		blastp,blastx,makeidx	DIAMOND	enable ultra sensitive mode
+--un		blastp,blastx	DIAMOND	file for unaligned queries
+--unal		blastp,blastx	DIAMOND	report unaligned queries (0=no, 1=yes)
+--unfmt		blastp,blastx	DIAMOND	format of unaligned query file (fasta/fastq)
+--ungapped-evalue		blastp,blastx	DIAMOND	E-value threshold for ungapped filter (auto)
+--ungapped-evalue-short		blastp,blastx	DIAMOND	E-value threshold for ungapped filter (short reads) (auto)
+--ungapped-score		blastp,blastx	DIAMOND	minimum alignment score to continue local extension
+--verbose	-v	blastp,blastx	DIAMOND	verbose console output
+--very-sensitive		blastp,blastx,makeidx	DIAMOND	enable very sensitive mode
+--window	-w	blastp,blastx	DIAMOND	window size for local hit search
+--word-threshold		blastp,blastx	DIAMOND	word threshold in bits
+--xdrop	-x	blastp,blastx	DIAMOND	xdrop for ungapped alignment
+--xml-blord-format		blastp,blastx	DIAMOND	Use gnl|BL_ORD_ID| style format in XML output

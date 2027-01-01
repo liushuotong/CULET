@@ -1,0 +1,48 @@
+{
+  "B": {
+    "decoy_pairs": 14,
+    "different_fold": 60,
+    "family_tp": 38838,
+    "remote_tp": 26481,
+    "same_fold_unknown": 8,
+    "decoy_queries": 14,
+    "queries": 15177,
+    "n_family": 12723,
+    "n_remote": 13275,
+    "family_auc1": 0.29939848198202446,
+    "remote_auc1": 0.1361556590829029,
+    "remote_top1": 0.576572504708098,
+    "labeled_precision": 0.9988683804076889,
+    "parallax_scorer": {
+      "n_q_sf": 13275,
+      "sf_auc1": 0.1362,
+      "fam_auc1": 0.2994,
+      "r1_sf": 0.5766,
+      "decoys_1e3": 14,
+      "decoys_1e5": 1
+    }
+  },
+  "A": {
+    "decoy_pairs": 16,
+    "different_fold": 60,
+    "family_tp": 39262,
+    "remote_tp": 26815,
+    "same_fold_unknown": 9,
+    "decoy_queries": 16,
+    "queries": 15177,
+    "n_family": 12723,
+    "n_remote": 13275,
+    "family_auc1": 0.30235262783804245,
+    "remote_auc1": 0.13748078891413376,
+    "remote_top1": 0.5790583804143126,
+    "labeled_precision": 0.9988511480960803,
+    "parallax_scorer": {
+      "n_q_sf": 13275,
+      "sf_auc1": 0.1375,
+      "fam_auc1": 0.3024,
+      "r1_sf": 0.5791,
+      "decoys_1e3": 16,
+      "decoys_1e5": 1
+    }
+  }
+}

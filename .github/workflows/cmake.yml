@@ -1,0 +1,20 @@
+name: CPU build and tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build zlib1g-dev libsqlite3-dev
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCULET_WITH_CUDA=OFF
+          cmake --build build --parallel 2
+      - name: Run CPU regression tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Check both search modes
+        run: python3 tools/smoke.py --culet build/culet

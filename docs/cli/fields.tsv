@@ -1,0 +1,102 @@
+field	commands	description
+approx_pident	blastp,blastx,realign,view	Approximate percentage of identical matches
+bitscore	blastp,blastx,realign,view	Bit score
+btop	blastp,blastx,realign,view	Blast traceback operations (BTOP)
+cigar	blastp,blastx,realign,view	CIGAR string
+corrected_bitscore	blastp,blastx,realign,view	Bit score corrected for edge effects
+evalue	blastp,blastx,realign,view	Expect value
+full_qqual	blastp,blastx,realign,view	Query quality values
+full_qseq	blastp,blastx,realign,view	Query sequence
+full_qseq_mate	blastp,blastx,realign,view	Query sequence of the mate
+full_sseq	blastp,blastx,realign,view	Subject sequence
+gapopen	blastp,blastx,realign,view	Number of gap openings
+gaps	blastp,blastx,realign,view	Total number of gaps
+hspnum	blastp,blastx,realign,view	Number of HSP within the subject
+length	blastp,blastx,realign,view	Alignment length
+mismatch	blastp,blastx,realign,view	Number of mismatches
+nident	blastp,blastx,realign,view	Number of identical matches
+normalized_bitscore	blastp,blastx,realign,view	Bitscore normalized by maximum self alignment score
+normalized_bitscore_query	blastp,blastx,realign,view	Bitscore normalized by maximum self alignment score of query
+normalized_nident	blastp,blastx,realign,view	Number of identical matches normalized by maximum length
+pident	blastp,blastx,realign,view	Percentage of identical matches
+positive	blastp,blastx,realign,view	Number of positive - scoring matches
+ppos	blastp,blastx,realign,view	Percentage of positive - scoring matches
+qcovhsp	blastp,blastx,realign,view	Query coverage per HSP
+qend	blastp,blastx,realign,view	End of alignment in query
+qframe	blastp,blastx,realign,view	Query frame
+qlen	blastp,blastx,realign,view	Query sequence length
+qnum	blastp,blastx,realign,view	Query ordinal id
+qqual	blastp,blastx,realign,view	Query quality values for the aligned part of the query
+qseq	blastp,blastx,realign,view	Aligned part of query sequence
+qseq_gapped	blastp,blastx,realign,view	Aligned part of query sequence (with gaps)
+qseq_translated	blastp,blastx,realign,view	Aligned part of query sequence (translated)
+qseqid	blastp,blastx,realign,view	Query Seq - id
+qstart	blastp,blastx,realign,view	Start of alignment in query
+qstrand	blastp,blastx,realign,view	Query strand
+qtitle	blastp,blastx,realign,view	Query title
+sacellular_root	blastp,blastx,realign,view	Unique subject acellular root(s), separated by a ';'
+sallseqid	blastp,blastx,realign,view	All subject Seq - id(s), separated by a ';'
+salltitles	blastp,blastx,realign,view	All Subject Title(s), separated by a '<>'
+sbiotype	blastp,blastx,realign,view	Unique subject biotype(s), separated by a ';'
+scellular_root	blastp,blastx,realign,view	Unique subject cellular root(s), separated by a ';'
+sclade	blastp,blastx,realign,view	Unique subject clade(s), separated by a ';'
+sclass	blastp,blastx,realign,view	Unique subject class(s), separated by a ';'
+scohort	blastp,blastx,realign,view	Unique subject cohort(s), separated by a ';'
+score	blastp,blastx,realign,view	Raw score
+scovhsp	blastp,blastx,realign,view	Subject coverage per HSP
+sdomain	blastp,blastx,realign,view	Unique subject domain(s), separated by a ';'
+send	blastp,blastx,realign,view	End of alignment in subject
+sfamily	blastp,blastx,realign,view	Unique subject family(s), separated by a ';'
+sforma	blastp,blastx,realign,view	Unique subject forma(s), separated by a ';'
+sforma_specialis	blastp,blastx,realign,view	Unique subject forma specialis(s), separated by a ';'
+sgenotype	blastp,blastx,realign,view	Unique subject genotype(s), separated by a ';'
+sgenus	blastp,blastx,realign,view	Unique subject genus(s), separated by a ';'
+sinfraclass	blastp,blastx,realign,view	Unique subject infraclass(s), separated by a ';'
+sinfraorder	blastp,blastx,realign,view	Unique subject infraorder(s), separated by a ';'
+sisolate	blastp,blastx,realign,view	Unique subject isolate(s), separated by a ';'
+skingdom	blastp,blastx,realign,view	Unique subject kingdom(s), separated by a ';'
+skingdoms	blastp,blastx,realign,view	Unique Subject Kingdom(s), separated by a ';'
+slen	blastp,blastx,realign,view	Subject sequence length
+slineages	blastp,blastx,realign,view	Unique Subject Lineage(s), separated by a '<>'
+smorph	blastp,blastx,realign,view	Unique subject morph(s), separated by a ';'
+snum	blastp,blastx,realign,view	Subject ordinal id
+sorder	blastp,blastx,realign,view	Unique subject order(s), separated by a ';'
+sparvorder	blastp,blastx,realign,view	Unique subject parvorder(s), separated by a ';'
+spathogroup	blastp,blastx,realign,view	Unique subject pathogroup(s), separated by a ';'
+sphylum	blastp,blastx,realign,view	Unique subject phylum(s), separated by a ';'
+sphylums	blastp,blastx,realign,view	Unique Subject Phylum(s), separated by a ';'
+srealm	blastp,blastx,realign,view	Unique subject realm(s), separated by a ';'
+sscinames	blastp,blastx,realign,view	Unique Subject Scientific Name(s), separated by a ';'
+ssection	blastp,blastx,realign,view	Unique subject section(s), separated by a ';'
+sseq	blastp,blastx,realign,view	Aligned part of subject sequence
+sseq_gapped	blastp,blastx,realign,view	Aligned part of subject sequence (with gaps)
+sseqid	blastp,blastx,realign,view	Subject Seq - id
+sseries	blastp,blastx,realign,view	Unique subject series(s), separated by a ';'
+sserogroup	blastp,blastx,realign,view	Unique subject serogroup(s), separated by a ';'
+sserotype	blastp,blastx,realign,view	Unique subject serotype(s), separated by a ';'
+sskingdoms	blastp,blastx,realign,view	Unique Subject Super Kingdom(s), separated by a ';'
+sspecies	blastp,blastx,realign,view	Unique subject species(s), separated by a ';'
+sspecies_group	blastp,blastx,realign,view	Unique subject species group(s), separated by a ';'
+sspecies_subgroup	blastp,blastx,realign,view	Unique subject species subgroup(s), separated by a ';'
+sstart	blastp,blastx,realign,view	Start of alignment in subject
+sstrain	blastp,blastx,realign,view	Unique subject strain(s), separated by a ';'
+ssubclass	blastp,blastx,realign,view	Unique subject subclass(s), separated by a ';'
+ssubcohort	blastp,blastx,realign,view	Unique subject subcohort(s), separated by a ';'
+ssubfamily	blastp,blastx,realign,view	Unique subject subfamily(s), separated by a ';'
+ssubgenus	blastp,blastx,realign,view	Unique subject subgenus(s), separated by a ';'
+ssubkingdom	blastp,blastx,realign,view	Unique subject subkingdom(s), separated by a ';'
+ssuborder	blastp,blastx,realign,view	Unique subject suborder(s), separated by a ';'
+ssubphylum	blastp,blastx,realign,view	Unique subject subphylum(s), separated by a ';'
+ssubsection	blastp,blastx,realign,view	Unique subject subsection(s), separated by a ';'
+ssubspecies	blastp,blastx,realign,view	Unique subject subspecies(s), separated by a ';'
+ssubtribe	blastp,blastx,realign,view	Unique subject subtribe(s), separated by a ';'
+ssubvariety	blastp,blastx,realign,view	Unique subject subvariety(s), separated by a ';'
+ssuperclass	blastp,blastx,realign,view	Unique subject superclass(s), separated by a ';'
+ssuperfamily	blastp,blastx,realign,view	Unique subject superfamily(s), separated by a ';'
+ssuperkingdom	blastp,blastx,realign,view	Unique subject superkingdom(s), separated by a ';'
+ssuperorder	blastp,blastx,realign,view	Unique subject superorder(s), separated by a ';'
+ssuperphylum	blastp,blastx,realign,view	Unique subject superphylum(s), separated by a ';'
+staxids	blastp,blastx,realign,view	Unique Subject Taxonomy ID(s), separated by a ';' (in numerical order)
+stitle	blastp,blastx,realign,view	Subject Title
+stribe	blastp,blastx,realign,view	Unique subject tribe(s), separated by a ';'
+svarietas	blastp,blastx,realign,view	Unique subject varietas(s), separated by a ';'

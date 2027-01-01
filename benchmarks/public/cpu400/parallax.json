@@ -1,0 +1,37 @@
+{
+  "D": {
+    "seconds": 1.921333178,
+    "rss_mib": 1882.20703125,
+    "rows": 25796,
+    "nonself": 24645,
+    "queries_nonself": 1099,
+    "self": 1151,
+    "max25": 983
+  },
+  "C16": {
+    "seconds": 1.869273668,
+    "rss_mib": 1844.515625,
+    "rows": 25796,
+    "nonself": 24645,
+    "queries_nonself": 1099,
+    "self": 1151,
+    "max25": 983
+  },
+  "P": {
+    "seconds": 19.216091856,
+    "rss_mib": 834.78125,
+    "rows": 26567,
+    "nonself": 25417,
+    "queries_nonself": 1107,
+    "self": 1150,
+    "max25": 1028
+  },
+  "shared": 21499,
+  "C_only": 3146,
+  "P_only": 3918,
+  "pair_jaccard": 0.7526870426775899,
+  "same_coordinates": 14955,
+  "top1_same": 932,
+  "common_queries": 1098,
+  "ratio_P_C": 10.279977825055415
+}

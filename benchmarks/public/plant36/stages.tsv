@@ -1,0 +1,220 @@
+tag	stage	group	seconds	shape	chunk
+D1	Opening the database	misc	0.0		
+D1	Opening the input file	misc	0.0		
+D1	Opening the output file	misc	0.0		
+D1	Loading query sequences	load_inputs	0.241		
+D1	Masking queries	mask	0.808		
+D1	Building query histograms	hist	0.602		
+D1	Seeking in database	misc	0.0		
+D1	Loading reference sequences	load_inputs	0.416		
+D1	Masking reference	mask	0.804		
+D1	Initializing temporary storage	misc	0.001		
+D1	Building reference histograms	hist	0.605		
+D1	Allocating buffers	misc	0.0		
+D1	Building reference seed array	seed_build	0.254	1	1
+D1	Building query seed array	seed_build	0.253	1	1
+D1	Computing hash join	join	0.406	1	1
+D1	Masking low complexity seeds	seed_mask	0.335	1	1
+D1	Searching alignments	scan	19.361	1	1
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.237	1	2
+D1	Building query seed array	seed_build	0.239	1	2
+D1	Computing hash join	join	0.408	1	2
+D1	Masking low complexity seeds	seed_mask	0.338	1	2
+D1	Searching alignments	scan	18.684	1	2
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.239	1	3
+D1	Building query seed array	seed_build	0.238	1	3
+D1	Computing hash join	join	0.418	1	3
+D1	Masking low complexity seeds	seed_mask	0.338	1	3
+D1	Searching alignments	scan	19.141	1	3
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.236	1	4
+D1	Building query seed array	seed_build	0.245	1	4
+D1	Computing hash join	join	0.412	1	4
+D1	Masking low complexity seeds	seed_mask	0.33	1	4
+D1	Searching alignments	scan	17.479	1	4
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.238	2	1
+D1	Building query seed array	seed_build	0.238	2	1
+D1	Computing hash join	join	0.41	2	1
+D1	Masking low complexity seeds	seed_mask	0.34	2	1
+D1	Searching alignments	scan	15.151	2	1
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.246	2	2
+D1	Building query seed array	seed_build	0.281	2	2
+D1	Computing hash join	join	0.413	2	2
+D1	Masking low complexity seeds	seed_mask	0.348	2	2
+D1	Searching alignments	scan	15.709	2	2
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.24	2	3
+D1	Building query seed array	seed_build	0.244	2	3
+D1	Computing hash join	join	0.401	2	3
+D1	Masking low complexity seeds	seed_mask	0.338	2	3
+D1	Searching alignments	scan	13.483	2	3
+D1	Deallocating memory	misc	0.0		
+D1	Building reference seed array	seed_build	0.241	2	4
+D1	Building query seed array	seed_build	0.282	2	4
+D1	Computing hash join	join	0.414	2	4
+D1	Masking low complexity seeds	seed_mask	0.339	2	4
+D1	Searching alignments	scan	14.521	2	4
+D1	Deallocating memory	misc	0.0		
+D1	Deallocating buffers	misc	0.063		
+D1	Clearing query masking	misc	0.038		
+D1	Computing alignments	extension	427.589		
+D1	Deallocating reference	misc	0.016		
+D1	Loading reference sequences	load_inputs	0.0		
+D1	Deallocating buffers	misc	0.0		
+D1	Deallocating queries	misc	0.001		
+D1	Loading query sequences	load_inputs	0.001		
+D1	Closing the input file	misc	0.0		
+D1	Closing the output file	misc	0.0		
+D1	Closing the database	misc	0.0		
+D1	Cleaning up	misc	0.0		
+D1	unreported and process boundaries	misc	0.08606596699996771		
+C1	Opening the database	misc	0.0		
+C1	Opening the input file	misc	0.0		
+C1	Opening the output file	misc	0.0		
+C1	Loading query sequences	load_inputs	0.247		
+C1	Masking queries	mask	0.721		
+C1	Building query histograms	hist	0.687		
+C1	Seeking in database	misc	0.0		
+C1	Loading reference sequences	load_inputs	0.409		
+C1	Masking reference	mask	0.794		
+C1	Initializing temporary storage	misc	0.002		
+C1	Building reference histograms	hist	0.848		
+C1	Allocating buffers	misc	0.0		
+C1	Building reference seed array	seed_build	0.247	1	1
+C1	Building query seed array	seed_build	0.244	1	1
+C1	Computing hash join	join	0.411	1	1
+C1	Masking low complexity seeds	seed_mask	0.233	1	1
+C1	Searching alignments	scan	18.181	1	1
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.2	1	2
+C1	Building query seed array	seed_build	0.237	1	2
+C1	Computing hash join	join	0.414	1	2
+C1	Masking low complexity seeds	seed_mask	0.234	1	2
+C1	Searching alignments	scan	15.15	1	2
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.197	1	3
+C1	Building query seed array	seed_build	0.199	1	3
+C1	Computing hash join	join	0.411	1	3
+C1	Masking low complexity seeds	seed_mask	0.233	1	3
+C1	Searching alignments	scan	13.814	1	3
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.219	1	4
+C1	Building query seed array	seed_build	0.212	1	4
+C1	Computing hash join	join	0.418	1	4
+C1	Masking low complexity seeds	seed_mask	0.23	1	4
+C1	Searching alignments	scan	11.994	1	4
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.194	2	1
+C1	Building query seed array	seed_build	0.198	2	1
+C1	Computing hash join	join	0.405	2	1
+C1	Masking low complexity seeds	seed_mask	0.23	2	1
+C1	Searching alignments	scan	10.094	2	1
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.211	2	2
+C1	Building query seed array	seed_build	0.226	2	2
+C1	Computing hash join	join	0.404	2	2
+C1	Masking low complexity seeds	seed_mask	0.237	2	2
+C1	Searching alignments	scan	10.761	2	2
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.202	2	3
+C1	Building query seed array	seed_build	0.196	2	3
+C1	Computing hash join	join	0.411	2	3
+C1	Masking low complexity seeds	seed_mask	0.237	2	3
+C1	Searching alignments	scan	8.268	2	3
+C1	Deallocating memory	misc	0.0		
+C1	Building reference seed array	seed_build	0.191	2	4
+C1	Building query seed array	seed_build	0.229	2	4
+C1	Computing hash join	join	0.409	2	4
+C1	Masking low complexity seeds	seed_mask	0.229	2	4
+C1	Searching alignments	scan	9.182	2	4
+C1	Deallocating memory	misc	0.0		
+C1	Deallocating buffers	misc	0.071		
+C1	Clearing query masking	misc	0.037		
+C1	Computing alignments	extension	436.005		
+C1	Deallocating reference	misc	0.021		
+C1	Loading reference sequences	load_inputs	0.0		
+C1	Deallocating buffers	misc	0.0		
+C1	Deallocating queries	misc	0.001		
+C1	Loading query sequences	load_inputs	0.001		
+C1	Closing the input file	misc	0.0		
+C1	Closing the output file	misc	0.0		
+C1	Closing the database	misc	0.0		
+C1	Cleaning up	misc	0.0		
+C1	unreported and process boundaries	misc	0.10388802599993596		
+Cram	Opening the database	misc	0.0		
+Cram	Opening the input file	misc	0.0		
+Cram	Opening the output file	misc	0.0		
+Cram	Loading query sequences	load_inputs	0.231		
+Cram	Masking queries	mask	0.715		
+Cram	Building query histograms	hist	0.672		
+Cram	Seeking in database	misc	0.0		
+Cram	Loading reference sequences	load_inputs	0.402		
+Cram	Masking reference	mask	0.719		
+Cram	Initializing temporary storage	misc	0.001		
+Cram	Building reference histograms	hist	0.678		
+Cram	Allocating buffers	misc	0.0		
+Cram	Building reference seed array	seed_build	0.214	1	1
+Cram	Building query seed array	seed_build	0.21	1	1
+Cram	Computing hash join	join	0.405	1	1
+Cram	Masking low complexity seeds	seed_mask	0.23	1	1
+Cram	Searching alignments	scan	16.99	1	1
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.22	1	2
+Cram	Building query seed array	seed_build	0.198	1	2
+Cram	Computing hash join	join	0.415	1	2
+Cram	Masking low complexity seeds	seed_mask	0.238	1	2
+Cram	Searching alignments	scan	15.035	1	2
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.196	1	3
+Cram	Building query seed array	seed_build	0.196	1	3
+Cram	Computing hash join	join	0.411	1	3
+Cram	Masking low complexity seeds	seed_mask	0.23	1	3
+Cram	Searching alignments	scan	13.578	1	3
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.197	1	4
+Cram	Building query seed array	seed_build	0.199	1	4
+Cram	Computing hash join	join	0.413	1	4
+Cram	Masking low complexity seeds	seed_mask	0.23	1	4
+Cram	Searching alignments	scan	11.647	1	4
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.217	2	1
+Cram	Building query seed array	seed_build	0.192	2	1
+Cram	Computing hash join	join	0.408	2	1
+Cram	Masking low complexity seeds	seed_mask	0.23	2	1
+Cram	Searching alignments	scan	10.19	2	1
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.203	2	2
+Cram	Building query seed array	seed_build	0.217	2	2
+Cram	Computing hash join	join	0.411	2	2
+Cram	Masking low complexity seeds	seed_mask	0.238	2	2
+Cram	Searching alignments	scan	11.107	2	2
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.195	2	3
+Cram	Building query seed array	seed_build	0.196	2	3
+Cram	Computing hash join	join	0.408	2	3
+Cram	Masking low complexity seeds	seed_mask	0.229	2	3
+Cram	Searching alignments	scan	8.084	2	3
+Cram	Deallocating memory	misc	0.0		
+Cram	Building reference seed array	seed_build	0.208	2	4
+Cram	Building query seed array	seed_build	0.232	2	4
+Cram	Computing hash join	join	0.408	2	4
+Cram	Masking low complexity seeds	seed_mask	0.234	2	4
+Cram	Searching alignments	scan	9.292	2	4
+Cram	Deallocating memory	misc	0.0		
+Cram	Deallocating buffers	misc	0.071		
+Cram	Clearing query masking	misc	0.037		
+Cram	Computing alignments	extension	422.632		
+Cram	Deallocating reference	misc	0.018		
+Cram	Loading reference sequences	load_inputs	0.0		
+Cram	Deallocating buffers	misc	0.0		
+Cram	Deallocating queries	misc	0.001		
+Cram	Loading query sequences	load_inputs	0.001		
+Cram	Closing the input file	misc	0.0		
+Cram	Closing the output file	misc	0.0		
+Cram	Closing the database	misc	0.0		
+Cram	Cleaning up	misc	0.0		
+Cram	unreported and process boundaries	misc	0.08017861400003312		

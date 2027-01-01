@@ -1,0 +1,73 @@
+{
+  "integer_transitions": 65536,
+  "scope": "Same signed int8 substitution values. Compare window maximum, not the terminal accumulator.",
+  "reset_example": {
+    "unbounded": 5,
+    "saturating": 5,
+    "ordinary_prefix": 1
+  },
+  "cap_example": {
+    "unbounded": 264,
+    "saturating": 255,
+    "ordinary_prefix": 264
+  },
+  "seed_routing_model": "Valid decimal digits or unavailable under the two default shapes. Excludes optional additional filters; this is a state-space check, not a frequency estimate.",
+  "possible_route_states": {
+    "8": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "0X",
+      "10",
+      "11",
+      "12",
+      "13",
+      "1X",
+      "20",
+      "21",
+      "22",
+      "23",
+      "2X",
+      "30",
+      "31",
+      "32",
+      "33",
+      "3X",
+      "X0",
+      "X1",
+      "X2",
+      "X3",
+      "XX"
+    ],
+    "9": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "0X",
+      "10",
+      "11",
+      "12",
+      "13",
+      "1X",
+      "20",
+      "21",
+      "22",
+      "23",
+      "2X",
+      "30",
+      "31",
+      "32",
+      "33",
+      "3X",
+      "X0",
+      "X1",
+      "X2",
+      "X3",
+      "XX"
+    ]
+  },
+  "packed_bits_per_position": 5,
+  "scan_arithmetic_checks": 409600
+}

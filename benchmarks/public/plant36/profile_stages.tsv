@@ -1,0 +1,69 @@
+tag	stage	seconds	calls
+DT	Opening the database	0.000522181	1
+DT	Opening the input file	4.1329000000000004e-05	1
+DT	Opening the output file	9.581e-06	1
+DT	Loading query sequences	0.038206022000000006	2
+DT	Masking queries	0.061007864	1
+DT	Building query histograms	0.038449703	1
+DT	Seeking in database	3.42e-07	1
+DT	Loading reference sequences	0.41840844800000004	2
+DT	Masking reference	0.8794476250000001	1
+DT	Initializing temporary storage	0.001209971	1
+DT	Building reference histograms	0.749029281	1
+DT	Allocating buffers	4.1079000000000004e-05	1
+DT	Building reference seed array	2.167619771	8
+DT	Building query seed array	0.135709831	8
+DT	Computing hash join	2.410620336	8
+DT	Masking low complexity seeds	0.122206524	8
+DT	Searching alignments	9.470662372	8
+DT	Deallocating memory	2.4147000000000004e-05	8
+DT	Deallocating buffers	0.04252212300000001	3
+DT	Clearing query masking	0.002567957	1
+DT	Allocating memory	1.6789938180000001	1
+DT	Loading trace points	0.40385039500000003	1
+DT	Sorting trace points	0.64614813	1
+DT	Computing partition	0.24551044100000002	1
+DT	workers	25.280371446	1
+DT	Freeing memory	0.208993261	1
+DT	align_outer	0.00016036000000000002	1
+DT	Deallocating reference	0.021050467	1
+DT	Deallocating queries	0.00023437900000000003	1
+DT	Closing the input file	1.387e-06	1
+DT	Closing the output file	8.182e-06	1
+DT	Closing the database	1.892e-06	1
+DT	Cleaning up	1.3900000000000001e-07	1
+DT	misc	0.1355702049999934	0
+CT	Opening the database	0.00040378200000000004	1
+CT	Opening the input file	3.6133e-05	1
+CT	Opening the output file	1.1564000000000001e-05	1
+CT	Loading query sequences	0.019976569000000003	2
+CT	Masking queries	0.047268116000000006	1
+CT	Building query histograms	0.051634168	1
+CT	Seeking in database	5.1777e-05	1
+CT	Loading reference sequences	0.41440842400000005	2
+CT	Masking reference	0.783257999	1
+CT	Initializing temporary storage	0.0012058230000000002	1
+CT	Building reference histograms	0.824044196	1
+CT	Allocating buffers	0.000109041	1
+CT	Building reference seed array	1.7969183480000002	8
+CT	Building query seed array	0.035608174000000006	8
+CT	Computing hash join	2.45108651	8
+CT	Masking low complexity seeds	0.16548433999999998	8
+CT	Searching alignments	6.8184715119999995	8
+CT	Deallocating memory	1.0309e-05	8
+CT	Deallocating buffers	0.039812503000000006	3
+CT	Clearing query masking	0.002382564	1
+CT	Allocating memory	0.867919467	1
+CT	Loading trace points	1.552562519	1
+CT	Sorting trace points	0.6452787170000001	1
+CT	Computing partition	0.257121831	1
+CT	workers	25.130561061	1
+CT	Freeing memory	0.131907508	1
+CT	align_outer	0.00019058	1
+CT	Deallocating reference	0.0238406	1
+CT	Deallocating queries	7.7637e-05	1
+CT	Closing the input file	1.4390000000000001e-06	1
+CT	Closing the output file	9.453e-06	1
+CT	Closing the database	2.256e-06	1
+CT	Cleaning up	1.8000000000000002e-07	1
+CT	misc	0.124938568999994	0

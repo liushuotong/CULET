@@ -1,0 +1,7 @@
+case	mode	ref	shared	only_mode	only_ref	identical_lines
+scope	F	C	14920	50481	2322	14408
+scope	F	U	63479	1922	8415	61330
+scope	R	C	14968	54989	2274	14829
+scope	R	U	68445	1512	3449	68425
+plant	F	C	23930	1406	715	23337
+plant	R	C	23954	1396	691	23725

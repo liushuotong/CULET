@@ -1,0 +1,43 @@
+label	case	t	method	rep	seconds	rows	exact	batches	lanes	columns	short_columns	vector_rows	short_rows	paired	overflow
+comparison	panel	32	D	0	8.724735553	551472	True								
+comparison	panel	32	old	0	7.927400116	551472	True								
+comparison	panel	32	dual	0	7.4955187	551472	True								
+comparison	panel	32	blocked	0	7.066219178	551472	True								
+comparison	panel	32	dual	1	7.298878524	551472	True								
+comparison	panel	32	blocked	1	7.098538563	551472	True								
+comparison	panel	32	old	1	7.951013469	551472	True								
+comparison	panel	32	blocked	2	7.085930005	551472	True								
+comparison	panel	32	old	2	7.954946659	551472	True								
+comparison	panel	32	dual	2	7.484029645	551472	True								
+final	algae	8	D	0	0.346628354	7702	True								
+final	algae	8	new	0	0.28825331	7702	True								
+final	ncbi	8	D	0	0.957013552	183	True								
+final	ncbi	8	new	0	0.650845238	183	True								
+final	scope	8	D	0	0.493276652	32419	True								
+final	scope	8	new	0	0.365009907	32419	True								
+final	lyrata	8	D	0	3.044506865	253002	True								
+final	lyrata	8	new	0	2.555057255	253002	True								
+final	ath	8	D	0	3.228671744	255542	True								
+final	ath	8	new	0	2.626575613	255542	True								
+final	subset	32	verify	0	50.255439714	2022359	True	1503741	22923311	852833071	26348172	110499340791	296804277	820497168	0
+final	subset	32	new	0	35.852606697	2022359	True								
+query_cache	panel	32	D	0	7.709723314	551472	True								
+query_cache	panel	32	verify	0	9.001388004	551472	True	264279	4003657	148339202	4323789	19521020273	48904625	142921882	0
+query_cache	panel	32	A	0	7.110610765	551472	True								
+query_cache	panel	32	B	0	7.058401442	551472	True								
+query_cache	panel	32	B	1	7.074873378	551472	True								
+query_cache	panel	32	A	1	7.06385037	551472	True								
+query_cache	panel	32	B	2	7.094661029	551472	True								
+query_cache	panel	32	A	2	7.086922833	551472	True								
+query_cache	panel	32	A	3	7.106591824	551472	True								
+query_cache	panel	32	B	3	7.05026689	551472	True								
+v1	panel	32	D	0	7.674118683	551472	True								
+v1	panel	32	verify	0	9.155672503	551472	True	264279	4003657	148339202	4323789	19521020273	48904625	142921882	0
+v1	panel	32	old	0	7.976288746	551472	True								
+v1	panel	32	new	0	7.470044949	551472	True								
+v1	panel	32	legacy	0	7.948593405	551472	True								
+v2	panel	32	D	0	7.622064771	551472	True								
+v2	panel	32	verify	0	8.700598783	551472	True	264279	4003657	148339202	4323789	19521020273	48904625	142921882	0
+v2	panel	32	old	0	8.079173699	551472	True								
+v2	panel	32	new	0	7.082273069	551472	True								
+v2	panel	32	legacy	0	8.184699135	551472	True								

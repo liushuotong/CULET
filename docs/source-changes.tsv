@@ -1,0 +1,75 @@
+path	status	added_lines	removed_lines	area	change_en	change_zh
+src/align/align.cpp	modified	13	5	Alignment	Group hits by query and preserve the original query offset across tiles.	按查询区间组织种子命中，支持分片的绝对查询起点。
+src/align/align.h	modified	1	1	Alignment	Pass an optional first query ID to the alignment driver.	为 align_queries 增加首个查询编号，默认从零开始。
+src/align/culling.cpp	modified	18	6	Alignment	Use stable best-HSP selection and partial sorting when the result can be truncated.	单个最佳 HSP 用稳定首选，允许截断的列表只排需要输出的部分。
+src/align/extend.cpp	modified	36	4	Alignment	Rank targets, expand packed anchors in selected chunks and reuse eligible first-pass remote traceback.	对目标排序，在入选批次中解压种子。远缘模式可复用首轮回溯结果。
+src/align/gapped_score.cpp	modified	15	12	Alignment	Choose remote band padding from the unaligned flanks, protect empty bounds and select the best HSP.	远缘模式按未覆盖侧翼设带宽，规避首个空带的整数溢出。
+src/align/load_hits.h	modified	14	6	Alignment	Group by subject coordinate, use the offset directory and defer fine ordering.	按目标位置分组，复用位置索引，按需恢复细部顺序。
+src/align/ungapped.cpp	modified	6	2	Alignment	Skip repeated sorts on ordered anchors and diagonal segments.	输入已有序时跳过种子和对角线片段的重复排序。
+src/culet/order.h	added	88	0	Alignment	Select best HSPs, rank targets and group query records.	稳定选择最佳 HSP，执行按分数排序及查询分组。
+CMakeLists.txt	modified	46	24	Build and packaging	Build culet, optional CUDA, remote and bitmap tests, test dependencies and license installation.	构建目标改为 culet，加入可选 CUDA、位图和远缘测试、许可安装、建库测试依赖。
+src/compile-osx.sh	modified	3	3	Build and packaging	Use the culet executable name for universal macOS builds.	合并两个 macOS 架构的 culet 可执行文件。
+src/basic/basic.cpp	modified	1	1	CLI	Change the program identifier to culet.	程序名改为 culet，保留上游版本基准。
+src/basic/config.cpp	modified	21	4	CLI	Register remote for blastp and blastx, validate conflicts and display fork attribution.	给 blastp 和 blastx 增加远缘参数，检查冲突，标明独立分支。
+src/basic/config.h	modified	2	1	CLI	Store the remote selection flag.	只保留一个远缘布尔开关。
+src/run/main.cpp	modified	11	2	CLI	Select the CPU or optional device engine, identify the fork and report bitmap counters.	设置 CPU 引擎和可选设备，区分程序版本，提供位图统计。
+src/util/command_line_parser.cpp	modified	4	4	CLI	Use the fork name in usage text and errors.	帮助和报错采用 culet 命令名。
+src/culet/edge_index.h	added	84	0	Chaining	Store predecessor edges by index without moving unrelated nodes.	对角线前驱边按索引组织，避免移动其他节点。
+src/legacy/chaining/aligner.h	modified	0	1	Chaining	Move the window storage out of the aligner class.	移除原静态窗口成员，窗口资源移到执行处。
+src/legacy/chaining/diag_graph.h	modified	27	1	Chaining	Index predecessor edges with fallbacks for zero scores and tie handling.	增加前驱边索引，保留零分节点和同分处理规则。
+src/legacy/chaining/greedy_align.cpp	modified	17	7	Chaining	Reuse map node allocation per thread.	每线程复用有序窗口节点分配池。
+src/culet/xdrop.h	added	117	0	Dynamic programming	Evaluate eight ordered prefix positions and retain the X-drop stopping rule.	按序计算八个位置的分数前缀并保留停止规则。
+src/dp/swipe/banded_matrix.h	modified	122	13	Dynamic programming	Use rolling score storage and optional recovery of traceback state.	分数模式使用滚动状态，支持分段恢复回溯信息。
+src/dp/swipe/banded_swipe.h	modified	145	16	Dynamic programming	Manage query-local workspaces, vector batches, overflow and traceback.	组织查询缓存、向量批次、溢出处理和回溯调度。
+src/dp/swipe/score16.h	added	330	0	Dynamic programming	Add 16-bit score kernels and overflow checks.	16 位打分内核、溢出检查和精度回退。
+src/dp/swipe/score8.h	added	271	0	Dynamic programming	Add 8-bit score kernels with saturation checks.	8 位打分内核与饱和检查。
+src/dp/swipe/single_band.h	added	239	0	Dynamic programming	Vectorize adjacent rows of a single surviving target.	单通道批次在查询侧并行处理相邻行。
+src/dp/swipe/swipe.h	modified	7	2	Dynamic programming	Broadcast uniform composition biases when no channel masking is needed.	通道掩码为零且偏置一致时直接广播。
+src/dp/swipe/swipe_wrapper.cpp	modified	42	8	Dynamic programming	Check optional device dispatch and provide CPU fallback.	为可用的设备路径增加检查和 CPU 回退。
+src/dp/swipe/target_iterator.h	modified	21	9	Dynamic programming	Read target letters directly during a live batch.	按目标批次有效期读取原字母，减少重复复制。
+src/dp/ungapped_align.cpp	modified	4	0	Dynamic programming	Dispatch eligible ungapped extensions to an ordered X-drop kernel.	满足条件时使用有序前缀和 X-drop 内核。
+src/dp/ungapped_simd.cpp	modified	7	4	Dynamic programming	Advance initialized pointers only while another block remains.	只推进已初始化指针，末块后停止推进。
+src/culet/banded.cu	added	328	0	Experimental CUDA	Implement the optional CUDA alignment kernel. Unvalidated.	实现可选带状动态规划 CUDA 内核，未完成验证。
+src/culet/device.h	added	33	0	Experimental CUDA	Declare host and device job interfaces.	定义主机和设备任务接口。
+src/culet/device_dispatch.h	added	201	0	Experimental CUDA	Check device eligibility, precision and fallback.	检查任务可用性、精度和回退路径。
+src/data/block/block.cpp	modified	7	11	Input	Synchronize accesses to packed sequence masking flags.	掩蔽状态读写共用锁，避免多个线程写同一压缩标志字。
+src/data/sequence_file.cpp	modified	5	1	Input	Exclude the DMND terminator when exporting FASTA with getseq.	getseq 导出前去掉 DMND 记录末尾的 0xff 分隔符。
+src/masking/tantan.cpp	modified	45	22	Input	Size masking workspaces for observed letters and sequence lengths.	按实际长度与出现的字母分配掩蔽缓存。
+src/output/blast_tab_format.cpp	modified	15	1	Output	Cache the standard twelve field callbacks and their original formatting.	默认 12 列复用相同格式回调，保留数值舍入。
+src/output/output_format.h	modified	1	0	Output	Store the default output plan.	保存默认字段对应的回调指针。
+src/culet/remote.h	added	541	0	Remote search	Search proteins or translated contexts with three four-position seeds, 32-letter windows and bounded X-drop.	以三组四位种子、32 位点窗口和有界 X-drop 搜索蛋白序列和翻译阅读框。
+src/culet/seed_span.h	added	166	0	Remote search	Provide optional anchor compression, deferred expansion and shared X-drop scans for blastp.	可选的种子压缩、按需解码及滑窗最大值，限 blastp。
+src/culet/policy.h	added	45	0	Scheduling	Configure CPU, reference and optional device paths.	选择 CPU、参考和可选设备路径。
+src/run/config.h	modified	4	1	Scheduling	Store query and target position indexes and order pool lifetimes.	保存查询和目标位置目录，调整线程池和命中缓存生命周期。
+src/run/double_indexed.cpp	modified	54	10	Scheduling	Connect remote search, ordered tiles and position indexes and handle null filters safely.	衔接远缘入口、分片扩展和位置目录，修复空过滤器访问。
+src/search/hit_buffer.cpp	modified	67	42	Scheduling	Handle writer failures and coalesce reads within the memory budget.	改进写入异常收尾、按内存分组合并读取和单缓冲分配。
+src/search/hit_buffer.h	modified	11	3	Scheduling	Locate query bins with binary search and load groups of bins.	通过二分查找定位查询分箱，支持按组合并回读。
+src/search/seed_array/seed_workers.h	added	128	0	Scheduling	Reuse seed workers across enumeration and join tasks.	在线程池复用种子生成和连接任务。
+src/culet/bitmap.h	added	169	0	Seed search	Implement bit-sliced and sparse thresholds for nine and eleven matches.	实现 9 和 11 位匹配阈值、位平面及稀疏位判断。
+src/culet/positions.h	added	56	0	Seed search	Map global offsets to sequence IDs using a page directory.	用分页目录将全局位置映射到序列。
+src/data/seed_set.cpp	modified	20	8	Seed search	Reuse query seed filters only when the input stream and capacity match.	容量和输入流匹配时才复用查询种子预过滤表。
+src/search/hamming/hit_field.h	modified	26	13	Seed search	Expose 64-bit hit rows and allocate only the words needed.	给每个查询提供按 64 位字操作的命中位图。
+src/search/hamming/kernel.h	modified	26	4	Seed search	Filter singleton pairs directly and route dense groups to the tiled filter.	单对位置直接筛选，密集组转入分块位图。
+src/search/hamming/stage1_2.cpp	modified	3	1	Seed search	Flush per-thread bitmap statistics after a join.	在分派批次结束时汇总线程位图计数。
+src/search/hamming/tile_filter.h	added	246	0	Seed search	Screen 48-letter fingerprint tiles and support bitmap threshold dispatch.	实现分块指纹、可选位置预筛和 48 位点阈值。
+src/search/left_most.h	modified	5	7	Seed search	Inspect matching witness bits during leftmost-seed filtering.	按置位位置查找左侧重复种子。
+src/search/search.h	modified	11	3	Seed search	Share search context and guard the ordinary blastp fingerprint path.	复用搜索上下文，约束常规模式指纹加速的条件。
+src/search/seed_array/enum_seeds.h	modified	34	12	Seed search	Replay the eligible seed positions for a matching enumeration.	可在原形状与分块下重放已通过的种子位置。
+src/search/seed_array/seed_array_impl.h	modified	33	6	Seed search	Reuse partition buffers, seed workers and routing data.	复用分区缓冲和工作线程，消费位置位图。
+src/search/seed_array/seed_histogram.cpp	modified	97	1	Seed search	Record bounded seed routes during histogram construction.	统计种子时构建受内存预算限制的位置索引。
+src/search/seed_array/seed_histogram.h	modified	8	0	Seed search	Match reusable routes to their owning histogram.	保存路由所有者及匹配条件，防止混用不同直方图。
+src/search/seed_array/seed_routes.h	added	81	0	Seed search	Store valid seed positions by shape and index chunk.	按形状和分块存放有效种子位置。
+src/search/seed_complexity.cpp	modified	97	11	Seed search	Use combinatorial bounds to reject some low-complexity words.	用组合计数上界快速排除部分低复杂度种子。
+src/search/setup.cpp	modified	4	2	Seed search	Select remote query bins and the fast banded extension policy.	选择远缘模式的分箱数和快速带状扩展。
+src/search/stage0.cpp	modified	128	38	Seed search	Reuse join scratch space and coordinate seed workers.	复用哈希连接临时数组，协调种子工作线程。
+src/search/stage2.h	modified	110	11	Seed search	Look up coordinates and deduplicate or compact eligible windows.	增加位置定位、窗口去重及压紧路径。
+src/search/window_cache.h	added	115	0	Seed search	Cache position and mask witnesses for compacted windows.	缓存位点与掩码，压缩通过去重的窗口。
+src/test/bitmap_threshold.cpp	added	102	0	Tests	Check bitmaps, masks and tails against scalar predicates.	独立标量核对位图阈值、掩码和尾块。
+src/test/remote.cmake	added	38	0	Tests	Test both join directions, thread counts, option combinations and rejection of retired flags.	检查方向、线程、开关和失效参数。
+src/test/test.cmake	modified	1	1	Tests	Invoke culet in output comparisons.	回归测试改用 culet 可执行文件。
+src/test/test.ps1	modified	1	1	Tests	Use a relative executable path in the inherited Windows helper.	用相对路径替换上游 Windows 测试的固定路径。
+src/test/test_exit_code.cmake	modified	1	1	Tests	Invoke culet in exit-code tests.	退出码检查改用 culet。
+src/util/algo/hash_join.h	modified	4	4	Utilities	Write packed counts through the alignment-safe setter.	使用安全的计数字段写入方法。
+src/util/algo/pattern_matcher.h	modified	53	11	Utilities	Specialize matching by actual shape masks and handle empty pattern lists.	按实际形状掩码特化匹配，处理空模式。
+src/util/data_structures/double_array.h	modified	12	5	Utilities	Access unaligned group headers through byte copies.	用字节复制访问可能未对齐的组头。
+src/util/text_buffer.h	modified	5	6	Utilities	Keep native field encoding without unaligned stores.	对非对齐字段使用 memcpy 并保留原编码。

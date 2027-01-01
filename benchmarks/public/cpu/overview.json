@@ -1,0 +1,49 @@
+{
+  "timing": {
+    "8": {
+      "geomean_D_C": 1.2126590500458452,
+      "wins": 30,
+      "pairs": 30,
+      "matches": 30
+    },
+    "32": {
+      "geomean_D_C": 1.2546146507684686,
+      "wins": 30,
+      "pairs": 30,
+      "matches": 30
+    }
+  },
+  "counts": [
+    {
+      "group": "warmup",
+      "match": "True",
+      "n": 10
+    },
+    {
+      "group": "timed",
+      "match": "True",
+      "n": 60
+    },
+    {
+      "group": "checks",
+      "match": "True",
+      "n": 39
+    },
+    {
+      "group": "database",
+      "match": "True",
+      "n": 5
+    },
+    {
+      "group": "thread_change",
+      "match": "False",
+      "n": 6
+    },
+    {
+      "group": "thread_change",
+      "match": "True",
+      "n": 9
+    }
+  ],
+  "exceptions": []
+}

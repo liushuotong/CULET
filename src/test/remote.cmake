@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Exercise both join directions, boundary residues, masking and user-visible TSVs.
+file(READ "${TD}/1.faa" raw)
+string(REGEX REPLACE "^>[^\n]*\n" "" seq "${raw}")
+string(STRIP "${seq}" seq)
+set(folder "${CMAKE_CURRENT_BINARY_DIR}/remote-test")
+file(MAKE_DIRECTORY "${folder}")
+file(WRITE "${folder}/q.fa" ">probe\n${seq}\n>short\nACD\n>invalid\nXXXXXXXXXXXX\n")
+file(WRITE "${folder}/t.fa" ">ref\n${seq}\n>tiny\nVV\n>ambig\nXXXXX\n")
+string(REPEAT "XXXXXXXXXXXX\n" 400 pad)
+file(WRITE "${folder}/stream.fa" ">ref\n${seq}\n>tiny\nVV\n>ambig\nXXXXX\n>masked\n${pad}")
+foreach(bitmap 0 1)
+  foreach(compact 0 1)
+    foreach(db t stream)
+      foreach(t 1 3)
+        execute_process(COMMAND "${CMAKE_COMMAND}" -E env "CULET_BITMAP=${bitmap}" "CULET_COMPACT_SEEDS=${compact}"
+          "${EXE}" blastp --remote --quiet -q "${folder}/q.fa" -d "${folder}/${db}.fa" -p ${t}
+          -f 6 qseqid sseqid bitscore qstart qend sstart send
+          RESULT_VARIABLE rc OUTPUT_VARIABLE hits ERROR_VARIABLE err)
+        if(NOT rc EQUAL 0 OR NOT hits MATCHES "^probe.ref." OR hits MATCHES "(invalid|ambig|tiny|short|masked)")
+          message(FATAL_ERROR "Remote search failed: ${hits} ${err}")
+        endif()
+        if(NOT DEFINED ref)
+          set(ref "${hits}")
+        elseif(NOT hits STREQUAL ref)
+          message(FATAL_ERROR "Remote output changed across threads, traversal or CPU options")
+        endif()
+      endforeach()
+    endforeach()
+  endforeach()
+endforeach()
+foreach(invalid "--remote;--ultra-sensitive" "--remote-fast")
+  execute_process(COMMAND "${EXE}" blastp ${invalid} -d "${folder}/t.fa" -q "${folder}/q.fa"
+    RESULT_VARIABLE rc OUTPUT_QUIET ERROR_VARIABLE err)
+  if(rc EQUAL 0 OR NOT err MATCHES "remote")
+    message(FATAL_ERROR "Expected rejection of ${invalid}, got: ${err}")
+  endif()
+endforeach()

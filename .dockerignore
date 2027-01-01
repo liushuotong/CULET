@@ -1,0 +1,13 @@
+.git
+.vs
+out
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+benchmarks/*_20*
+dist
+.github
+**/__pycache__
+.env

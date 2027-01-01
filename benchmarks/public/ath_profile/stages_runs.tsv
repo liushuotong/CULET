@@ -1,0 +1,1089 @@
+case	threads	tool	key	phase	ms	cpu	calls	peak
+ath	32	D	ath.32.D.trace.2	Opening the database	0.021707	0.022231	1	16.75
+ath	32	D	ath.32.D.trace.3	Opening the database	0.021855	0.022399	1	16.75
+ath	32	D	ath.32.D.trace.4	Opening the database	0.020264	0.020803	1	16.75
+ath	32	D	ath.32.D.trace.5	Opening the database	0.02266	0.023157	1	16.75
+ath	32	D	ath.32.D.trace.2	Opening the input file	0.01144	0.011842	1	16.75
+ath	32	D	ath.32.D.trace.3	Opening the input file	0.013985	0.014402	1	16.75
+ath	32	D	ath.32.D.trace.4	Opening the input file	0.011946	0.012324	1	16.75
+ath	32	D	ath.32.D.trace.5	Opening the input file	0.016474	0.016876	1	16.75
+ath	32	D	ath.32.D.trace.2	Opening the output file	0.017735	0.018096	1	16.75
+ath	32	D	ath.32.D.trace.3	Opening the output file	0.020315	0.020691	1	16.75
+ath	32	D	ath.32.D.trace.4	Opening the output file	0.021442	0.021813	1	16.75
+ath	32	D	ath.32.D.trace.5	Opening the output file	0.018788	0.019155	1	16.75
+ath	32	D	ath.32.D.trace.2	Loading query sequences	8.074381	41.753159000000004	2	346.33203125
+ath	32	D	ath.32.D.trace.3	Loading query sequences	8.141635	41.518719999999995	2	350.703125
+ath	32	D	ath.32.D.trace.4	Loading query sequences	8.08002	41.225218000000005	2	349.328125
+ath	32	D	ath.32.D.trace.5	Loading query sequences	7.8128649999999995	41.347359	2	349.0703125
+ath	32	D	ath.32.D.trace.2	Masking queries	22.642203	696.034845	1	183.19921875
+ath	32	D	ath.32.D.trace.3	Masking queries	22.956518	680.340383	1	181.6796875
+ath	32	D	ath.32.D.trace.4	Masking queries	23.238653	683.435673	1	181.3828125
+ath	32	D	ath.32.D.trace.5	Masking queries	22.73977	693.910518	1	182.86328125
+ath	32	D	ath.32.D.trace.2	Building query histograms	13.137329	375.629652	1	183.19921875
+ath	32	D	ath.32.D.trace.3	Building query histograms	13.216092	374.449007	1	181.6796875
+ath	32	D	ath.32.D.trace.4	Building query histograms	12.574063	376.353234	1	181.3828125
+ath	32	D	ath.32.D.trace.5	Building query histograms	13.254875	375.333997	1	182.86328125
+ath	32	D	ath.32.D.trace.2	Seeking in database	0.000338	0.000652	1	183.19921875
+ath	32	D	ath.32.D.trace.3	Seeking in database	0.000488	0.00079	1	181.6796875
+ath	32	D	ath.32.D.trace.4	Seeking in database	0.000519	0.000676	1	181.3828125
+ath	32	D	ath.32.D.trace.5	Seeking in database	0.000332	0.000511	1	182.86328125
+ath	32	D	ath.32.D.trace.2	Loading reference sequences	8.413105	8.411222	2	346.33203125
+ath	32	D	ath.32.D.trace.3	Loading reference sequences	8.462362	8.421768	2	350.703125
+ath	32	D	ath.32.D.trace.4	Loading reference sequences	8.105526	8.103037	2	349.328125
+ath	32	D	ath.32.D.trace.5	Loading reference sequences	9.161009	9.147858999999999	2	349.0703125
+ath	32	D	ath.32.D.trace.2	Masking reference	22.338387	691.66178	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Masking reference	22.604457	695.87387	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Masking reference	22.319711	678.683545	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Masking reference	23.293641	721.205743	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Initializing temporary storage	0.339595	0.531484	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Initializing temporary storage	0.439315	0.678055	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Initializing temporary storage	0.442174	0.898704	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Initializing temporary storage	0.398185	1.067164	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Building reference histograms	12.684702	377.201573	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Building reference histograms	13.240825	378.032621	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Building reference histograms	12.975634	378.987146	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Building reference histograms	15.667803	424.004944	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Allocating buffers	0.025895	0.026124	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Allocating buffers	0.027123	0.027371	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Allocating buffers	0.073655	0.074203	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Allocating buffers	0.081438	0.081919	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Building reference seed array	49.53936	1096.630737	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Building reference seed array	44.784287	1115.359751	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Building reference seed array	48.991016	1129.9600460000001	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Building reference seed array	50.477401	1193.0570510000002	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Building query seed array	44.26616099999999	1113.837106	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Building query seed array	44.063057	1122.158946	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Building query seed array	44.785074	1138.8118060000002	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Building query seed array	45.678841	1199.494784	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Computing hash join	59.709689000000004	1551.491034	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Computing hash join	57.904267999999995	1502.587197	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Computing hash join	58.737835000000004	1530.968911	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Computing hash join	60.360842	1539.9351459999998	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Masking low complexity seeds	30.147773	733.4522059999999	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Masking low complexity seeds	30.431326	740.402791	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Masking low complexity seeds	31.235711	751.227402	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Masking low complexity seeds	31.007407999999998	781.544415	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Searching alignments	334.6330300000001	8920.729682000001	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Searching alignments	336.448531	8966.886484999999	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Searching alignments	361.938738	9598.617537	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Searching alignments	378.514138	10152.047558999999	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Deallocating memory	0.015399	0.017414	8	194.8828125
+ath	32	D	ath.32.D.trace.3	Deallocating memory	0.014603	0.016450000000000003	8	194.30859375
+ath	32	D	ath.32.D.trace.4	Deallocating memory	0.015177	0.017543	8	194.5078125
+ath	32	D	ath.32.D.trace.5	Deallocating memory	0.016114	0.018206	8	194.95703125
+ath	32	D	ath.32.D.trace.2	Deallocating buffers	1.2051049999999999	1.205886	3	346.33203125
+ath	32	D	ath.32.D.trace.3	Deallocating buffers	1.426413	1.2954590000000001	3	350.703125
+ath	32	D	ath.32.D.trace.4	Deallocating buffers	1.6412330000000002	1.63602	3	349.328125
+ath	32	D	ath.32.D.trace.5	Deallocating buffers	1.383399	1.3842919999999999	3	349.0703125
+ath	32	D	ath.32.D.trace.2	Clearing query masking	0.8345	0.835229	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Clearing query masking	0.666943	0.667494	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Clearing query masking	0.820668	0.821189	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Clearing query masking	0.696204	0.696732	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Allocating memory	14.478022	14.464697	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Allocating memory	14.983763	14.975993	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Allocating memory	14.892755	14.872167	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Allocating memory	14.601174	14.584302	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Loading trace points	16.404806	40.18064	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Loading trace points	14.634771	38.107336	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Loading trace points	12.99828	35.811277	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Loading trace points	16.815379	41.263219	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Sorting trace points	2.619474	55.955119	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Sorting trace points	2.715552	58.117527	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Sorting trace points	2.629112	56.167509	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Sorting trace points	2.627273	56.31454	1	194.95703125
+ath	32	D	ath.32.D.trace.2	Computing partition	0.412753	0.413276	1	194.8828125
+ath	32	D	ath.32.D.trace.3	Computing partition	0.420495	0.420897	1	194.30859375
+ath	32	D	ath.32.D.trace.4	Computing partition	0.411473	0.41191	1	194.5078125
+ath	32	D	ath.32.D.trace.5	Computing partition	0.415989	0.416388	1	194.95703125
+ath	32	D	ath.32.D.trace.2	extension	1050.741217	33177.366301	1	346.33203125
+ath	32	D	ath.32.D.trace.3	extension	1076.791923	33655.156285	1	350.703125
+ath	32	D	ath.32.D.trace.4	extension	1220.600469	37857.404813	1	349.328125
+ath	32	D	ath.32.D.trace.5	extension	1233.710853	38337.593294	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Freeing memory	2.609787	2.606032	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Freeing memory	2.029747	2.024071	1	350.703125
+ath	32	D	ath.32.D.trace.4	Freeing memory	2.097493	2.098275	1	349.328125
+ath	32	D	ath.32.D.trace.5	Freeing memory	2.523826	2.524581	1	349.0703125
+ath	32	D	ath.32.D.trace.2	align_outer	0.104374	0.099568	1	346.33203125
+ath	32	D	ath.32.D.trace.3	align_outer	0.09986	0.095504	1	350.703125
+ath	32	D	ath.32.D.trace.4	align_outer	0.086329	0.082027	1	349.328125
+ath	32	D	ath.32.D.trace.5	align_outer	0.11443	0.110415	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Deallocating reference	0.407476	0.407709	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Deallocating reference	0.425223	0.425478	1	350.703125
+ath	32	D	ath.32.D.trace.4	Deallocating reference	0.384113	0.384445	1	349.328125
+ath	32	D	ath.32.D.trace.5	Deallocating reference	0.602577	0.602935	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Deallocating queries	0.408974	0.409184	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Deallocating queries	0.37239	0.372604	1	350.703125
+ath	32	D	ath.32.D.trace.4	Deallocating queries	0.619423	0.619717	1	349.328125
+ath	32	D	ath.32.D.trace.5	Deallocating queries	0.380172	0.380408	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Closing the input file	0.001302	0.001444	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Closing the input file	0.001404	0.001529	1	350.703125
+ath	32	D	ath.32.D.trace.4	Closing the input file	0.001395	0.001549	1	349.328125
+ath	32	D	ath.32.D.trace.5	Closing the input file	0.001368	0.001499	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Closing the output file	0.005889	0.00603	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Closing the output file	0.006656	0.006786	1	350.703125
+ath	32	D	ath.32.D.trace.4	Closing the output file	0.007336	0.007492	1	349.328125
+ath	32	D	ath.32.D.trace.5	Closing the output file	0.007205	0.007349	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Closing the database	0.001792	0.001929	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Closing the database	0.002046	0.002179	1	350.703125
+ath	32	D	ath.32.D.trace.4	Closing the database	0.002172	0.002319	1	349.328125
+ath	32	D	ath.32.D.trace.5	Closing the database	0.001864	0.002003	1	349.0703125
+ath	32	D	ath.32.D.trace.2	Cleaning up	0.00015	0.000283	1	346.33203125
+ath	32	D	ath.32.D.trace.3	Cleaning up	0.00015	0.000273	1	350.703125
+ath	32	D	ath.32.D.trace.4	Cleaning up	0.000139	0.000281	1	349.328125
+ath	32	D	ath.32.D.trace.5	Cleaning up	0.00014	0.000274	1	349.0703125
+ath	32	D	ath.32.D.trace.2	outside	17.946126999999706	18.767834000005678		
+ath	32	D	ath.32.D.trace.3	outside	18.112595999999712	20.138888000015868		
+ath	32	D	ath.32.D.trace.4	outside	18.26215400000001	19.156388999996125		
+ath	32	D	ath.32.D.trace.5	outside	17.432164999999486	18.376406000003044		
+ath	32	C	ath.32.C.trace.2	Opening the database	0.02117	0.02185	1	16.75
+ath	32	C	ath.32.C.trace.3	Opening the database	0.022812	0.023246	1	16.75
+ath	32	C	ath.32.C.trace.4	Opening the database	0.020222	0.020778	1	16.75
+ath	32	C	ath.32.C.trace.5	Opening the database	0.015373	0.015676	1	16.75
+ath	32	C	ath.32.C.trace.2	Opening the input file	0.014795	0.01522	1	16.75
+ath	32	C	ath.32.C.trace.3	Opening the input file	0.013206	0.013611	1	16.75
+ath	32	C	ath.32.C.trace.4	Opening the input file	0.01392	0.014314	1	16.75
+ath	32	C	ath.32.C.trace.5	Opening the input file	0.009356	0.009505	1	16.75
+ath	32	C	ath.32.C.trace.2	Opening the output file	0.018036	0.018386	1	16.75
+ath	32	C	ath.32.C.trace.3	Opening the output file	0.019092	0.019457	1	16.75
+ath	32	C	ath.32.C.trace.4	Opening the output file	0.019679	0.020028	1	16.75
+ath	32	C	ath.32.C.trace.5	Opening the output file	0.010692	0.010822	1	16.75
+ath	32	C	ath.32.C.trace.2	Loading query sequences	8.07847	40.495065000000004	2	327.69921875
+ath	32	C	ath.32.C.trace.3	Loading query sequences	8.190024000000001	40.245792	2	341.12109375
+ath	32	C	ath.32.C.trace.4	Loading query sequences	9.011941	41.62524	2	336.49609375
+ath	32	C	ath.32.C.trace.5	Loading query sequences	6.817354	34.546803000000004	2	326.3046875
+ath	32	C	ath.32.C.trace.2	Masking queries	15.519986	473.125619	1	28.6875
+ath	32	C	ath.32.C.trace.3	Masking queries	15.476438	466.229607	1	29.796875
+ath	32	C	ath.32.C.trace.4	Masking queries	16.110869	471.83849	1	27.34375
+ath	32	C	ath.32.C.trace.5	Masking queries	15.746554	462.532373	1	27.6796875
+ath	32	C	ath.32.C.trace.2	Building query histograms	16.7007	419.337784	1	37.890625
+ath	32	C	ath.32.C.trace.3	Building query histograms	16.772394	418.133289	1	38.09375
+ath	32	C	ath.32.C.trace.4	Building query histograms	17.019861	418.872236	1	37.58984375
+ath	32	C	ath.32.C.trace.5	Building query histograms	16.881235	415.722208	1	36.7734375
+ath	32	C	ath.32.C.trace.2	Seeking in database	0.000221	0.000473	1	37.890625
+ath	32	C	ath.32.C.trace.3	Seeking in database	0.000544	0.000787	1	38.09375
+ath	32	C	ath.32.C.trace.4	Seeking in database	0.000243	0.000555	1	37.58984375
+ath	32	C	ath.32.C.trace.5	Seeking in database	0.000838	0.001433	1	36.7734375
+ath	32	C	ath.32.C.trace.2	Loading reference sequences	8.062593999999999	8.050505	2	327.69921875
+ath	32	C	ath.32.C.trace.3	Loading reference sequences	8.444148	8.439517	2	341.12109375
+ath	32	C	ath.32.C.trace.4	Loading reference sequences	8.100021	8.098067	2	336.49609375
+ath	32	C	ath.32.C.trace.5	Loading reference sequences	9.209518000000001	9.195057	2	326.3046875
+ath	32	C	ath.32.C.trace.2	Masking reference	16.395747	466.536458	1	59.890625
+ath	32	C	ath.32.C.trace.3	Masking reference	15.861593	469.067151	1	60.0859375
+ath	32	C	ath.32.C.trace.4	Masking reference	16.252465	473.351804	1	59.58984375
+ath	32	C	ath.32.C.trace.5	Masking reference	16.70834	477.017212	1	60.5234375
+ath	32	C	ath.32.C.trace.2	Initializing temporary storage	0.730137	1.110248	1	59.890625
+ath	32	C	ath.32.C.trace.3	Initializing temporary storage	0.339352	0.425167	1	60.0859375
+ath	32	C	ath.32.C.trace.4	Initializing temporary storage	0.298635	0.456268	1	59.58984375
+ath	32	C	ath.32.C.trace.5	Initializing temporary storage	0.352321	0.454862	1	60.7734375
+ath	32	C	ath.32.C.trace.2	Building reference histograms	16.762314	419.587179	1	71.140625
+ath	32	C	ath.32.C.trace.3	Building reference histograms	17.42772	405.162297	1	70.8359375
+ath	32	C	ath.32.C.trace.4	Building reference histograms	16.812802	419.411665	1	70.33203125
+ath	32	C	ath.32.C.trace.5	Building reference histograms	18.418539	460.348576	1	72.2734375
+ath	32	C	ath.32.C.trace.2	Allocating buffers	0.033494	0.033865	1	71.140625
+ath	32	C	ath.32.C.trace.3	Allocating buffers	0.032186	0.032589	1	70.8359375
+ath	32	C	ath.32.C.trace.4	Allocating buffers	0.07568	0.076424	1	70.33203125
+ath	32	C	ath.32.C.trace.5	Allocating buffers	0.080055	0.080854	1	72.2734375
+ath	32	C	ath.32.C.trace.2	Building reference seed array	11.861315000000001	230.419484	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Building reference seed array	12.854306	231.93279900000002	8	176.765625
+ath	32	C	ath.32.C.trace.4	Building reference seed array	15.431927	233.638162	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Building reference seed array	16.919291	265.463896	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Building query seed array	10.126441	235.03341500000002	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Building query seed array	11.732921	242.60207499999999	8	176.765625
+ath	32	C	ath.32.C.trace.4	Building query seed array	13.425273	236.51903499999997	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Building query seed array	12.779929	262.345782	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Computing hash join	60.595928	1609.198331	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Computing hash join	58.726872	1594.7627080000002	8	176.765625
+ath	32	C	ath.32.C.trace.4	Computing hash join	60.61080100000001	1554.1185329999998	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Computing hash join	60.950376000000006	1619.993072	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Masking low complexity seeds	28.5781	730.6147639999999	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Masking low complexity seeds	28.414778	740.30701	8	176.765625
+ath	32	C	ath.32.C.trace.4	Masking low complexity seeds	28.837949999999996	732.130285	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Masking low complexity seeds	29.326365000000003	777.788413	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Searching alignments	174.826326	4719.560425	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Searching alignments	176.346905	4702.403338	8	176.765625
+ath	32	C	ath.32.C.trace.4	Searching alignments	178.76054899999997	4727.39734	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Searching alignments	200.87797699999996	5308.8211630000005	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Deallocating memory	0.006213000000000001	0.009908000000000002	8	175.76171875
+ath	32	C	ath.32.C.trace.3	Deallocating memory	0.005652	0.009581	8	176.765625
+ath	32	C	ath.32.C.trace.4	Deallocating memory	0.007382999999999999	0.011526999999999999	8	176.44140625
+ath	32	C	ath.32.C.trace.5	Deallocating memory	0.007816	0.013209	8	177.48046875
+ath	32	C	ath.32.C.trace.2	Deallocating buffers	1.527061	1.527964	3	327.69921875
+ath	32	C	ath.32.C.trace.3	Deallocating buffers	2.016582	2.01749	3	341.12109375
+ath	32	C	ath.32.C.trace.4	Deallocating buffers	1.540961	1.5421539999999998	3	336.49609375
+ath	32	C	ath.32.C.trace.5	Deallocating buffers	1.5761610000000001	1.577267	3	326.3046875
+ath	32	C	ath.32.C.trace.2	Clearing query masking	1.052008	1.052644	1	175.76171875
+ath	32	C	ath.32.C.trace.3	Clearing query masking	0.714155	0.714597	1	176.765625
+ath	32	C	ath.32.C.trace.4	Clearing query masking	0.747859	0.748265	1	176.44140625
+ath	32	C	ath.32.C.trace.5	Clearing query masking	1.085398	1.08594	1	177.48046875
+ath	32	C	ath.32.C.trace.2	Allocating memory	8.20997	8.196513	1	175.76171875
+ath	32	C	ath.32.C.trace.3	Allocating memory	8.027594	8.029017	1	176.765625
+ath	32	C	ath.32.C.trace.4	Allocating memory	8.00757	7.990691	1	176.44140625
+ath	32	C	ath.32.C.trace.5	Allocating memory	8.539818	8.520414	1	177.48046875
+ath	32	C	ath.32.C.trace.2	Loading trace points	13.168678	35.954732	1	175.76171875
+ath	32	C	ath.32.C.trace.3	Loading trace points	12.48282	34.011597	1	176.765625
+ath	32	C	ath.32.C.trace.4	Loading trace points	18.660611	42.251057	1	176.44140625
+ath	32	C	ath.32.C.trace.5	Loading trace points	17.83444	41.923462	1	177.48046875
+ath	32	C	ath.32.C.trace.2	Sorting trace points	2.671362	56.428355	1	175.76171875
+ath	32	C	ath.32.C.trace.3	Sorting trace points	2.815784	57.00388	1	176.765625
+ath	32	C	ath.32.C.trace.4	Sorting trace points	2.960738	55.254158	1	176.44140625
+ath	32	C	ath.32.C.trace.5	Sorting trace points	2.654607	55.030872	1	177.48046875
+ath	32	C	ath.32.C.trace.2	Computing partition	0.413248	0.413786	1	175.76171875
+ath	32	C	ath.32.C.trace.3	Computing partition	0.41328	0.413772	1	176.765625
+ath	32	C	ath.32.C.trace.4	Computing partition	0.413959	0.414357	1	176.44140625
+ath	32	C	ath.32.C.trace.5	Computing partition	0.405163	0.40566	1	177.48046875
+ath	32	C	ath.32.C.trace.2	extension	1087.446342	34278.637141	1	327.69921875
+ath	32	C	ath.32.C.trace.3	extension	1091.100714	33162.143805	1	341.12109375
+ath	32	C	ath.32.C.trace.4	extension	1073.354244	33185.6078	1	336.49609375
+ath	32	C	ath.32.C.trace.5	extension	1226.766159	38709.212425	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Freeing memory	0.933222	0.933546	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Freeing memory	0.831336	0.828058	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Freeing memory	0.958692	0.959129	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Freeing memory	0.895926	0.896285	1	326.3046875
+ath	32	C	ath.32.C.trace.2	align_outer	0.094242	0.090801	1	327.69921875
+ath	32	C	ath.32.C.trace.3	align_outer	0.083229	0.079091	1	341.12109375
+ath	32	C	ath.32.C.trace.4	align_outer	0.089211	0.085299	1	336.49609375
+ath	32	C	ath.32.C.trace.5	align_outer	0.093916	0.090325	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Deallocating reference	0.498243	0.498509	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Deallocating reference	0.321546	0.321751	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Deallocating reference	0.382289	0.382533	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Deallocating reference	0.451618	0.451873	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Deallocating queries	0.63493	0.636091	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Deallocating queries	0.383698	0.383923	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Deallocating queries	0.549472	0.549735	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Deallocating queries	0.598844	0.599151	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Closing the input file	0.002506	0.002813	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Closing the input file	0.001019	0.001154	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Closing the input file	0.001617	0.001768	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Closing the input file	0.001468	0.001632	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Closing the output file	0.010635	0.010956	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Closing the output file	0.006658	0.006801	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Closing the output file	0.005995	0.006139	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Closing the output file	0.004912	0.005065	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Closing the database	0.002985	0.003261	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Closing the database	0.002112	0.002245	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Closing the database	0.001629	0.001766	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Closing the database	0.002188	0.002343	1	326.3046875
+ath	32	C	ath.32.C.trace.2	Cleaning up	0.000132	0.000388	1	327.69921875
+ath	32	C	ath.32.C.trace.3	Cleaning up	0.000151	0.000281	1	341.12109375
+ath	32	C	ath.32.C.trace.4	Cleaning up	0.000163	0.000293	1	336.49609375
+ath	32	C	ath.32.C.trace.5	Cleaning up	0.00017	0.000316	1	326.3046875
+ath	32	C	ath.32.C.trace.2	outside	18.236366000000316	23.840521000012814		
+ath	32	C	ath.32.C.trace.3	outside	18.675754000000097	23.637516999988293		
+ath	32	C	ath.32.C.trace.4	outside	19.27377500000034	25.06110500000068		
+ath	32	C	ath.32.C.trace.5	outside	18.30292099999997	22.523054000004777		
+ath	8	D	ath.8.D.trace.2	Opening the database	0.014243	0.014574	1	16.75
+ath	8	D	ath.8.D.trace.3	Opening the database	0.015626	0.01593	1	16.75
+ath	8	D	ath.8.D.trace.4	Opening the database	0.013868	0.014117	1	16.75
+ath	8	D	ath.8.D.trace.5	Opening the database	0.014241	0.014722	1	16.75
+ath	8	D	ath.8.D.trace.2	Opening the input file	0.010973	0.011126	1	16.75
+ath	8	D	ath.8.D.trace.3	Opening the input file	0.008071	0.008226	1	16.75
+ath	8	D	ath.8.D.trace.4	Opening the input file	0.005969	0.006124	1	16.75
+ath	8	D	ath.8.D.trace.5	Opening the input file	0.008373	0.008545	1	16.75
+ath	8	D	ath.8.D.trace.2	Opening the output file	0.012471	0.012604	1	16.75
+ath	8	D	ath.8.D.trace.3	Opening the output file	0.010843	0.010998	1	16.75
+ath	8	D	ath.8.D.trace.4	Opening the output file	0.010862	0.010998	1	16.75
+ath	8	D	ath.8.D.trace.5	Opening the output file	0.014277	0.014425	1	16.75
+ath	8	D	ath.8.D.trace.2	Loading query sequences	4.898138	23.339558999999998	2	198.15625
+ath	8	D	ath.8.D.trace.3	Loading query sequences	4.67441	23.079851	2	195.34765625
+ath	8	D	ath.8.D.trace.4	Loading query sequences	4.711354	23.143216	2	197.25390625
+ath	8	D	ath.8.D.trace.5	Loading query sequences	4.953991	24.264597000000002	2	193.8671875
+ath	8	D	ath.8.D.trace.2	Masking queries	34.14813	272.508456	1	62.015625
+ath	8	D	ath.8.D.trace.3	Masking queries	34.557615	275.738357	1	62.8203125
+ath	8	D	ath.8.D.trace.4	Masking queries	34.286634	273.628804	1	60.8515625
+ath	8	D	ath.8.D.trace.5	Masking queries	35.626156	284.324534	1	60.96875
+ath	8	D	ath.8.D.trace.2	Building query histograms	29.975949	228.907947	1	62.015625
+ath	8	D	ath.8.D.trace.3	Building query histograms	29.341041	230.034934	1	62.8203125
+ath	8	D	ath.8.D.trace.4	Building query histograms	29.789251	226.829018	1	60.8515625
+ath	8	D	ath.8.D.trace.5	Building query histograms	30.660912	239.053559	1	60.96875
+ath	8	D	ath.8.D.trace.2	Seeking in database	0.000302	0.000456	1	62.015625
+ath	8	D	ath.8.D.trace.3	Seeking in database	0.000219	0.000394	1	62.8203125
+ath	8	D	ath.8.D.trace.4	Seeking in database	0.000203	0.000357	1	60.8515625
+ath	8	D	ath.8.D.trace.5	Seeking in database	0.000332	0.000504	1	60.96875
+ath	8	D	ath.8.D.trace.2	Loading reference sequences	8.159184999999999	8.160687000000001	2	198.15625
+ath	8	D	ath.8.D.trace.3	Loading reference sequences	8.241273999999999	8.238138999999999	2	195.34765625
+ath	8	D	ath.8.D.trace.4	Loading reference sequences	8.035231999999999	8.030785	2	197.25390625
+ath	8	D	ath.8.D.trace.5	Loading reference sequences	8.647612	8.649264	2	193.8671875
+ath	8	D	ath.8.D.trace.2	Masking reference	34.310448	274.101747	1	71.26171875
+ath	8	D	ath.8.D.trace.3	Masking reference	34.836115	277.201954	1	71.828125
+ath	8	D	ath.8.D.trace.4	Masking reference	34.698294	276.393533	1	71.56640625
+ath	8	D	ath.8.D.trace.5	Masking reference	35.800161	285.899223	1	71.5625
+ath	8	D	ath.8.D.trace.2	Initializing temporary storage	0.330215	0.390888	1	71.26171875
+ath	8	D	ath.8.D.trace.3	Initializing temporary storage	0.343651	0.530167	1	71.828125
+ath	8	D	ath.8.D.trace.4	Initializing temporary storage	0.346726	0.405543	1	71.56640625
+ath	8	D	ath.8.D.trace.5	Initializing temporary storage	0.337078	0.399536	1	71.5625
+ath	8	D	ath.8.D.trace.2	Building reference histograms	29.692927	228.547756	1	71.26171875
+ath	8	D	ath.8.D.trace.3	Building reference histograms	29.004971	228.732001	1	71.828125
+ath	8	D	ath.8.D.trace.4	Building reference histograms	29.470708	228.737928	1	71.56640625
+ath	8	D	ath.8.D.trace.5	Building reference histograms	30.095276	236.56359	1	71.5625
+ath	8	D	ath.8.D.trace.2	Allocating buffers	0.013311	0.013529	1	71.26171875
+ath	8	D	ath.8.D.trace.3	Allocating buffers	0.011199	0.011429	1	71.828125
+ath	8	D	ath.8.D.trace.4	Allocating buffers	0.012087	0.01233	1	71.56640625
+ath	8	D	ath.8.D.trace.5	Allocating buffers	0.02003	0.017459	1	71.5625
+ath	8	D	ath.8.D.trace.2	Building reference seed array	78.54817200000001	610.325748	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Building reference seed array	78.259062	612.11833	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Building reference seed array	78.885431	613.774957	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Building reference seed array	83.083326	649.907555	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Building query seed array	79.932338	625.6570509999999	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Building query seed array	80.56934100000001	629.677835	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Building query seed array	100.496533	628.4359609999999	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Building query seed array	88.68503100000001	650.248058	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Computing hash join	71.96639200000001	526.779313	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Computing hash join	70.110338	518.0628169999999	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Computing hash join	71.574564	518.847385	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Computing hash join	79.31815399999999	585.1952180000001	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Masking low complexity seeds	41.83737	311.892485	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Masking low complexity seeds	41.932943	312.710529	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Masking low complexity seeds	41.645286999999996	309.474425	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Masking low complexity seeds	43.288922	321.83168900000004	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Searching alignments	704.544119	5264.98982	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Searching alignments	712.8880839999999	5274.242521	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Searching alignments	704.7152560000001	5266.743939	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Searching alignments	731.4751749999999	5467.77319	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Deallocating memory	0.009988	0.011552	8	110.13671875
+ath	8	D	ath.8.D.trace.3	Deallocating memory	0.008646000000000001	0.010317000000000002	8	108.64453125
+ath	8	D	ath.8.D.trace.4	Deallocating memory	0.007991000000000002	0.009686	8	109.08203125
+ath	8	D	ath.8.D.trace.5	Deallocating memory	0.008855	0.010739	8	108.89453125
+ath	8	D	ath.8.D.trace.2	Deallocating buffers	1.3345760000000002	1.3353840000000001	3	198.15625
+ath	8	D	ath.8.D.trace.3	Deallocating buffers	1.531016	1.531879	3	195.34765625
+ath	8	D	ath.8.D.trace.4	Deallocating buffers	1.596935	1.597767	3	197.25390625
+ath	8	D	ath.8.D.trace.5	Deallocating buffers	1.388231	1.389072	3	193.8671875
+ath	8	D	ath.8.D.trace.2	Clearing query masking	0.853075	0.853554	1	110.13671875
+ath	8	D	ath.8.D.trace.3	Clearing query masking	1.003777	1.00425	1	108.64453125
+ath	8	D	ath.8.D.trace.4	Clearing query masking	0.714749	0.715168	1	109.08203125
+ath	8	D	ath.8.D.trace.5	Clearing query masking	0.917464	0.91799	1	108.89453125
+ath	8	D	ath.8.D.trace.2	Allocating memory	13.928045	13.92355	1	123.65625
+ath	8	D	ath.8.D.trace.3	Allocating memory	14.46202	14.439135	1	122.09765625
+ath	8	D	ath.8.D.trace.4	Allocating memory	14.470798	14.448468	1	122.50390625
+ath	8	D	ath.8.D.trace.5	Allocating memory	14.855035	14.82999	1	122.1171875
+ath	8	D	ath.8.D.trace.2	Loading trace points	7.147031	15.492298	1	123.90625
+ath	8	D	ath.8.D.trace.3	Loading trace points	7.194705	15.65718	1	122.34765625
+ath	8	D	ath.8.D.trace.4	Loading trace points	7.220485	15.866562	1	122.75390625
+ath	8	D	ath.8.D.trace.5	Loading trace points	7.436677	16.020164	1	122.3671875
+ath	8	D	ath.8.D.trace.2	Sorting trace points	3.526421	25.906409	1	126.90625
+ath	8	D	ath.8.D.trace.3	Sorting trace points	3.517606	25.850529	1	124.84765625
+ath	8	D	ath.8.D.trace.4	Sorting trace points	3.523623	25.91783	1	125.25390625
+ath	8	D	ath.8.D.trace.5	Sorting trace points	3.523892	26.015545	1	125.1171875
+ath	8	D	ath.8.D.trace.2	Computing partition	0.382342	0.38275	1	126.90625
+ath	8	D	ath.8.D.trace.3	Computing partition	0.386123	0.386546	1	124.84765625
+ath	8	D	ath.8.D.trace.4	Computing partition	0.406537	0.396189	1	125.25390625
+ath	8	D	ath.8.D.trace.5	Computing partition	0.387723	0.388133	1	125.1171875
+ath	8	D	ath.8.D.trace.2	extension	2191.363721	17531.5528	1	198.15625
+ath	8	D	ath.8.D.trace.3	extension	2193.610885	17549.608257	1	195.34765625
+ath	8	D	ath.8.D.trace.4	extension	2246.882376	17975.912858	1	197.25390625
+ath	8	D	ath.8.D.trace.5	extension	2290.078792	18321.56401	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Freeing memory	1.98668	1.987318	1	198.15625
+ath	8	D	ath.8.D.trace.3	Freeing memory	1.76147	1.761972	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Freeing memory	1.767115	1.76759	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Freeing memory	1.854081	1.854741	1	193.8671875
+ath	8	D	ath.8.D.trace.2	align_outer	0.107118	0.089845	1	198.15625
+ath	8	D	ath.8.D.trace.3	align_outer	0.080225	0.077284	1	195.34765625
+ath	8	D	ath.8.D.trace.4	align_outer	0.064459	0.06197	1	197.25390625
+ath	8	D	ath.8.D.trace.5	align_outer	0.073142	0.070439	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Deallocating reference	0.4267	0.426944	1	198.15625
+ath	8	D	ath.8.D.trace.3	Deallocating reference	0.446813	0.447043	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Deallocating reference	0.43029	0.430532	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Deallocating reference	0.396845	0.397081	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Deallocating queries	0.370949	0.371171	1	198.15625
+ath	8	D	ath.8.D.trace.3	Deallocating queries	0.4568	0.457035	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Deallocating queries	0.469675	0.469911	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Deallocating queries	0.469762	0.470039	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Closing the input file	0.001327	0.001471	1	198.15625
+ath	8	D	ath.8.D.trace.3	Closing the input file	0.001409	0.00155	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Closing the input file	0.001426	0.001569	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Closing the input file	0.001296	0.00146	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Closing the output file	0.004669	0.004814	1	198.15625
+ath	8	D	ath.8.D.trace.3	Closing the output file	0.00549	0.005632	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Closing the output file	0.005628	0.005785	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Closing the output file	0.006082	0.006244	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Closing the database	0.001937	0.002078	1	198.15625
+ath	8	D	ath.8.D.trace.3	Closing the database	0.001644	0.001785	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Closing the database	0.002021	0.002167	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Closing the database	0.001914	0.002064	1	193.8671875
+ath	8	D	ath.8.D.trace.2	Cleaning up	0.000139	0.000273	1	198.15625
+ath	8	D	ath.8.D.trace.3	Cleaning up	0.000154	0.000288	1	195.34765625
+ath	8	D	ath.8.D.trace.4	Cleaning up	0.00016	0.000302	1	197.25390625
+ath	8	D	ath.8.D.trace.5	Cleaning up	0.00014	0.000284	1	193.8671875
+ath	8	D	ath.8.D.trace.2	outside	10.144477999999253	10.456043000001955		
+ath	8	D	ath.8.D.trace.3	outside	10.301178000000618	10.733906000004936		
+ath	8	D	ath.8.D.trace.4	outside	10.546069000000443	11.007226000005176		
+ath	8	D	ath.8.D.trace.5	outside	10.228599000000031	10.67833700000483		
+ath	8	C	ath.8.C.trace.2	Opening the database	0.013407	0.013702	1	16.75
+ath	8	C	ath.8.C.trace.3	Opening the database	0.013068	0.013381	1	16.75
+ath	8	C	ath.8.C.trace.4	Opening the database	0.013476	0.013715	1	16.75
+ath	8	C	ath.8.C.trace.5	Opening the database	0.014123	0.014376	1	16.75
+ath	8	C	ath.8.C.trace.2	Opening the input file	0.00851	0.008653	1	16.75
+ath	8	C	ath.8.C.trace.3	Opening the input file	0.008404	0.008552	1	16.75
+ath	8	C	ath.8.C.trace.4	Opening the input file	0.00649	0.006652	1	16.75
+ath	8	C	ath.8.C.trace.5	Opening the input file	0.009628	0.009787	1	16.75
+ath	8	C	ath.8.C.trace.2	Opening the output file	0.011976	0.012106	1	16.75
+ath	8	C	ath.8.C.trace.3	Opening the output file	0.012122	0.012259	1	16.75
+ath	8	C	ath.8.C.trace.4	Opening the output file	0.01101	0.011157	1	16.75
+ath	8	C	ath.8.C.trace.5	Opening the output file	0.012114	0.012258	1	16.75
+ath	8	C	ath.8.C.trace.2	Loading query sequences	4.531529	22.64869	2	174.95703125
+ath	8	C	ath.8.C.trace.3	Loading query sequences	4.669964	23.29675	2	179.95703125
+ath	8	C	ath.8.C.trace.4	Loading query sequences	4.826015	23.076924	2	174.1015625
+ath	8	C	ath.8.C.trace.5	Loading query sequences	4.9924219999999995	24.167431	2	179.24609375
+ath	8	C	ath.8.C.trace.2	Masking queries	32.494791	259.421169	1	23.40625
+ath	8	C	ath.8.C.trace.3	Masking queries	32.384497	258.575175	1	26.2109375
+ath	8	C	ath.8.C.trace.4	Masking queries	32.522312	259.634803	1	22.28125
+ath	8	C	ath.8.C.trace.5	Masking queries	34.13414	272.427077	1	22.703125
+ath	8	C	ath.8.C.trace.2	Building query histograms	34.405129	250.107698	1	32.65625
+ath	8	C	ath.8.C.trace.3	Building query histograms	33.105737	247.498962	1	32.9609375
+ath	8	C	ath.8.C.trace.4	Building query histograms	34.041242	249.206236	1	33.03125
+ath	8	C	ath.8.C.trace.5	Building query histograms	35.54434	258.869578	1	33.453125
+ath	8	C	ath.8.C.trace.2	Seeking in database	0.000231	0.000421	1	32.65625
+ath	8	C	ath.8.C.trace.3	Seeking in database	0.000555	0.000761	1	32.9609375
+ath	8	C	ath.8.C.trace.4	Seeking in database	0.000304	0.000492	1	33.03125
+ath	8	C	ath.8.C.trace.5	Seeking in database	0.000159	0.000357	1	33.453125
+ath	8	C	ath.8.C.trace.2	Loading reference sequences	8.371051999999999	8.372605	2	174.95703125
+ath	8	C	ath.8.C.trace.3	Loading reference sequences	8.605269	8.606996	2	179.95703125
+ath	8	C	ath.8.C.trace.4	Loading reference sequences	8.457821000000001	8.455195	2	174.1015625
+ath	8	C	ath.8.C.trace.5	Loading reference sequences	8.727126	8.717773	2	179.24609375
+ath	8	C	ath.8.C.trace.2	Masking reference	33.050459	263.832609	1	47.90625
+ath	8	C	ath.8.C.trace.3	Masking reference	33.285959	265.260526	1	47.9609375
+ath	8	C	ath.8.C.trace.4	Masking reference	32.916704	262.345392	1	47.78125
+ath	8	C	ath.8.C.trace.5	Masking reference	34.387379	274.495648	1	47.69140625
+ath	8	C	ath.8.C.trace.2	Initializing temporary storage	0.312771	0.372197	1	47.90625
+ath	8	C	ath.8.C.trace.3	Initializing temporary storage	0.322187	0.381772	1	47.9609375
+ath	8	C	ath.8.C.trace.4	Initializing temporary storage	0.311819	0.42579	1	47.78125
+ath	8	C	ath.8.C.trace.5	Initializing temporary storage	0.346974	0.54706	1	47.94140625
+ath	8	C	ath.8.C.trace.2	Building reference histograms	34.171456	249.001389	1	58.90625
+ath	8	C	ath.8.C.trace.3	Building reference histograms	37.161265	253.688483	1	58.7109375
+ath	8	C	ath.8.C.trace.4	Building reference histograms	34.167302	249.961785	1	58.53125
+ath	8	C	ath.8.C.trace.5	Building reference histograms	37.247268	261.712649	1	58.69140625
+ath	8	C	ath.8.C.trace.2	Allocating buffers	0.015006	0.015278	1	58.90625
+ath	8	C	ath.8.C.trace.3	Allocating buffers	0.017377	0.017635	1	58.7109375
+ath	8	C	ath.8.C.trace.4	Allocating buffers	0.011214	0.011445	1	58.53125
+ath	8	C	ath.8.C.trace.5	Allocating buffers	0.016365	0.016639	1	58.69140625
+ath	8	C	ath.8.C.trace.2	Building reference seed array	21.365323999999998	121.79021600000002	8	135.74609375
+ath	8	C	ath.8.C.trace.3	Building reference seed array	22.212197999999997	124.27058400000001	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Building reference seed array	23.099796	125.93501400000001	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Building reference seed array	23.709581999999997	137.275022	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Building query seed array	16.46215	120.922831	8	135.74609375
+ath	8	C	ath.8.C.trace.3	Building query seed array	20.856158	126.21529400000001	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Building query seed array	20.788275	129.23004500000002	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Building query seed array	20.047427	137.24843800000002	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Computing hash join	79.80492799999999	585.281423	8	135.8203125
+ath	8	C	ath.8.C.trace.3	Computing hash join	81.12812199999999	586.3583760000001	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Computing hash join	80.781901	590.268738	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Computing hash join	84.782409	616.6775719999999	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Masking low complexity seeds	45.631515	340.301699	8	135.8203125
+ath	8	C	ath.8.C.trace.3	Masking low complexity seeds	45.965686	338.21527699999996	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Masking low complexity seeds	46.178132	339.768631	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Masking low complexity seeds	47.243638	348.712179	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Searching alignments	427.74866799999995	3193.9290219999993	8	135.8203125
+ath	8	C	ath.8.C.trace.3	Searching alignments	429.01797600000003	3199.7004899999997	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Searching alignments	428.17433399999993	3203.5062	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Searching alignments	440.75956099999996	3288.5614920000003	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Deallocating memory	0.00537	0.019039	8	135.8203125
+ath	8	C	ath.8.C.trace.3	Deallocating memory	0.006729999999999999	0.008769	8	135.5234375
+ath	8	C	ath.8.C.trace.4	Deallocating memory	0.0053690000000000005	0.042151999999999995	8	137.0546875
+ath	8	C	ath.8.C.trace.5	Deallocating memory	0.005961000000000001	0.008046	8	136.46484375
+ath	8	C	ath.8.C.trace.2	Deallocating buffers	1.927253	1.928082	3	174.95703125
+ath	8	C	ath.8.C.trace.3	Deallocating buffers	2.086864	2.087844	3	179.95703125
+ath	8	C	ath.8.C.trace.4	Deallocating buffers	2.520209	2.521202	3	174.1015625
+ath	8	C	ath.8.C.trace.5	Deallocating buffers	1.595301	1.5960920000000003	3	179.24609375
+ath	8	C	ath.8.C.trace.2	Clearing query masking	1.022957	1.023322	1	135.8203125
+ath	8	C	ath.8.C.trace.3	Clearing query masking	0.849438	0.849864	1	135.5234375
+ath	8	C	ath.8.C.trace.4	Clearing query masking	0.663885	0.664287	1	137.0546875
+ath	8	C	ath.8.C.trace.5	Clearing query masking	0.753402	0.753848	1	136.46484375
+ath	8	C	ath.8.C.trace.2	Allocating memory	7.235042	7.23634	1	135.8203125
+ath	8	C	ath.8.C.trace.3	Allocating memory	7.098419	7.099635	1	135.5234375
+ath	8	C	ath.8.C.trace.4	Allocating memory	7.10629	7.107546	1	137.0546875
+ath	8	C	ath.8.C.trace.5	Allocating memory	7.641274	7.656769	1	136.46484375
+ath	8	C	ath.8.C.trace.2	Loading trace points	6.99133	15.58736	1	135.8203125
+ath	8	C	ath.8.C.trace.3	Loading trace points	6.901166	15.601048	1	135.5234375
+ath	8	C	ath.8.C.trace.4	Loading trace points	7.181437	15.719949	1	137.0546875
+ath	8	C	ath.8.C.trace.5	Loading trace points	7.081483	16.080117	1	136.46484375
+ath	8	C	ath.8.C.trace.2	Sorting trace points	3.529461	26.188665	1	135.8203125
+ath	8	C	ath.8.C.trace.3	Sorting trace points	3.490449	25.698217	1	135.5234375
+ath	8	C	ath.8.C.trace.4	Sorting trace points	3.557698	25.976637	1	137.0546875
+ath	8	C	ath.8.C.trace.5	Sorting trace points	3.614078	26.679291	1	136.46484375
+ath	8	C	ath.8.C.trace.2	Computing partition	0.385205	0.385552	1	135.8203125
+ath	8	C	ath.8.C.trace.3	Computing partition	0.387801	0.388283	1	135.5234375
+ath	8	C	ath.8.C.trace.4	Computing partition	0.390805	0.391116	1	137.0546875
+ath	8	C	ath.8.C.trace.5	Computing partition	0.39647	0.39677	1	136.46484375
+ath	8	C	ath.8.C.trace.2	extension	2255.697074	18046.32285	1	174.95703125
+ath	8	C	ath.8.C.trace.3	extension	2262.446715	18100.396357	1	179.95703125
+ath	8	C	ath.8.C.trace.4	extension	2252.99729	18024.767875	1	174.1015625
+ath	8	C	ath.8.C.trace.5	extension	2364.386195	18915.99189	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Freeing memory	0.921216	0.921518	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Freeing memory	0.923125	0.923539	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Freeing memory	0.787137	0.787441	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Freeing memory	0.947671	0.948021	1	179.24609375
+ath	8	C	ath.8.C.trace.2	align_outer	0.065492	0.062685	1	174.95703125
+ath	8	C	ath.8.C.trace.3	align_outer	0.08339	0.10334	1	179.95703125
+ath	8	C	ath.8.C.trace.4	align_outer	0.087581	0.08463	1	174.1015625
+ath	8	C	ath.8.C.trace.5	align_outer	0.076019	0.080902	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Deallocating reference	0.418092	0.418339	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Deallocating reference	0.476193	0.476488	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Deallocating reference	0.325604	0.325866	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Deallocating reference	0.396418	0.396661	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Deallocating queries	0.869461	0.869776	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Deallocating queries	0.70352	0.703832	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Deallocating queries	1.023167	1.023648	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Deallocating queries	0.868506	0.868904	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Closing the input file	0.00141	0.001551	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Closing the input file	0.001248	0.001392	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Closing the input file	0.00137	0.001512	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Closing the input file	0.001452	0.001595	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Closing the output file	0.005168	0.005313	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Closing the output file	0.004623	0.004774	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Closing the output file	0.004513	0.004663	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Closing the output file	0.005057	0.005206	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Closing the database	0.002016	0.002152	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Closing the database	0.001683	0.001824	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Closing the database	0.001387	0.001538	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Closing the database	0.001728	0.001871	1	179.24609375
+ath	8	C	ath.8.C.trace.2	Cleaning up	0.000152	0.000289	1	174.95703125
+ath	8	C	ath.8.C.trace.3	Cleaning up	0.000164	0.000299	1	179.95703125
+ath	8	C	ath.8.C.trace.4	Cleaning up	0.000156	0.000292	1	174.1015625
+ath	8	C	ath.8.C.trace.5	Cleaning up	0.000174	0.000317	1	179.24609375
+ath	8	C	ath.8.C.trace.2	outside	10.084398999999848	10.951458999996248		
+ath	8	C	ath.8.C.trace.3	outside	11.222119000000475	12.605222000001959		
+ath	8	C	ath.8.C.trace.4	outside	10.352648000000954	11.781431999999768		
+ath	8	C	ath.8.C.trace.5	outside	10.719543000000613	11.389363999987836		
+lyrata	32	D	lyrata.32.D.trace.2	Opening the database	0.026333	0.027084	1	16.75
+lyrata	32	D	lyrata.32.D.trace.3	Opening the database	0.020739	0.021063	1	16.75
+lyrata	32	D	lyrata.32.D.trace.4	Opening the database	0.027097	0.0277	1	16.75
+lyrata	32	D	lyrata.32.D.trace.5	Opening the database	0.022241	0.022785	1	16.75
+lyrata	32	D	lyrata.32.D.trace.2	Opening the input file	0.012553	0.012979	1	16.75
+lyrata	32	D	lyrata.32.D.trace.3	Opening the input file	0.009748	0.009935	1	16.75
+lyrata	32	D	lyrata.32.D.trace.4	Opening the input file	0.018964	0.019454	1	16.75
+lyrata	32	D	lyrata.32.D.trace.5	Opening the input file	0.017386	0.017824	1	16.75
+lyrata	32	D	lyrata.32.D.trace.2	Opening the output file	0.022132	0.022572	1	16.75
+lyrata	32	D	lyrata.32.D.trace.3	Opening the output file	0.012422	0.012593	1	16.75
+lyrata	32	D	lyrata.32.D.trace.4	Opening the output file	0.02205	0.022464	1	16.75
+lyrata	32	D	lyrata.32.D.trace.5	Opening the output file	0.021679	0.022106	1	16.75
+lyrata	32	D	lyrata.32.D.trace.2	Loading query sequences	9.015779	45.235241	2	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Loading query sequences	7.710913	44.205543999999996	2	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Loading query sequences	8.216989	45.239222	2	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Loading query sequences	8.402333	45.870064	2	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Masking queries	23.489822	719.398529	1	180.7265625
+lyrata	32	D	lyrata.32.D.trace.3	Masking queries	23.753399	734.156782	1	184.5703125
+lyrata	32	D	lyrata.32.D.trace.4	Masking queries	23.256558	677.470521	1	183.72265625
+lyrata	32	D	lyrata.32.D.trace.5	Masking queries	23.175696	690.38339	1	182.1640625
+lyrata	32	D	lyrata.32.D.trace.2	Building query histograms	14.316325	425.121871	1	180.7265625
+lyrata	32	D	lyrata.32.D.trace.3	Building query histograms	14.735386	425.398412	1	184.5703125
+lyrata	32	D	lyrata.32.D.trace.4	Building query histograms	14.511525	420.041209	1	183.72265625
+lyrata	32	D	lyrata.32.D.trace.5	Building query histograms	14.468402	419.024117	1	182.1640625
+lyrata	32	D	lyrata.32.D.trace.2	Seeking in database	0.00016	0.000379	1	180.7265625
+lyrata	32	D	lyrata.32.D.trace.3	Seeking in database	0.000245	0.000446	1	184.5703125
+lyrata	32	D	lyrata.32.D.trace.4	Seeking in database	0.000347	0.000688	1	183.72265625
+lyrata	32	D	lyrata.32.D.trace.5	Seeking in database	0.000544	0.000902	1	182.1640625
+lyrata	32	D	lyrata.32.D.trace.2	Loading reference sequences	10.255757	10.257612	2	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Loading reference sequences	10.120239	10.11759	2	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Loading reference sequences	10.27022	10.257946	2	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Loading reference sequences	12.837555	12.82322	2	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Masking reference	25.147176	776.962818	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Masking reference	25.296241	789.898801	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Masking reference	24.931116	776.507546	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Masking reference	24.62693	767.812194	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Initializing temporary storage	0.426738	0.819359	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Initializing temporary storage	0.787487	1.761868	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Initializing temporary storage	0.776215	1.495277	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Initializing temporary storage	0.499378	0.863874	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Building reference histograms	15.369849	457.578784	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Building reference histograms	15.808874	462.077406	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Building reference histograms	15.893856	456.798833	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Building reference histograms	15.344609	456.638717	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Allocating buffers	0.081499	0.082013	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Allocating buffers	0.029664	0.02995	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Allocating buffers	0.031915	0.032196	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Allocating buffers	0.03118	0.031481	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Building reference seed array	54.585381999999996	1404.8061509999998	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Building reference seed array	58.49447099999999	1405.957986	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Building reference seed array	54.54886199999999	1403.0271719999998	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Building reference seed array	55.538213999999996	1365.334292	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Building query seed array	51.803356	1347.255556	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Building query seed array	52.302023	1335.0219430000002	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Building query seed array	50.329877	1337.6362860000002	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Building query seed array	50.149437999999996	1321.879191	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Computing hash join	51.249571	1312.908203	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Computing hash join	52.459336	1357.0800299999999	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Computing hash join	52.454342000000004	1359.4894290000002	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Computing hash join	51.248463	1344.579886	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Masking low complexity seeds	23.550966	565.362833	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Masking low complexity seeds	24.330656	560.889536	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Masking low complexity seeds	23.766831	571.5138239999999	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Masking low complexity seeds	23.749261	563.869092	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Searching alignments	286.44568	7578.521058	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Searching alignments	277.287654	7554.146576	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Searching alignments	278.633233	7575.007592	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Searching alignments	287.91023700000005	7536.206668	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Deallocating memory	0.017243	0.019763999999999997	8	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Deallocating memory	0.019162	0.022153	8	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Deallocating memory	0.020216	0.022598	8	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Deallocating memory	0.015627000000000002	0.01815	8	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Deallocating buffers	1.970952	1.9719809999999998	3	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Deallocating buffers	1.591661	1.592624	3	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Deallocating buffers	1.4339600000000001	1.434899	3	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Deallocating buffers	1.414998	1.41592	3	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Clearing query masking	0.93653	0.937138	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Clearing query masking	1.240295	1.240853	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Clearing query masking	0.920762	0.921457	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Clearing query masking	0.941973	0.942489	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Allocating memory	16.608171	16.59165	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Allocating memory	16.60969	16.602024	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Allocating memory	16.856877	16.840657	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Allocating memory	16.546026	16.546306	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Loading trace points	17.162252	42.209616	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Loading trace points	13.316311	36.96839	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Loading trace points	16.48636	42.704915	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Loading trace points	21.056435	47.101372	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Sorting trace points	2.690073	57.549896	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Sorting trace points	2.769456	59.197053	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Sorting trace points	3.131091	57.523658	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Sorting trace points	2.881413	57.280691	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	Computing partition	0.433339	0.433744	1	195.8515625
+lyrata	32	D	lyrata.32.D.trace.3	Computing partition	0.447102	0.447581	1	195.453125
+lyrata	32	D	lyrata.32.D.trace.4	Computing partition	0.435888	0.436345	1	195.4921875
+lyrata	32	D	lyrata.32.D.trace.5	Computing partition	0.42637	0.426789	1	195.765625
+lyrata	32	D	lyrata.32.D.trace.2	extension	1345.686832	42116.404039	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	extension	1371.869397	42498.701325	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	extension	1354.630135	41934.165014	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	extension	1352.146914	42140.853781	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Freeing memory	2.321605	2.322213	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Freeing memory	2.261739	2.262346	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Freeing memory	2.142732	2.137823	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Freeing memory	2.636992	2.634391	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	align_outer	0.087212	0.083216	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	align_outer	0.103253	0.09931	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	align_outer	0.100466	0.0963	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	align_outer	0.097965	0.094085	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Deallocating reference	0.515022	0.515314	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Deallocating reference	0.440708	0.440991	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Deallocating reference	0.44256	0.442879	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Deallocating reference	0.449761	0.450069	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Deallocating queries	0.490959	0.491257	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Deallocating queries	0.590442	0.590726	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Deallocating queries	0.64295	0.64327	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Deallocating queries	0.574886	0.575235	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Closing the input file	0.00155	0.00172	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Closing the input file	0.001775	0.001933	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Closing the input file	0.001722	0.001912	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Closing the input file	0.001495	0.001672	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Closing the output file	0.007693	0.007879	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Closing the output file	0.00792	0.008093	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Closing the output file	0.008187	0.008365	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Closing the output file	0.007817	0.007997	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Closing the database	0.001772	0.001945	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Closing the database	0.002082	0.002242	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Closing the database	0.002169	0.00234	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Closing the database	0.002286	0.002457	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	Cleaning up	0.000168	0.000334	1	381.57421875
+lyrata	32	D	lyrata.32.D.trace.3	Cleaning up	0.000166	0.000324	1	381.10546875
+lyrata	32	D	lyrata.32.D.trace.4	Cleaning up	0.000177	0.000343	1	369.44140625
+lyrata	32	D	lyrata.32.D.trace.5	Cleaning up	0.000168	0.000335	1	378.38671875
+lyrata	32	D	lyrata.32.D.trace.2	outside	20.10465699999986	21.089252000005217		
+lyrata	32	D	lyrata.32.D.trace.3	outside	20.284970000000158	22.01157099998818		
+lyrata	32	D	lyrata.32.D.trace.4	outside	19.956992000000128	20.999866000005568		
+lyrata	32	D	lyrata.32.D.trace.5	outside	20.81127000000015	22.039458000013838		
+lyrata	32	C	lyrata.32.C.trace.2	Opening the database	0.015044	0.015505	1	16.75
+lyrata	32	C	lyrata.32.C.trace.3	Opening the database	0.01732	0.017664	1	16.75
+lyrata	32	C	lyrata.32.C.trace.4	Opening the database	0.022067	0.022595	1	16.75
+lyrata	32	C	lyrata.32.C.trace.5	Opening the database	0.026255	0.026848	1	16.75
+lyrata	32	C	lyrata.32.C.trace.2	Opening the input file	0.012722	0.012907	1	16.75
+lyrata	32	C	lyrata.32.C.trace.3	Opening the input file	0.009217	0.009394	1	16.75
+lyrata	32	C	lyrata.32.C.trace.4	Opening the input file	0.012245	0.012638	1	16.75
+lyrata	32	C	lyrata.32.C.trace.5	Opening the input file	0.014897	0.015332	1	16.75
+lyrata	32	C	lyrata.32.C.trace.2	Opening the output file	0.012134	0.012308	1	16.75
+lyrata	32	C	lyrata.32.C.trace.3	Opening the output file	0.012093	0.012251	1	16.75
+lyrata	32	C	lyrata.32.C.trace.4	Opening the output file	0.022114	0.022525	1	16.75
+lyrata	32	C	lyrata.32.C.trace.5	Opening the output file	0.021946	0.022344	1	16.75
+lyrata	32	C	lyrata.32.C.trace.2	Loading query sequences	7.515644	41.41137	2	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Loading query sequences	7.836179	43.637587999999994	2	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Loading query sequences	8.487868	45.189556	2	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Loading query sequences	8.248898	45.541647	2	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Masking queries	16.025259	494.395159	1	26.04296875
+lyrata	32	C	lyrata.32.C.trace.3	Masking queries	15.882811	490.295665	1	27.80078125
+lyrata	32	C	lyrata.32.C.trace.4	Masking queries	15.60495	478.769221	1	26.97265625
+lyrata	32	C	lyrata.32.C.trace.5	Masking queries	16.203414	481.712861	1	27.18359375
+lyrata	32	C	lyrata.32.C.trace.2	Building query histograms	18.887173	464.594305	1	37.04296875
+lyrata	32	C	lyrata.32.C.trace.3	Building query histograms	18.835204	460.515862	1	37.55078125
+lyrata	32	C	lyrata.32.C.trace.4	Building query histograms	18.772189	457.58027	1	37.47265625
+lyrata	32	C	lyrata.32.C.trace.5	Building query histograms	19.11759	462.586384	1	37.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Seeking in database	0.000452	0.001032	1	37.04296875
+lyrata	32	C	lyrata.32.C.trace.3	Seeking in database	0.000297	0.000884	1	37.55078125
+lyrata	32	C	lyrata.32.C.trace.4	Seeking in database	0.000698	0.001261	1	37.47265625
+lyrata	32	C	lyrata.32.C.trace.5	Seeking in database	0.00051	0.000847	1	37.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Loading reference sequences	10.063118999999999	10.052031999999999	2	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Loading reference sequences	10.122489	10.110959999999999	2	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Loading reference sequences	10.271032	10.265166	2	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Loading reference sequences	10.273719999999999	10.239865	2	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Masking reference	17.938962	542.195179	1	61.54296875
+lyrata	32	C	lyrata.32.C.trace.3	Masking reference	17.548665	528.062932	1	61.30078125
+lyrata	32	C	lyrata.32.C.trace.4	Masking reference	17.297175	531.895018	1	61.47265625
+lyrata	32	C	lyrata.32.C.trace.5	Masking reference	17.777914	535.811347	1	60.17578125
+lyrata	32	C	lyrata.32.C.trace.2	Initializing temporary storage	0.523634	0.70533	1	61.54296875
+lyrata	32	C	lyrata.32.C.trace.3	Initializing temporary storage	0.37139	0.691262	1	61.30078125
+lyrata	32	C	lyrata.32.C.trace.4	Initializing temporary storage	0.388663	0.776938	1	61.47265625
+lyrata	32	C	lyrata.32.C.trace.5	Initializing temporary storage	0.768354	1.521604	1	60.421875
+lyrata	32	C	lyrata.32.C.trace.2	Building reference histograms	20.049979	506.975523	1	73.04296875
+lyrata	32	C	lyrata.32.C.trace.3	Building reference histograms	21.977825	459.729805	1	72.80078125
+lyrata	32	C	lyrata.32.C.trace.4	Building reference histograms	21.540163	477.205176	1	72.72265625
+lyrata	32	C	lyrata.32.C.trace.5	Building reference histograms	20.228863	509.712765	1	71.921875
+lyrata	32	C	lyrata.32.C.trace.2	Allocating buffers	0.038821	0.039423	1	73.04296875
+lyrata	32	C	lyrata.32.C.trace.3	Allocating buffers	0.058563	0.05916	1	72.80078125
+lyrata	32	C	lyrata.32.C.trace.4	Allocating buffers	0.038044	0.038655	1	72.72265625
+lyrata	32	C	lyrata.32.C.trace.5	Allocating buffers	0.040179	0.04068	1	71.921875
+lyrata	32	C	lyrata.32.C.trace.2	Building reference seed array	13.62382	293.820166	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Building reference seed array	14.053198	299.438131	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Building reference seed array	14.67304	293.11331	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Building reference seed array	15.945575	296.57576600000004	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Building query seed array	12.549822	280.019231	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Building query seed array	10.902747	285.00019000000003	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Building query seed array	11.742464	281.997257	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Building query seed array	12.067601	289.020787	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Computing hash join	55.160540999999995	1458.2131700000002	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Computing hash join	55.08384099999999	1461.7907750000002	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Computing hash join	54.02951	1481.877889	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Computing hash join	54.395258	1472.7279250000001	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Masking low complexity seeds	20.791629	557.275943	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Masking low complexity seeds	20.884769	563.378449	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Masking low complexity seeds	20.877139	566.149313	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Masking low complexity seeds	20.868874	570.59408	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Searching alignments	153.028436	4078.3416119999997	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Searching alignments	150.74466300000003	4117.794626	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Searching alignments	153.30163000000002	4112.204153	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Searching alignments	153.201512	4134.234464	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Deallocating memory	0.007032	0.019143999999999998	8	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Deallocating memory	0.007234	0.012440000000000001	8	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Deallocating memory	0.006542	0.011446	8	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Deallocating memory	0.007843	0.013191	8	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Deallocating buffers	1.67072	1.6668519999999998	3	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Deallocating buffers	2.0657229999999998	2.066755	3	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Deallocating buffers	1.612368	1.6132929999999999	3	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Deallocating buffers	1.6429939999999998	1.643869	3	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Clearing query masking	0.989018	0.93891	1	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Clearing query masking	0.951514	0.952156	1	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Clearing query masking	0.877392	0.878071	1	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Clearing query masking	0.941587	0.942111	1	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Allocating memory	9.473023	9.474472	1	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Allocating memory	9.651996	9.631956	1	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Allocating memory	9.462287	9.43933	1	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Allocating memory	9.211411	9.177392	1	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Loading trace points	13.874139	41.36922	1	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Loading trace points	18.523865	44.812557	1	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Loading trace points	13.599983	39.622285	1	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Loading trace points	13.857569	40.829703	1	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Sorting trace points	2.901231	60.071869	1	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Sorting trace points	2.817604	58.670796	1	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Sorting trace points	3.042287	59.2722	1	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Sorting trace points	2.903025	59.883674	1	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	Computing partition	0.453689	0.454307	1	178.82421875
+lyrata	32	C	lyrata.32.C.trace.3	Computing partition	0.447506	0.44798	1	179.58203125
+lyrata	32	C	lyrata.32.C.trace.4	Computing partition	0.458351	0.458814	1	178.78125
+lyrata	32	C	lyrata.32.C.trace.5	Computing partition	0.45267	0.453099	1	179.328125
+lyrata	32	C	lyrata.32.C.trace.2	extension	1376.588609	42513.564643	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	extension	1369.450975	42507.752024	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	extension	1386.070255	43016.72159	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	extension	1386.435095	43075.840318	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Freeing memory	0.919764	0.916414	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Freeing memory	1.005393	1.005778	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Freeing memory	1.533888	1.526722	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Freeing memory	1.266399	1.260193	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	align_outer	0.10857	0.103665	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	align_outer	0.0872	0.08338	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	align_outer	0.12011	0.115825	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	align_outer	0.107012	0.101667	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Deallocating reference	0.503939	0.504241	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Deallocating reference	0.447238	0.447549	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Deallocating reference	0.484882	0.485161	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Deallocating reference	0.527879	0.528193	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Deallocating queries	0.655604	0.655918	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Deallocating queries	0.677537	0.677861	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Deallocating queries	0.628711	0.629016	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Deallocating queries	0.446777	0.447013	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Closing the input file	0.001281	0.001467	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Closing the input file	0.001519	0.001689	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Closing the input file	0.001558	0.001723	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Closing the input file	0.001907	0.002073	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Closing the output file	0.008791	0.008964	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Closing the output file	0.007775	0.007957	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Closing the output file	0.006007	0.006183	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Closing the output file	0.007553	0.007723	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Closing the database	0.002201	0.002379	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Closing the database	0.002159	0.002333	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Closing the database	0.00203	0.002199	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Closing the database	0.001791	0.001956	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	Cleaning up	0.000174	0.000342	1	365.13671875
+lyrata	32	C	lyrata.32.C.trace.3	Cleaning up	0.000172	0.000343	1	357.5078125
+lyrata	32	C	lyrata.32.C.trace.4	Cleaning up	0.000173	0.000338	1	357.90234375
+lyrata	32	C	lyrata.32.C.trace.5	Cleaning up	0.000172	0.000333	1	360.6796875
+lyrata	32	C	lyrata.32.C.trace.2	outside	20.732093000000077	23.659998000002815		
+lyrata	32	C	lyrata.32.C.trace.3	outside	20.071691000000328	24.76184800001647		
+lyrata	32	C	lyrata.32.C.trace.4	outside	21.11330699999985	26.412863000005018		
+lyrata	32	C	lyrata.32.C.trace.5	outside	20.222672999999986	24.077945999983058		
+lyrata	8	D	lyrata.8.D.trace.2	Opening the database	0.015362	0.015717	1	16.75
+lyrata	8	D	lyrata.8.D.trace.3	Opening the database	0.018607	0.018924	1	16.75
+lyrata	8	D	lyrata.8.D.trace.4	Opening the database	0.015077	0.015344	1	16.75
+lyrata	8	D	lyrata.8.D.trace.5	Opening the database	0.013127	0.013453	1	16.75
+lyrata	8	D	lyrata.8.D.trace.2	Opening the input file	0.006561	0.006727	1	16.75
+lyrata	8	D	lyrata.8.D.trace.3	Opening the input file	0.00917	0.009346	1	16.75
+lyrata	8	D	lyrata.8.D.trace.4	Opening the input file	0.012315	0.012493	1	16.75
+lyrata	8	D	lyrata.8.D.trace.5	Opening the input file	0.008315	0.008492	1	16.75
+lyrata	8	D	lyrata.8.D.trace.2	Opening the output file	0.014171	0.014318	1	16.75
+lyrata	8	D	lyrata.8.D.trace.3	Opening the output file	0.012186	0.01234	1	16.75
+lyrata	8	D	lyrata.8.D.trace.4	Opening the output file	0.01459	0.014738	1	16.75
+lyrata	8	D	lyrata.8.D.trace.5	Opening the output file	0.01322	0.013369	1	16.75
+lyrata	8	D	lyrata.8.D.trace.2	Loading query sequences	4.733974000000001	23.929271	2	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Loading query sequences	4.869479	24.364459	2	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Loading query sequences	4.873818	24.542192	2	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Loading query sequences	4.989509	24.713328999999998	2	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Masking queries	35.998155	287.205448	1	59.84375
+lyrata	8	D	lyrata.8.D.trace.3	Masking queries	35.751934	285.329735	1	62.78125
+lyrata	8	D	lyrata.8.D.trace.4	Masking queries	36.057375	287.319554	1	62.34765625
+lyrata	8	D	lyrata.8.D.trace.5	Masking queries	36.261195	289.472903	1	63.71484375
+lyrata	8	D	lyrata.8.D.trace.2	Building query histograms	32.056267	244.504626	1	59.84375
+lyrata	8	D	lyrata.8.D.trace.3	Building query histograms	31.529903	239.319857	1	62.78125
+lyrata	8	D	lyrata.8.D.trace.4	Building query histograms	31.626332	241.924593	1	62.34765625
+lyrata	8	D	lyrata.8.D.trace.5	Building query histograms	31.06264	239.495618	1	63.71484375
+lyrata	8	D	lyrata.8.D.trace.2	Seeking in database	0.000237	0.000426	1	59.84375
+lyrata	8	D	lyrata.8.D.trace.3	Seeking in database	0.000246	0.000411	1	62.78125
+lyrata	8	D	lyrata.8.D.trace.4	Seeking in database	0.00015	0.000327	1	62.34765625
+lyrata	8	D	lyrata.8.D.trace.5	Seeking in database	0.000311	0.000484	1	63.71484375
+lyrata	8	D	lyrata.8.D.trace.2	Loading reference sequences	9.156297	9.157947	2	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Loading reference sequences	9.123346	9.119185000000002	2	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Loading reference sequences	8.970431	8.971858	2	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Loading reference sequences	8.879962999999998	8.875668	2	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Masking reference	37.893117	301.931959	1	72.19140625
+lyrata	8	D	lyrata.8.D.trace.3	Masking reference	37.256415	297.430633	1	72.2734375
+lyrata	8	D	lyrata.8.D.trace.4	Masking reference	37.80357	301.151618	1	72.4140625
+lyrata	8	D	lyrata.8.D.trace.5	Masking reference	37.740056	300.582108	1	75.5703125
+lyrata	8	D	lyrata.8.D.trace.2	Initializing temporary storage	0.348111	0.509399	1	72.19140625
+lyrata	8	D	lyrata.8.D.trace.3	Initializing temporary storage	0.368992	0.923081	1	72.2734375
+lyrata	8	D	lyrata.8.D.trace.4	Initializing temporary storage	0.376997	0.454699	1	72.4140625
+lyrata	8	D	lyrata.8.D.trace.5	Initializing temporary storage	0.360113	0.575197	1	75.5703125
+lyrata	8	D	lyrata.8.D.trace.2	Building reference histograms	31.51786	248.205661	1	72.19140625
+lyrata	8	D	lyrata.8.D.trace.3	Building reference histograms	31.610526	249.077148	1	72.2734375
+lyrata	8	D	lyrata.8.D.trace.4	Building reference histograms	32.326437	250.12446	1	72.4140625
+lyrata	8	D	lyrata.8.D.trace.5	Building reference histograms	32.485577	250.055069	1	75.5703125
+lyrata	8	D	lyrata.8.D.trace.2	Allocating buffers	0.012442	0.012681	1	72.19140625
+lyrata	8	D	lyrata.8.D.trace.3	Allocating buffers	0.009031	0.009276	1	72.2734375
+lyrata	8	D	lyrata.8.D.trace.4	Allocating buffers	0.011949	0.012206	1	72.4140625
+lyrata	8	D	lyrata.8.D.trace.5	Allocating buffers	0.012461	0.012677	1	75.5703125
+lyrata	8	D	lyrata.8.D.trace.2	Building reference seed array	88.323305	690.146475	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Building reference seed array	88.156035	690.806146	8	110.21484375
+lyrata	8	D	lyrata.8.D.trace.4	Building reference seed array	88.097315	689.6687029999999	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Building reference seed array	88.21347599999999	690.714356	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Building query seed array	84.35898999999999	662.242669	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Building query seed array	84.217457	661.233203	8	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Building query seed array	83.993204	659.9995869999999	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Building query seed array	93.30359899999999	661.385826	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Computing hash join	81.08435300000001	597.234359	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Computing hash join	84.487655	597.252748	8	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Computing hash join	82.438314	600.933088	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Computing hash join	80.059965	591.3764379999999	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Masking low complexity seeds	29.170206999999998	216.216562	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Masking low complexity seeds	29.009834	215.42187800000002	8	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Masking low complexity seeds	29.37934	216.24432	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Masking low complexity seeds	29.086327000000004	214.963444	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Searching alignments	525.686021	3906.3792629999994	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Searching alignments	523.620635	3894.389882	8	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Searching alignments	524.951633	3902.5019200000006	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Searching alignments	523.7632169999999	3893.9640789999994	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Deallocating memory	0.007851	0.009661	8	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Deallocating memory	0.00815	0.009994	8	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Deallocating memory	0.009139	0.024803	8	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Deallocating memory	0.009838999999999999	0.011730999999999998	8	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Deallocating buffers	1.67626	1.664709	3	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Deallocating buffers	1.432269	1.4330880000000001	3	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Deallocating buffers	1.534294	1.5321240000000003	3	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Deallocating buffers	2.33624	2.337156	3	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Clearing query masking	1.01852	1.018949	1	110.69921875
+lyrata	8	D	lyrata.8.D.trace.3	Clearing query masking	0.724211	0.724551	1	110.46484375
+lyrata	8	D	lyrata.8.D.trace.4	Clearing query masking	0.759526	0.7599	1	109.92578125
+lyrata	8	D	lyrata.8.D.trace.5	Clearing query masking	0.722348	0.722848	1	112.44140625
+lyrata	8	D	lyrata.8.D.trace.2	Allocating memory	15.019171	15.009829	1	122.16015625
+lyrata	8	D	lyrata.8.D.trace.3	Allocating memory	15.234203	15.230937	1	122.4921875
+lyrata	8	D	lyrata.8.D.trace.4	Allocating memory	14.937317	14.927079	1	121.71875
+lyrata	8	D	lyrata.8.D.trace.5	Allocating memory	14.804824	14.792005	1	122.1484375
+lyrata	8	D	lyrata.8.D.trace.2	Loading trace points	7.287976	15.864867	1	122.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Loading trace points	7.027559	16.307141	1	122.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Loading trace points	7.46071	16.264285	1	121.96875
+lyrata	8	D	lyrata.8.D.trace.5	Loading trace points	7.245833	16.318278	1	122.8984375
+lyrata	8	D	lyrata.8.D.trace.2	Sorting trace points	3.520066	26.104423	1	124.91015625
+lyrata	8	D	lyrata.8.D.trace.3	Sorting trace points	3.613605	26.438825	1	124.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Sorting trace points	3.49691	25.70407	1	124.46875
+lyrata	8	D	lyrata.8.D.trace.5	Sorting trace points	3.525312	25.869749	1	125.1484375
+lyrata	8	D	lyrata.8.D.trace.2	Computing partition	0.397759	0.398111	1	124.91015625
+lyrata	8	D	lyrata.8.D.trace.3	Computing partition	0.403086	0.40345	1	124.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Computing partition	0.398465	0.398875	1	124.46875
+lyrata	8	D	lyrata.8.D.trace.5	Computing partition	0.388634	0.388974	1	125.1484375
+lyrata	8	D	lyrata.8.D.trace.2	extension	2360.627189	18884.863977	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	extension	2362.636053	18901.640749	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	extension	2361.195993	18890.078411	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	extension	2354.835834	18839.262884	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Freeing memory	1.877917	1.87839	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Freeing memory	1.623593	1.624085	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Freeing memory	1.778925	1.779478	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Freeing memory	2.170668	2.166592	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	align_outer	0.079483	0.076787	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	align_outer	0.090974	0.112682	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	align_outer	0.067224	0.064048	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	align_outer	0.099531	0.095377	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Deallocating reference	0.475147	0.475436	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Deallocating reference	0.536291	0.536559	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Deallocating reference	0.50779	0.508029	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Deallocating reference	0.407296	0.407589	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Deallocating queries	0.39086	0.391088	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Deallocating queries	0.396229	0.396471	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Deallocating queries	0.483047	0.483284	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Deallocating queries	0.442839	0.443085	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Closing the input file	0.001482	0.001631	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Closing the input file	0.001508	0.00167	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Closing the input file	0.001437	0.001587	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Closing the input file	0.001203	0.001354	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Closing the output file	0.005245	0.005395	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Closing the output file	0.005496	0.005656	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Closing the output file	0.005879	0.006028	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Closing the output file	0.00519	0.00534	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Closing the database	0.002409	0.002561	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Closing the database	0.00197	0.00212	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Closing the database	0.0021	0.002253	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Closing the database	0.001734	0.001883	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	Cleaning up	0.00017	0.000317	1	212.41015625
+lyrata	8	D	lyrata.8.D.trace.3	Cleaning up	0.000144	0.00029	1	215.7421875
+lyrata	8	D	lyrata.8.D.trace.4	Cleaning up	0.000163	0.000312	1	212.46875
+lyrata	8	D	lyrata.8.D.trace.5	Cleaning up	0.000155	0.000302	1	217.6484375
+lyrata	8	D	lyrata.8.D.trace.2	outside	10.702141000000665	11.482360999998491		
+lyrata	8	D	lyrata.8.D.trace.3	outside	11.359755000000405	11.976480000001175		
+lyrata	8	D	lyrata.8.D.trace.4	outside	10.877003999999943	11.581734000003053		
+lyrata	8	D	lyrata.8.D.trace.5	outside	10.714686000000256	11.366342999994231		
+lyrata	8	C	lyrata.8.C.trace.2	Opening the database	0.014396	0.014655	1	16.75
+lyrata	8	C	lyrata.8.C.trace.3	Opening the database	0.013504	0.013961	1	16.75
+lyrata	8	C	lyrata.8.C.trace.4	Opening the database	0.015	0.015466	1	16.75
+lyrata	8	C	lyrata.8.C.trace.5	Opening the database	0.016799	0.017048	1	16.75
+lyrata	8	C	lyrata.8.C.trace.2	Opening the input file	0.006966	0.007125	1	16.75
+lyrata	8	C	lyrata.8.C.trace.3	Opening the input file	0.008724	0.008893	1	16.75
+lyrata	8	C	lyrata.8.C.trace.4	Opening the input file	0.009236	0.009408	1	16.75
+lyrata	8	C	lyrata.8.C.trace.5	Opening the input file	0.010088	0.010255	1	16.75
+lyrata	8	C	lyrata.8.C.trace.2	Opening the output file	0.011592	0.011745	1	16.75
+lyrata	8	C	lyrata.8.C.trace.3	Opening the output file	0.013301	0.013466	1	16.75
+lyrata	8	C	lyrata.8.C.trace.4	Opening the output file	0.013814	0.013978	1	16.75
+lyrata	8	C	lyrata.8.C.trace.5	Opening the output file	0.015044	0.015193	1	16.75
+lyrata	8	C	lyrata.8.C.trace.2	Loading query sequences	4.944376	24.140586	2	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Loading query sequences	4.808472	24.261035	2	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Loading query sequences	4.814933	24.210147	2	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Loading query sequences	4.7580420000000005	24.249290000000002	2	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Masking queries	34.343614	274.140276	1	25.2578125
+lyrata	8	C	lyrata.8.C.trace.3	Masking queries	34.152858	272.721018	1	23.64453125
+lyrata	8	C	lyrata.8.C.trace.4	Masking queries	34.424474	274.787943	1	23.79296875
+lyrata	8	C	lyrata.8.C.trace.5	Masking queries	34.53288	275.721275	1	25.16796875
+lyrata	8	C	lyrata.8.C.trace.2	Building query histograms	35.942671	263.866869	1	33.2578125
+lyrata	8	C	lyrata.8.C.trace.3	Building query histograms	35.352273	261.157048	1	33.14453125
+lyrata	8	C	lyrata.8.C.trace.4	Building query histograms	35.737021	262.78101	1	33.29296875
+lyrata	8	C	lyrata.8.C.trace.5	Building query histograms	36.273117	265.523238	1	33.66796875
+lyrata	8	C	lyrata.8.C.trace.2	Seeking in database	0.000292	0.000482	1	33.2578125
+lyrata	8	C	lyrata.8.C.trace.3	Seeking in database	0.000233	0.000413	1	33.14453125
+lyrata	8	C	lyrata.8.C.trace.4	Seeking in database	0.000288	0.000476	1	33.29296875
+lyrata	8	C	lyrata.8.C.trace.5	Seeking in database	0.000232	0.000465	1	33.66796875
+lyrata	8	C	lyrata.8.C.trace.2	Loading reference sequences	9.021894999999999	9.02345	2	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Loading reference sequences	9.338004999999999	9.339539	2	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Loading reference sequences	9.309686999999998	9.311314	2	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Loading reference sequences	9.139825	9.137774	2	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Masking reference	36.234684	289.271648	1	49.0078125
+lyrata	8	C	lyrata.8.C.trace.3	Masking reference	35.948359	286.142928	1	48.89453125
+lyrata	8	C	lyrata.8.C.trace.4	Masking reference	36.214551	289.109187	1	48.3046875
+lyrata	8	C	lyrata.8.C.trace.5	Masking reference	36.35707	289.397159	1	48.4765625
+lyrata	8	C	lyrata.8.C.trace.2	Initializing temporary storage	0.363836	0.418881	1	49.2578125
+lyrata	8	C	lyrata.8.C.trace.3	Initializing temporary storage	0.355567	0.934515	1	48.89453125
+lyrata	8	C	lyrata.8.C.trace.4	Initializing temporary storage	0.351937	0.411268	1	48.5546875
+lyrata	8	C	lyrata.8.C.trace.5	Initializing temporary storage	0.337202	0.443658	1	48.7265625
+lyrata	8	C	lyrata.8.C.trace.2	Building reference histograms	38.641276	275.733612	1	60.5078125
+lyrata	8	C	lyrata.8.C.trace.3	Building reference histograms	39.442619	275.989137	1	60.14453125
+lyrata	8	C	lyrata.8.C.trace.4	Building reference histograms	38.727773	276.407686	1	59.8046875
+lyrata	8	C	lyrata.8.C.trace.5	Building reference histograms	38.663809	275.029165	1	59.9765625
+lyrata	8	C	lyrata.8.C.trace.2	Allocating buffers	0.016307	0.01662	1	60.5078125
+lyrata	8	C	lyrata.8.C.trace.3	Allocating buffers	0.017461	0.017744	1	60.14453125
+lyrata	8	C	lyrata.8.C.trace.4	Allocating buffers	0.016359	0.01663	1	59.8046875
+lyrata	8	C	lyrata.8.C.trace.5	Allocating buffers	0.018951	0.019231	1	59.9765625
+lyrata	8	C	lyrata.8.C.trace.2	Building reference seed array	20.207841000000002	135.217835	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Building reference seed array	21.355021999999998	139.89752499999997	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Building reference seed array	19.157404000000003	138.030611	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Building reference seed array	21.385708	138.473357	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Building query seed array	17.590478	130.072082	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Building query seed array	20.87205	137.453583	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Building query seed array	18.951556999999998	132.13269899999997	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Building query seed array	18.434594	131.44120400000003	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Computing hash join	84.269349	624.752854	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Computing hash join	84.93380500000002	625.267095	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Computing hash join	85.587484	626.712213	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Computing hash join	85.07113700000001	627.575795	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Masking low complexity seeds	31.748925000000007	234.59431800000002	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Masking low complexity seeds	31.658825	233.958867	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Masking low complexity seeds	32.076961000000004	234.51469199999997	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Masking low complexity seeds	31.794490999999994	233.841461	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Searching alignments	321.739454	2400.060304	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Searching alignments	320.382769	2379.6392210000004	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Searching alignments	322.131302	2396.151625	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Searching alignments	320.324616	2384.8883069999997	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Deallocating memory	0.006441	0.016630000000000002	8	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Deallocating memory	0.0063030000000000004	0.01594	8	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Deallocating memory	0.0068650000000000004	0.03525	8	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Deallocating memory	0.0075190000000000005	0.033838	8	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Deallocating buffers	1.4386329999999998	1.43935	3	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Deallocating buffers	1.429297	1.4300499999999998	3	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Deallocating buffers	1.999176	1.9999980000000002	3	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Deallocating buffers	1.408285	1.409022	3	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Clearing query masking	0.786022	0.786428	1	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Clearing query masking	0.781659	0.782008	1	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Clearing query masking	0.798626	0.799075	1	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Clearing query masking	0.777206	0.777688	1	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Allocating memory	7.72147	7.722688	1	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Allocating memory	7.650507	7.651629	1	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Allocating memory	7.898038	7.892373	1	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Allocating memory	7.782035	7.778313	1	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Loading trace points	7.070581	16.176906	1	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Loading trace points	7.024679	16.084515	1	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Loading trace points	7.101628	16.216612	1	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Loading trace points	7.32075	16.599865	1	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Sorting trace points	3.659347	26.735543	1	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Sorting trace points	3.562017	26.230707	1	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Sorting trace points	3.602759	26.386878	1	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Sorting trace points	3.610102	26.508792	1	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	Computing partition	0.411303	0.411626	1	138.92578125
+lyrata	8	C	lyrata.8.C.trace.3	Computing partition	0.401077	0.401467	1	139.86328125
+lyrata	8	C	lyrata.8.C.trace.4	Computing partition	0.412384	0.412761	1	138.4453125
+lyrata	8	C	lyrata.8.C.trace.5	Computing partition	0.409145	0.409552	1	138.1328125
+lyrata	8	C	lyrata.8.C.trace.2	extension	2431.88669	19455.69756	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	extension	2432.230873	19458.557948	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	extension	2439.614796	19517.730841	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	extension	2434.753618	19478.782938	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Freeing memory	1.018512	1.018867	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Freeing memory	1.04567	1.046109	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Freeing memory	0.816821	0.817128	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Freeing memory	0.839779	0.815575	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	align_outer	0.080306	0.077414	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	align_outer	0.064791	0.062018	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	align_outer	0.06126	0.058936	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	align_outer	0.074712	0.071797	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Deallocating reference	0.476905	0.477187	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Deallocating reference	0.701177	0.701479	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Deallocating reference	0.507818	0.508091	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Deallocating reference	0.439445	0.439722	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Deallocating queries	0.786157	0.786527	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Deallocating queries	0.871356	0.871692	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Deallocating queries	0.90996	0.910273	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Deallocating queries	0.723613	0.723914	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Closing the input file	0.001148	0.001298	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Closing the input file	0.001505	0.001649	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Closing the input file	0.001625	0.001782	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Closing the input file	0.001225	0.001377	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Closing the output file	0.005319	0.005482	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Closing the output file	0.005427	0.00558	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Closing the output file	0.005295	0.005455	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Closing the output file	0.005255	0.005415	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Closing the database	0.001858	0.002003	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Closing the database	0.001771	0.001924	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Closing the database	0.001824	0.001976	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Closing the database	0.001839	0.001991	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	Cleaning up	0.000164	0.000309	1	195.32421875
+lyrata	8	C	lyrata.8.C.trace.3	Cleaning up	0.000173	0.000316	1	194.296875
+lyrata	8	C	lyrata.8.C.trace.4	Cleaning up	0.000159	0.00031	1	194.6015625
+lyrata	8	C	lyrata.8.C.trace.5	Cleaning up	0.000156	0.000298	1	194.734375
+lyrata	8	C	lyrata.8.C.trace.2	outside	11.119838000000527	11.952839999998105		
+lyrata	8	C	lyrata.8.C.trace.3	outside	11.485815000000002	12.53298100000029		
+lyrata	8	C	lyrata.8.C.trace.4	outside	11.238801000000421	12.54290800000308		
+lyrata	8	C	lyrata.8.C.trace.5	outside	11.352470999999696	12.063028000004124		

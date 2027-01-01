@@ -1,0 +1,24 @@
+{
+  "scope8_default_s": 0.3989,
+  "scope8_ultra_s": 7.311027557,
+  "same_threads_ratio": 18.327970812233644,
+  "counts": {
+    "C": 6719,
+    "P": 32898,
+    "U": 29302
+  },
+  "C": {
+    "shared": 5777,
+    "only_P": 27121,
+    "only_comparator": 942,
+    "P_only_queries": 7401,
+    "P_only_comparator_rows_lt25": 26897
+  },
+  "U": {
+    "shared": 26624,
+    "only_P": 6274,
+    "only_comparator": 2678,
+    "P_only_queries": 3129,
+    "P_only_comparator_rows_lt25": 5238
+  }
+}

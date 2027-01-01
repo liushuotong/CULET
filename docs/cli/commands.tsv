@@ -1,0 +1,19 @@
+command	description	diamond_options	culet_options	check
+makedb	Build DIAMOND database from a FASTA file	14	14	matched
+blastp	Align amino acid query sequences against a protein reference database	136	137	matched + --remote
+blastx	Align DNA query sequences against a protein reference database	136	137	matched + --remote
+cluster	Cluster protein sequences	55	55	matched
+linclust	Cluster protein sequences in linear time	55	55	matched
+realign	Realign clustered sequences against their centroids	15	15	matched
+recluster	Recompute clustering to fix errors	52	52	matched
+reassign	Reassign clustered sequences to the closest centroid	47	47	matched
+view	View DIAMOND alignment archive (DAA) formatted file	12	12	matched
+merge-daa	Merge DAA files	7	7	matched
+help	Produce help message			command listed
+version	Display version information			command listed
+getseq	Retrieve sequences from a DIAMOND database file	8	8	matched
+dbinfo	Print information about a DIAMOND database file	6	6	matched
+test	Run regression tests			command listed
+makeidx	Make database index	17	17	matched
+greedy-vertex-cover	Compute greedy vertex cover	17	17	matched
+countdistinct	Count distinct sequences in a FASTA file	8	8	matched

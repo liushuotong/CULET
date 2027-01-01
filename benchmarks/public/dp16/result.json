@@ -1,0 +1,13 @@
+{
+  "byte_equal": true,
+  "seconds_saved": 80.61181964499997,
+  "saved_vs_old": 0.150538837876525,
+  "speedup_vs_old": 1.1772168576844755,
+  "speedup_vs_diamond": 1.25114256414754,
+  "goal_seconds": 450,
+  "gap_s": 4.876701337999975,
+  "reached_goal": false,
+  "tmpfs_seconds": 451.492406313,
+  "tmpfs_gap": 1.4924063130000036,
+  "tmpfs_reached": false
+}

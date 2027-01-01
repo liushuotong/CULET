@@ -1,0 +1,76 @@
+{
+  "project": "CULET",
+  "version": "0.1-dev",
+  "implementation": "independent fork",
+  "reference": {
+    "repository": "https://github.com/bbuchfink/diamond",
+    "tag": "v2.2.8",
+    "build": 188,
+    "source_archive": "diamond-2.2.8.tar.gz",
+    "license": "GPL-3.0-or-later",
+    "preserved_upstream_readme": "UPSTREAM-DIAMOND.md",
+    "source_archive_sha256": "a9cc37bd955fa7ed25447278a0b4f97e7036a9abd64f60e6565a56c28219c54c"
+  },
+  "cpu_design_reference": {
+    "repository": "https://github.com/openevidence/parallax",
+    "tag": "v1.5.1",
+    "commit": "54842f8a7b6814000edc86dcd4432a773aabef63",
+    "license": "MIT",
+    "notice": "third_party/parallax/LICENSE",
+    "source": [
+      "src/parallax/csrc/parallax_seqcpu.cpp",
+      "src/parallax/fast_cpu.py"
+    ],
+    "reuse": "Adapted algorithms in DIAMOND data structures. No dependency on PARALLAX or its weights."
+  },
+  "scope": {
+    "command": [
+      "blastp",
+      "blastx"
+    ],
+    "default_backend": "cpu",
+    "cuda_build_default": false,
+    "selection": "Inherited DIAMOND search settings or an explicit remote search. The latter uses three four-position seed projections.",
+    "gpu_admission": "Only eligible sorted 8/16-bit local SWIPE batches. CPU handles remaining work.",
+    "release": "2027-01-02",
+    "license_notice": "NOTICE.md"
+  },
+  "development_results": {
+    "static_source_review": true,
+    "configured": true,
+    "compiled": true,
+    "tests_run": true,
+    "benchmark_run": true,
+    "output_equivalence": "36-species default blastp full output compared byte for byte with DIAMOND 2.2.8.188 and DP16. Two runs at 32 threads, each 32,396,835 lines. Thread count and block layout must match.",
+    "performance": "Full 36-species CPU search on i9-14900K: 387.066 and 388.756 s. Earlier same-host runs: DP16 454.877 s and DIAMOND 569.116 s.",
+    "platform": "Ubuntu 24.04.2 x86_64, GCC 13.3.0, i9-14900K",
+    "cpu_ctest_passed": 40,
+    "cuda_tested": false,
+    "dp16_differential": {
+      "independent_scalar_cases": 2048,
+      "saturated_lanes": 100,
+      "sampled_real_lanes": 22923311,
+      "mismatches": 0
+    },
+    "window_witness_checks": 1024000,
+    "dp8_differential": {
+      "scalar_cases": 2048,
+      "lanes": 35315,
+      "saturated": 3431,
+      "mismatches": 0
+    },
+    "report": "benchmarks/README.md",
+    "tested_build": "Historical CPU400 build on 2027-01-01, before the remote mode consolidation"
+  },
+  "validation": {
+    "platform": "Ubuntu 24.04.2 x86_64, GCC 13.3.0, i9-14900K",
+    "cpu_ctest_passed": 42,
+    "smoke_passed": 34,
+    "cuda_tested": false,
+    "reported_commands": 18,
+    "shared_public_option_names": 161,
+    "shared_tabular_fields": 101,
+    "summary": "docs/validation/results.json",
+    "source_comparison": "docs/CHANGES.md"
+  }
+}

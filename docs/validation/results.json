@@ -1,0 +1,141 @@
+{
+  "snapshot": "2027-01-02",
+  "platform": "Linux x86_64",
+  "reference": "DIAMOND 2.2.8 build 188",
+  "compiler": "GCC 13.3.0",
+  "cuda": {
+    "built": false,
+    "tested": false
+  },
+  "public_interface": {
+    "commands": 18,
+    "unchanged_option_names": 161,
+    "tabular_fields": 101,
+    "extra": {
+      "--remote": [
+        "blastp",
+        "blastx"
+      ]
+    },
+    "retired": [
+      "--remote-fast"
+    ]
+  },
+  "ctest": {
+    "passed": 42,
+    "failed": 0,
+    "tests": [
+      "culet-bitmap-test",
+      "makedb-nr_10k",
+      "blastp",
+      "blastp_nr10k",
+      "culet-remote",
+      "blastp-cbs6",
+      "blastp_blastdb",
+      "blastp_blastaliasdb-seqidlist",
+      "blastp-mid-sens",
+      "blastp-f0",
+      "galaxy_7",
+      "galaxy_9",
+      "blastx-nanopore",
+      "blastx-nanopore-fna",
+      "blastx-frameshift",
+      "blastp-global-ranking",
+      "blastp-blocked",
+      "linclust",
+      "deepclust",
+      "deepclust-multiblock",
+      "realign",
+      "blastp-daa",
+      "view",
+      "diamond-test-blastp-default",
+      "diamond-test-blastp-multithreaded",
+      "diamond-test-blastp-blocked",
+      "diamond-test-blastp-more-sensitive",
+      "diamond-test-blastp-very-sensitive",
+      "diamond-test-blastp-ultra-sensitive",
+      "diamond-test-blastp-max-hsps",
+      "diamond-test-blastp-target-parallel",
+      "diamond-test-blastp-query-indexed",
+      "diamond-test-blastp-comp-based-stats-0",
+      "diamond-test-blastp-comp-based-stats-2",
+      "diamond-test-blastp-comp-based-stats-3",
+      "diamond-test-blastp-comp-based-stats-4",
+      "diamond-test-blastp-target-seqs",
+      "diamond-test-blastp-top",
+      "diamond-test-blastp-evalue",
+      "diamond-test-blastp-blosum50",
+      "diamond-test-blastp-pairwise-format",
+      "diamond-test-blastp-paf-format"
+    ]
+  },
+  "smoke": {
+    "status": "pass",
+    "tests": 34,
+    "diamond_reference": true,
+    "checks": [
+      "makedb",
+      "dbinfo",
+      "getseq against original FASTA",
+      "getseq --seq",
+      "blastp default",
+      "blastp --fast",
+      "blastp --mid-sensitive",
+      "blastp --sensitive",
+      "blastp --more-sensitive",
+      "blastp --very-sensitive",
+      "blastp --ultra-sensitive",
+      "blastp --iterate",
+      "matrix, gaps and masking",
+      "blocked search and index chunks",
+      "blastp filters and fields",
+      "blastp top",
+      "blastp JSON",
+      "blastp DAA and view",
+      "blastp remote filters and fields",
+      "blastp remote top",
+      "blastp remote JSON",
+      "blastp remote DAA and view",
+      "gzip input",
+      "reject retired or incompatible options",
+      "blastx both",
+      "blastx remote both",
+      "blastx plus",
+      "blastx remote plus",
+      "blastx minus",
+      "blastx remote minus",
+      "blastx -F",
+      "blastx remote -F",
+      "blastx --long-reads",
+      "blastx remote --long-reads"
+    ]
+  },
+  "byte_comparisons": [
+    {
+      "dataset": "SCOPe ASTRAL40",
+      "reference": "DIAMOND default",
+      "mode": "standard",
+      "rows": 32419,
+      "identical": true
+    },
+    {
+      "dataset": "SCOPe ASTRAL40",
+      "reference": "prior CULET --remote-fast",
+      "mode": "--remote",
+      "rows": 80578,
+      "identical": true
+    },
+    {
+      "dataset": "src/test/data.faa",
+      "reference": "prior CULET --remote-fast",
+      "mode": "--remote with bitmap off and on separately",
+      "rows": 2360,
+      "identical": true
+    }
+  ],
+  "notes": [
+    "Timing data in benchmarks/public refer to historical builds.",
+    "A getseq delimiter correction is intentionally different from the observed upstream result.",
+    "The translated remote path has functional tests only."
+  ]
+}
