@@ -1,0 +1,809 @@
+{
+  "measurements": "Elapsed command time and process peak RSS. Each array entry is one run. UTC+8. No warm-ups in the summaries.",
+  "datasets": {
+    "algae": {
+      "query": {
+        "seqs": 4870,
+        "unique_ids": 4870,
+        "letters": 2337119,
+        "shortest": 47,
+        "longest": 4443
+      },
+      "target": {
+        "seqs": 4832,
+        "unique_ids": 4832,
+        "letters": 2422349,
+        "shortest": 45,
+        "longest": 5613
+      }
+    },
+    "ncbi": {
+      "query": {
+        "seqs": 40,
+        "unique_ids": 40,
+        "letters": 17640,
+        "shortest": 36,
+        "longest": 7095
+      },
+      "target": {
+        "seqs": 170970,
+        "unique_ids": 170970,
+        "letters": 57974991,
+        "shortest": 6,
+        "longest": 26926
+      }
+    },
+    "scope": {
+      "query": {
+        "seqs": 15177,
+        "unique_ids": 15177,
+        "letters": 2805012,
+        "shortest": 20,
+        "longest": 1664
+      },
+      "target": {
+        "seqs": 30354,
+        "unique_ids": 30354,
+        "letters": 5610024,
+        "shortest": 20,
+        "longest": 1664
+      }
+    },
+    "lyrata": {
+      "query": {
+        "seqs": 27561,
+        "unique_ids": 27561,
+        "letters": 11154964,
+        "shortest": 5,
+        "longest": 5400
+      },
+      "target": {
+        "seqs": 30418,
+        "unique_ids": 30418,
+        "letters": 11658169,
+        "shortest": 2,
+        "longest": 5391
+      }
+    },
+    "ath": {
+      "query": {
+        "seqs": 27561,
+        "unique_ids": 27561,
+        "letters": 11154964,
+        "shortest": 5,
+        "longest": 5400
+      },
+      "target": {
+        "seqs": 27561,
+        "unique_ids": 27561,
+        "letters": 11154964,
+        "shortest": 5,
+        "longest": 5400
+      }
+    }
+  },
+  "plant_query_sets": [
+    {
+      "queries": 1152,
+      "residues": 455244
+    },
+    {
+      "queries": 11381,
+      "residues": 4384595
+    },
+    {
+      "queries": 90858,
+      "residues": 34981512
+    },
+    {
+      "queries": 1458593,
+      "residues": 558830445
+    }
+  ],
+  "database_builds": [
+    {
+      "dataset": "algae",
+      "tool": "DIAMOND",
+      "threads": 8,
+      "started": "2027-01-01T17:00:16+08:00",
+      "seconds": 0.022360689,
+      "rss_mib": 51.4375
+    },
+    {
+      "dataset": "algae",
+      "tool": "CULET initial",
+      "threads": 8,
+      "started": "2027-01-01T17:00:16+08:00",
+      "seconds": 0.017241698,
+      "rss_mib": 49.69140625
+    },
+    {
+      "dataset": "algae",
+      "tool": "PARALLAX CPU fast",
+      "threads": 8,
+      "started": "2027-01-01T17:00:17+08:00",
+      "seconds": 0.137640818,
+      "rss_mib": 48.16015625
+    },
+    {
+      "dataset": "ncbi",
+      "tool": "DIAMOND",
+      "threads": 8,
+      "started": "2027-01-01T17:00:25+08:00",
+      "seconds": 0.253169569,
+      "rss_mib": 110.40625
+    },
+    {
+      "dataset": "ncbi",
+      "tool": "CULET initial",
+      "threads": 8,
+      "started": "2027-01-01T17:00:26+08:00",
+      "seconds": 0.242627769,
+      "rss_mib": 116.41015625
+    },
+    {
+      "dataset": "ncbi",
+      "tool": "PARALLAX CPU fast",
+      "threads": 8,
+      "started": "2027-01-01T17:00:27+08:00",
+      "seconds": 0.867311036,
+      "rss_mib": 201.63671875
+    },
+    {
+      "dataset": "scope",
+      "tool": "DIAMOND",
+      "threads": 8,
+      "started": "2027-01-01T17:00:28+08:00",
+      "seconds": 0.035482962,
+      "rss_mib": 53.48828125
+    },
+    {
+      "dataset": "scope",
+      "tool": "CULET initial",
+      "threads": 8,
+      "started": "2027-01-01T17:00:29+08:00",
+      "seconds": 0.031844063,
+      "rss_mib": 56.11328125
+    },
+    {
+      "dataset": "scope",
+      "tool": "PARALLAX CPU fast",
+      "threads": 8,
+      "started": "2027-01-01T17:00:30+08:00",
+      "seconds": 0.238800649,
+      "rss_mib": 54.58984375
+    },
+    {
+      "dataset": "lyrata",
+      "tool": "DIAMOND",
+      "threads": 8,
+      "started": "2027-01-01T17:00:37+08:00",
+      "seconds": 0.058654587,
+      "rss_mib": 61.1015625
+    },
+    {
+      "dataset": "lyrata",
+      "tool": "CULET initial",
+      "threads": 8,
+      "started": "2027-01-01T17:00:40+08:00",
+      "seconds": 0.057659776,
+      "rss_mib": 60.52734375
+    },
+    {
+      "dataset": "lyrata",
+      "tool": "PARALLAX CPU fast",
+      "threads": 8,
+      "started": "2027-01-01T17:00:44+08:00",
+      "seconds": 0.246912289,
+      "rss_mib": 67.5703125
+    },
+    {
+      "dataset": "ath",
+      "tool": "DIAMOND",
+      "threads": 8,
+      "started": "2027-01-01T17:00:44+08:00",
+      "seconds": 0.057493222,
+      "rss_mib": 59.8515625
+    },
+    {
+      "dataset": "ath",
+      "tool": "CULET initial",
+      "threads": 8,
+      "started": "2027-01-01T17:00:44+08:00",
+      "seconds": 0.063822866,
+      "rss_mib": 63.703125
+    },
+    {
+      "dataset": "ath",
+      "tool": "PARALLAX CPU fast",
+      "threads": 8,
+      "started": "2027-01-01T17:00:44+08:00",
+      "seconds": 0.229992841,
+      "rss_mib": 65.44921875
+    },
+    {
+      "dataset": "scope",
+      "tool": "diamond-fast 0.3.0",
+      "threads": 8,
+      "started": "2027-01-02T02:01:04+08:00",
+      "seconds": 0.010290618,
+      "rss_mib": 32.9921875
+    },
+    {
+      "dataset": "plant36",
+      "tool": "diamond-fast 0.3.0",
+      "threads": 32,
+      "started": "2027-01-02T02:01:13+08:00",
+      "seconds": 0.451983715,
+      "rss_mib": 657.09765625
+    }
+  ],
+  "scope_sensitive": {
+    "threads": 8,
+    "byte_identical": true,
+    "DIAMOND": {
+      "started": "2027-01-01T17:21:52+08:00",
+      "seconds": 2.313870291,
+      "rss_mib": 61.6875,
+      "rows": 70063
+    },
+    "CULET initial": {
+      "started": "2027-01-01T17:21:55+08:00",
+      "seconds": 2.394246552,
+      "rss_mib": 56.05859375,
+      "rows": 70063
+    }
+  },
+  "scope_ultra_and_parallax": [
+    {
+      "tool": "PARALLAX CPU fast",
+      "reference_equal": true,
+      "started": "2027-01-01T17:25:35+08:00",
+      "seconds": 6.572715196,
+      "rss_mib": 676.55078125,
+      "rows": 94896
+    },
+    {
+      "tool": "DIAMOND ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:25:42+08:00",
+      "seconds": 7.362542933,
+      "rss_mib": 331.93359375,
+      "rows": 87071
+    },
+    {
+      "tool": "CULET initial ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:25:49+08:00",
+      "seconds": 7.311027557,
+      "rss_mib": 204.55859375,
+      "rows": 87071
+    },
+    {
+      "tool": "DIAMOND ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:25:57+08:00",
+      "seconds": 7.370407662,
+      "rss_mib": 332.40625,
+      "rows": 87071
+    },
+    {
+      "tool": "CULET initial ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:26:04+08:00",
+      "seconds": 7.320854587,
+      "rss_mib": 206.81640625,
+      "rows": 87071
+    },
+    {
+      "tool": "PARALLAX CPU fast",
+      "reference_equal": true,
+      "started": "2027-01-01T17:26:11+08:00",
+      "seconds": 6.570491834,
+      "rss_mib": 727.53515625,
+      "rows": 94896
+    },
+    {
+      "tool": "CULET initial ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:26:18+08:00",
+      "seconds": 7.287264387,
+      "rss_mib": 206.90625,
+      "rows": 87071
+    },
+    {
+      "tool": "PARALLAX CPU fast",
+      "reference_equal": true,
+      "started": "2027-01-01T17:26:25+08:00",
+      "seconds": 6.523878483,
+      "rss_mib": 667.74609375,
+      "rows": 94896
+    },
+    {
+      "tool": "DIAMOND ultra-sensitive",
+      "reference_equal": true,
+      "started": "2027-01-01T17:26:32+08:00",
+      "seconds": 7.373527278,
+      "rss_mib": 332.77734375,
+      "rows": 87071
+    }
+  ],
+  "comparison_20270102": {
+    "scope-fast": {
+      "tool": "diamond-fast 0.3.0",
+      "threads": 8,
+      "started": "2027-01-02T02:01:04+08:00",
+      "seconds": 2.173647738,
+      "rss_mib": 378.34375,
+      "rows": 50609
+    },
+    "scope-sensitive": {
+      "tool": "diamond-fast 0.3.0",
+      "threads": 8,
+      "started": "2027-01-02T02:01:06+08:00",
+      "seconds": 5.665328191,
+      "rss_mib": 671.046875,
+      "rows": 58777
+    },
+    "scope-std": {
+      "tool": "CULET experiment 2",
+      "threads": 8,
+      "started": "2027-01-02T02:01:11+08:00",
+      "seconds": 0.361931162,
+      "rss_mib": 54.41796875,
+      "rows": 32419
+    },
+    "scope-remote": {
+      "tool": "CULET experiment 2",
+      "threads": 8,
+      "started": "2027-01-02T02:01:12+08:00",
+      "seconds": 0.685335917,
+      "rss_mib": 121.21875,
+      "rows": 80578
+    },
+    "short-fast": {
+      "tool": "diamond-fast 0.3.0",
+      "threads": 32,
+      "started": "2027-01-02T02:01:13+08:00",
+      "seconds": 2.703626734,
+      "rss_mib": 1447.24609375,
+      "rows": 26087
+    },
+    "long-fast": {
+      "tool": "diamond-fast 0.3.0",
+      "threads": 32,
+      "started": "2027-01-02T02:01:16+08:00",
+      "seconds": 34.101179565,
+      "rss_mib": 2908.625,
+      "rows": 255843
+    },
+    "long-std": {
+      "tool": "CULET experiment 2",
+      "threads": 32,
+      "started": "2027-01-02T02:01:50+08:00",
+      "seconds": 5.589609641,
+      "rss_mib": 1653.72265625,
+      "rows": 252755
+    }
+  },
+  "comparison_20270102_key": "scope: 15177 queries. short: 1152 plant queries. long: 11381 plant queries. fast: diamond-fast default. sensitive: diamond-fast sensitive. std and remote: CULET standard and remote with CULET_ARCH=2.",
+  "scope_accuracy": {
+    "diamond": {
+      "family_tp": 10509,
+      "decoy_queries": 2,
+      "remote_tp": 6719,
+      "different_fold": 12,
+      "decoy_pairs": 2,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.09223575783649378,
+      "remote_auc1": 0.03865530594855158,
+      "remote_top1": 0.2598870056497175,
+      "labeled_precision": 0.9991880292309477
+    },
+    "ultra": {
+      "family_tp": 42495,
+      "remote_tp": 29302,
+      "decoy_queries": 23,
+      "decoy_pairs": 23,
+      "different_fold": 64,
+      "same_fold_unknown": 10,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.32521189478184204,
+      "remote_auc1": 0.14831560341431133,
+      "remote_top1": 0.5975141242937854,
+      "labeled_precision": 0.9987897167659007
+    },
+    "parallax": {
+      "family_tp": 46762,
+      "remote_tp": 32898,
+      "decoy_queries": 0,
+      "different_fold": 49,
+      "same_fold_unknown": 13,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.348278027190098,
+      "remote_auc1": 0.1627100969524941,
+      "remote_top1": 0.6173258003766479,
+      "labeled_precision": 0.9993852638974269,
+      "decoy_pairs": 0
+    },
+    "std": {
+      "family_tp": 10509,
+      "decoy_queries": 2,
+      "remote_tp": 6719,
+      "different_fold": 12,
+      "decoy_pairs": 2,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.09223575783649378,
+      "remote_auc1": 0.03865530594855158,
+      "remote_top1": 0.2598870056497175,
+      "labeled_precision": 0.9991880292309477,
+      "identical": true
+    },
+    "remote": {
+      "family_tp": 38838,
+      "remote_tp": 26481,
+      "decoy_queries": 14,
+      "different_fold": 60,
+      "decoy_pairs": 14,
+      "same_fold_unknown": 8,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.29939848198202446,
+      "remote_auc1": 0.1361556590829029,
+      "remote_top1": 0.576572504708098,
+      "labeled_precision": 0.9988683804076889,
+      "identical": true
+    },
+    "fast": {
+      "family_tp": 21228,
+      "decoy_queries": 1,
+      "remote_tp": 14164,
+      "different_fold": 35,
+      "same_fold_unknown": 6,
+      "decoy_pairs": 1,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.1679631034263264,
+      "remote_auc1": 0.0761746613423176,
+      "remote_top1": 0.4126553672316384,
+      "labeled_precision": 0.9989838545782996
+    },
+    "sensitive": {
+      "family_tp": 26190,
+      "decoy_queries": 1,
+      "remote_tp": 17365,
+      "different_fold": 38,
+      "same_fold_unknown": 8,
+      "decoy_pairs": 1,
+      "queries": 15177,
+      "n_family": 12723,
+      "n_remote": 13275,
+      "family_auc1": 0.20703901158808777,
+      "remote_auc1": 0.0918555954851249,
+      "remote_top1": 0.464030131826742,
+      "labeled_precision": 0.9991053814745149
+    }
+  },
+  "scope_accuracy_key": "diamond, ultra and parallax use archived results. identical for std is relative to DIAMOND default. identical for remote is relative to the earlier three-projection search.",
+  "plant_nonself_pairs": {
+    "short-diamond_fast": {
+      "reference_pairs": 24645,
+      "test_pairs": 24936,
+      "common": 22398,
+      "ref_fraction": 0.9088253195374315,
+      "overlap_queries": 1099,
+      "same_top1": 993,
+      "same_rows": 9,
+      "byte_identical": false
+    },
+    "short-culet": {
+      "reference_pairs": 24645,
+      "test_pairs": 24645,
+      "common": 24645,
+      "ref_fraction": 1.0,
+      "overlap_queries": 1099,
+      "same_top1": 1099,
+      "same_rows": 24645,
+      "byte_identical": true
+    },
+    "short-culet_remote": {
+      "reference_pairs": 24645,
+      "test_pairs": 25336,
+      "common": 23930,
+      "ref_fraction": 0.9709880300263746,
+      "overlap_queries": 1099,
+      "same_top1": 1083,
+      "same_rows": 23337,
+      "byte_identical": false
+    },
+    "long-diamond_fast": {
+      "reference_pairs": 241396,
+      "test_pairs": 244485,
+      "common": 219671,
+      "ref_fraction": 0.9100026512452568,
+      "overlap_queries": 10765,
+      "same_top1": 9684,
+      "same_rows": 71,
+      "byte_identical": false
+    },
+    "long-culet": {
+      "reference_pairs": 241396,
+      "test_pairs": 241396,
+      "common": 241396,
+      "ref_fraction": 1.0,
+      "overlap_queries": 10789,
+      "same_top1": 10789,
+      "same_rows": 241396,
+      "byte_identical": true
+    },
+    "long-culet_remote": {
+      "reference_pairs": 241396,
+      "test_pairs": 246972,
+      "common": 234252,
+      "ref_fraction": 0.9704054748214552,
+      "overlap_queries": 10789,
+      "same_top1": 10658,
+      "same_rows": 228727,
+      "byte_identical": false
+    }
+  },
+  "plant_nonself_pairs_key": "Reference is DIAMOND default. For CULET the short run used experiment 1 and the long run experiment 2. The remote run is compared to standard here only to measure agreement. The raw 12-column reference results are compared without sorting.",
+  "experiment_1_and_preliminary_controls": {
+    "scopeCarch": {
+      "started": "2027-01-02T01:39:01+08:00",
+      "seconds": 0.48405256,
+      "rss_mib": 213.91015625,
+      "rows": 32419,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "1",
+      "CULET_ARCH_STATS": "1"
+    },
+    "scopeFarch": {
+      "started": "2027-01-02T01:39:01+08:00",
+      "seconds": 0.976581785,
+      "rss_mib": 121.85546875,
+      "rows": 80578,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "1",
+      "CULET_ARCH_STATS": "1"
+    },
+    "shortCbase": {
+      "started": "2027-01-02T01:39:02+08:00",
+      "seconds": 1.795120849,
+      "rss_mib": 1852.46875,
+      "rows": 25796,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "0"
+    },
+    "shortCarch": {
+      "started": "2027-01-02T01:39:04+08:00",
+      "seconds": 1.893877643,
+      "rss_mib": 1946.74609375,
+      "rows": 25796,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "1"
+    },
+    "shortFbase": {
+      "started": "2027-01-02T01:39:06+08:00",
+      "seconds": 9.862370787,
+      "rss_mib": 2612.75390625,
+      "rows": 26447,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "0"
+    },
+    "shortFarch": {
+      "started": "2027-01-02T01:39:16+08:00",
+      "seconds": 10.956699899,
+      "rss_mib": 2588.80859375,
+      "rows": 26447,
+      "equal": true,
+      "CULET_ENGINE": "cpu",
+      "CULET_ARCH": "1"
+    }
+  },
+  "controls_key": "C is standard and F is the three-projection remote method. base is the pre-experiment build and arch is experiment 1. Equal means bytewise equal to the prior output for that same mode. SCOPe runs here had counters enabled.",
+  "initial_nonself_overlap": [
+    {
+      "dataset": "algae",
+      "threads": 8,
+      "diamond": 7702,
+      "parallax": 16203,
+      "common": 7565,
+      "diamond_only": 137,
+      "parallax_only": 8638,
+      "same_coordinates": 3373,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "ncbi",
+      "threads": 8,
+      "diamond": 183,
+      "parallax": 364,
+      "common": 159,
+      "diamond_only": 24,
+      "parallax_only": 205,
+      "same_coordinates": 109,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "scope",
+      "threads": 8,
+      "diamond": 17242,
+      "parallax": 79722,
+      "common": 14706,
+      "diamond_only": 2536,
+      "parallax_only": 65016,
+      "same_coordinates": 11028,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "lyrata",
+      "threads": 8,
+      "diamond": 253002,
+      "parallax": 348411,
+      "common": 223591,
+      "diamond_only": 29411,
+      "parallax_only": 124820,
+      "same_coordinates": 126054,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "ath",
+      "threads": 8,
+      "diamond": 228024,
+      "parallax": 323695,
+      "common": 199301,
+      "diamond_only": 28723,
+      "parallax_only": 124394,
+      "same_coordinates": 103401,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "algae",
+      "threads": 32,
+      "diamond": 7701,
+      "parallax": 16203,
+      "common": 7564,
+      "diamond_only": 137,
+      "parallax_only": 8639,
+      "same_coordinates": 3374,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "ncbi",
+      "threads": 32,
+      "diamond": 183,
+      "parallax": 364,
+      "common": 159,
+      "diamond_only": 24,
+      "parallax_only": 205,
+      "same_coordinates": 109,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "scope",
+      "threads": 32,
+      "diamond": 17242,
+      "parallax": 79722,
+      "common": 14706,
+      "diamond_only": 2536,
+      "parallax_only": 65016,
+      "same_coordinates": 11028,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "lyrata",
+      "threads": 32,
+      "diamond": 253004,
+      "parallax": 348411,
+      "common": 223600,
+      "diamond_only": 29404,
+      "parallax_only": 124811,
+      "same_coordinates": 126059,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    },
+    {
+      "dataset": "ath",
+      "threads": 32,
+      "diamond": 228025,
+      "parallax": 323695,
+      "common": 199308,
+      "diamond_only": 28717,
+      "parallax_only": 124387,
+      "same_coordinates": 103407,
+      "duplicate_D": 0,
+      "duplicate_P": 0
+    }
+  ],
+  "cuda_development": {
+    "before": {
+      "description": "Previous CUDA backend",
+      "device": "RTX A5000",
+      "threads": 8,
+      "queries": 15177,
+      "host_peak_rss_mib": 167.84375,
+      "seconds": 4.090565024409443,
+      "rows": 32419,
+      "identical": true,
+      "gpu": [
+        "CULET GPU score jobs=40'246 trace jobs=32'419 sent to wider bins=5'725 bypassed or replayed on CPU=0"
+      ]
+    },
+    "resident": {
+      "description": "Unreleased resident target trial",
+      "device": "RTX A5000",
+      "threads": 8,
+      "queries": 15177,
+      "host_peak_rss_mib": 169.74609375,
+      "seconds": 4.0166428796947,
+      "rows": 32419,
+      "identical": true,
+      "gpu": [
+        "CULET GPU score jobs=40'246 trace jobs=32'419 sent to wider bins=5'725 bypassed or replayed on CPU=0",
+        "CULET GPU blocks=1 reference_bytes=5640634 reused_bytes=16762513 dp_letters_bytes=15270458 waves=11052 requests=40162 combined=9843 max_jobs=77"
+      ]
+    },
+    "v2-auto": {
+      "description": "Unreleased automatic scheduling trial",
+      "device": "RTX A5000",
+      "threads": 8,
+      "queries": 15177,
+      "host_peak_rss_mib": 193.21484375,
+      "seconds": 0.5252796639688313,
+      "rows": 32419,
+      "identical": true,
+      "gpu": [
+        "CULET GPU score jobs=6'245 trace jobs=3'179 sent to wider bins=1'896 bypassed or replayed on CPU=63'241",
+        "CULET GPU blocks=1 reference_bytes=5640634 reused_bytes=3154385 dp_letters_bytes=445770 waves=463 requests=638 combined=133 max_jobs=79"
+      ]
+    },
+    "long-gpu": {
+      "description": "Unreleased GPU seed filter with CPU alignment",
+      "device": "RTX A5000",
+      "threads": 32,
+      "queries": 11381,
+      "host_peak_rss_mib": 15581.23828125,
+      "seconds": 208.60419207299128,
+      "rows": 257948,
+      "identical": true,
+      "gpu": [
+        "CULET GPU score jobs=0 trace jobs=0 sent to wider bins=0 bypassed or replayed on CPU=0",
+        "CULET GPU blocks=0 reference_bytes=0 reused_bytes=0 dp_letters_bytes=0 waves=0 requests=0 combined=0 max_jobs=0",
+        "CULET GPU seed_blocks=2 shapes=6 intervals=1756 splits=3536 emitted=1329079406"
+      ]
+    }
+  },
+  "cuda_key": "SCOPe standard compared to the standard CPU output. Plant remote compared to the CPU remote output. One measurement each. The trial changes were not released. No peak VRAM measurement.",
+  "incomplete_search": {
+    "program": "PARALLAX CPU --fast",
+    "task": "Plant 36 all-against-all",
+    "elapsed_at_stop_s": 757.075402235,
+    "threads": 32,
+    "completed": false,
+    "reason": "Manually stopped. No full timing or accuracy result."
+  }
+}

@@ -19,6 +19,27 @@ Both modes search a protein database using protein queries (`blastp`) or transla
 
 **Migration.** The current `--remote` runs the compact algorithm formerly called `--remote-fast`. Replace the old flag in scripts. The former seven-projection remote implementation has been retired. Scripts that already specified `--remote` will get different results after upgrading. Raw historical tables retain their original labels.
 
+## Benchmarks
+
+On [SCOPe 2.08 ASTRAL40](benchmarks/README.md#remote-homolog-retrieval), CULET's remote search recovered more distant homologs than standard search and took about twice as long. PARALLAX and DIAMOND ultra-sensitive recovered the largest fractions in this comparison. The table shows historical CPU measurements on one Intel Core i9-14900K using eight performance cores, 15,177 queries and 30,354 targets.
+
+| Protein search | Remote AUC1 ↑ | Remote top 1 ↑ | Seconds | Peak RSS (MiB) | Runs |
+|---|---:|---:|---:|---:|---:|
+| DIAMOND default | 0.03866 | 25.99% | 0.510 | 58.1 | 6 |
+| CULET standard | 0.03866 | 25.99% | 0.329 | 72.1 | 5 |
+| CULET `--remote` | 0.13616 | 57.66% | 0.635 | 121.3 | 5 |
+| diamond-fast default | 0.07617 | 41.27% | 2.174 | 378.3 | 1 |
+| diamond-fast sensitive | 0.09186 | 46.40% | 5.665 | 671.0 | 1 |
+| DIAMOND sensitive | 0.11639 | 53.27% | 2.314 | 61.7 | 1 |
+| DIAMOND ultra-sensitive | 0.14832 | 59.75% | 7.370 | 332.4 | 3 |
+| PARALLAX CPU fast | 0.16271 | 61.73% | 6.570 | 676.6 | 3 |
+
+Remote AUC1 measures the fraction of distant homologs found before the first false hit, averaged over 13,275 eligible queries. Time and memory are medians where repeated. The same library was used during development.
+
+The [36-species all-against-all test](benchmarks/README.md#whole-library-protein-search) used 32 threads and 1,458,593 proteins. An earlier CULET standard build took 387.07 and 388.76 seconds, compared with 569.12 seconds for DIAMOND in the same series. The output matched byte for byte across 32,396,835 rows. The two later opt-in experiments took 518.91 and 396.63 seconds. These timings belong to specific revisions.
+
+[Time versus remote AUC1 plot](benchmarks/README.md#remote-homolog-retrieval) · [Plant query batches and memory use](benchmarks/README.md#plant-query-batches) · [Five datasets at 8 and 32 threads](benchmarks/README.md#five-datasets-at-two-thread-counts) · [Methods, controls and limitations](benchmarks/README.md)
+
 ## Build and test
 
 Use CMake 3.16 or later, a C++17-capable compiler, threads, SQLite3 and zlib development files. CPU builds do not require CUDA, model weights or Python. Python 3 is needed only for the optional validation scripts below.
