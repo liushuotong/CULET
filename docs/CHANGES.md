@@ -1,5 +1,7 @@
 # Changes from DIAMOND 2.2.8
 
+This inventory describes the release snapshot at [5d73d5f](https://github.com/liushuotong/CULET/tree/5d73d5f38135627b5d146e08ca69724dfe301cfd). The [architecture experiment record](ARCHITECTURE.md) describes subsequent local changes and links the separate file inventory.
+
 CULET contributors modified the [upstream source](https://github.com/bbuchfink/diamond/tree/v2.2.8) on 2027-01-01 and 2027-01-02 (UTC+8). See [NOTICE.md](../NOTICE.md). The reference tarball was checked against all 600 files in the extracted original. The source archive digest is in [sources.json](../sources.json).
 
 The upstream src directory contains 587 files. Of these, 534 are byte-identical and 53 changed. Another 20 were added and none removed, for 607 total. The changes under src contain 4,803 inserted and 349 removed lines by Git numstat. This includes tests and comments. The build file is listed separately. [Bilingual TSV](source-changes.tsv).

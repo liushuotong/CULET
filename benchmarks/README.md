@@ -1,5 +1,7 @@
 # CPU benchmark record
 
+The tables below describe earlier builds. See the [subsequent architecture experiments](../docs/ARCHITECTURE.md) for the two opt-in implementations, including slower runs.
+
 These are development measurements on one Ubuntu 24.04 x86-64 host, Intel Core i9-14900K, GCC 13.3.0. Times are elapsed seconds for separate processes with prebuilt databases unless specified. RSS is peak resident memory. All tables are CPU-only. The archived observations date to January 1, 2027 (UTC+8). For the January 2 consolidation, we compared the outputs of the renamed remote algorithm with saved compact-mode files. We did not rerun the full all-against-all job.
 
 ## Version key

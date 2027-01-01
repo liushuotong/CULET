@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "Cite CULET for this software fork and the original DIAMOND paper for its underlying alignment algorithms."
+message: "Please cite the DIAMOND paper and identify the CULET version used in your analysis."
 title: "CULET"
 type: software
+repository-code: "https://github.com/liushuotong/CULET"
 version: "0.1-dev"
 authors:
   - name: "CULET contributors"

@@ -1,7 +1,9 @@
 {
   "project": "CULET",
   "version": "0.1-dev",
-  "implementation": "independent fork",
+  "implementation": "modified version of DIAMOND",
+  "repository": "https://github.com/liushuotong/CULET",
+  "architecture_experiments": "docs/ARCHITECTURE.md",
   "reference": {
     "repository": "https://github.com/bbuchfink/diamond",
     "tag": "v2.2.8",
@@ -63,6 +65,7 @@
     "tested_build": "Historical CPU400 build on 2027-01-01, before the remote mode consolidation"
   },
   "validation": {
+    "revision": "5d73d5f38135627b5d146e08ca69724dfe301cfd",
     "platform": "Ubuntu 24.04.2 x86_64, GCC 13.3.0, i9-14900K",
     "cpu_ctest_passed": 42,
     "smoke_passed": 34,

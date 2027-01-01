@@ -1,10 +1,16 @@
 # CULET
 
-**An independent fork of [DIAMOND 2.2.8](https://github.com/bbuchfink/diamond/tree/v2.2.8), build 188.** CULET contributors modified the code on 2027-01-01 and 2027-01-02. The program is distributed under [GPL-3.0-or-later](LICENSE). See the [modification and attribution notice](NOTICE.md) and the [upstream trademark terms](TRADEMARKS).
+[中文说明](README.zh-CN.md) · [Command reference](docs/CLI.md) · [Source changes](docs/CHANGES.md) · [Benchmarks](benchmarks/README.md)
 
-[中文说明](README.zh-CN.md) · [Command reference](docs/CLI.md) · [Source changes](docs/CHANGES.md) · [Benchmark results](benchmarks/README.md)
+CULET is an experimental version of [DIAMOND 2.2.8](https://github.com/bbuchfink/diamond/tree/v2.2.8) for protein sequence search. We are exploring how to reduce repeated work on CPUs and how to find distant homologs that a standard search may miss.
 
-CULET searches a protein database with protein queries (blastp) or translated nucleotide queries (blastx). The CPU implementation reuses seed work, reduces alignment overhead and offers two search modes. This is a development release. The CPU build was tested on Linux x86-64. The optional CUDA implementation remains unvalidated.
+We thank the DIAMOND authors and contributors for the search engine that makes this work possible. The CPU implementation of [PARALLAX](https://github.com/openevidence/parallax) also informed the design of the optional remote search.
+
+This is a development snapshot. Please check results on your own data before adopting it in a research workflow. Reports of unexpected hits, missing matches or performance regressions are welcome.
+
+## Search modes
+
+Both modes search a protein database using protein queries (`blastp`) or translated nucleotide queries (`blastx`).
 
 | Mode | How to use it | When to choose it |
 |---|---|---|
@@ -44,12 +50,16 @@ For a quick example with bundled inputs, run this from the repository root.
 
 The genetic code in this example is specific to the mitochondrial fixture. For normal searches choose the code appropriate to the query. Query coordinates for blastx use the source nucleotide sequence.
 
-## What has been verified
+## Validation and limitations
 
-The January 2 Linux CPU build passed 42 CTest cases and [34 small end-to-end checks](docs/validation/smoke.json). On the 15,177-query SCOPe test, standard blastp matched the archived DIAMOND default TSV byte for byte. The consolidated remote search matched the archived compact-search TSV. These tests cover particular data and settings. Keep database order, input order, block layout, thread count and scoring options fixed when checking compatibility.
+The default build runs on the CPU. Two [optional architecture experiments](docs/ARCHITECTURE.md) are disabled by default. The experiments gave mixed results, including slower runs on the full plant dataset. CUDA validation of the current revision is incomplete.
+
+The [pre-experiment CPU build](https://github.com/liushuotong/CULET/tree/5d73d5f38135627b5d146e08ca69724dfe301cfd) passed 42 CTest cases and [34 small end-to-end checks](docs/validation/smoke.json). On the 15,177-query SCOPe test, standard blastp matched the archived DIAMOND default TSV byte for byte. The consolidated remote search matched the archived compact-search TSV. These tests cover particular data and settings. Keep database order, input order, block layout, thread count and scoring options fixed when checking compatibility.
 
 The [performance report](benchmarks/README.md) labels historical versions, includes negative results and separates timing from classification accuracy. The large-plant and structural benchmarks used blastp. Translated remote searches have functional checks only. See the [known differences](docs/CLI.md#known-differences) before replacing a pipeline.
 
 ## Attribution
 
-Please cite the original [DIAMOND paper](https://doi.org/10.1038/s41592-021-01101-x) for the underlying algorithms and identify this fork and its revision when reporting CULET results. [CITATION.cff](CITATION.cff) distinguishes the fork from the upstream publication. [Source metadata](sources.json) identifies the upstream distribution and the PARALLAX CPU design reference. Original notices and the [PARALLAX MIT license](third_party/parallax/LICENSE) are included.
+If you use CULET, please cite the [DIAMOND paper](https://doi.org/10.1038/s41592-021-01101-x) and record the CULET revision and search options. See [citation metadata](CITATION.cff) and [source provenance](sources.json).
+
+CULET contributors modified DIAMOND 2.2.8, build 188, on January 1 and 2, 2027 (UTC+8). This project is maintained separately from upstream and distributed under [GPL-3.0-or-later](LICENSE). See the [modification notice](NOTICE.md), [upstream trademark terms](TRADEMARKS) and [PARALLAX MIT license](third_party/parallax/LICENSE).

@@ -1,6 +1,8 @@
 # CULET modification and attribution notice
 
-**CULET is an independent, modified fork of [DIAMOND](https://github.com/bbuchfink/diamond).** The official project is maintained separately. CULET contributors modified the [2.2.8 source, build 188](https://github.com/bbuchfink/diamond/tree/v2.2.8) on 2027-01-01 and 2027-01-02 (UTC+8). The original authors have not been represented as maintainers of these changes.
+On 2027-01-02 (UTC+8), CULET contributors added experimental hit storage, candidate filtering, chaining, alignment and test paths in this development version. See the [architecture record](docs/ARCHITECTURE.md) for the implementation and verification scope.
+
+CULET is a modified version of [DIAMOND](https://github.com/bbuchfink/diamond). The official project is maintained separately. CULET contributors modified the [2.2.8 source, build 188](https://github.com/bbuchfink/diamond/tree/v2.2.8) on 2027-01-01 and 2027-01-02 (UTC+8). The original authors have not been represented as maintainers of these changes.
 
 The combined program is distributed under the GNU General Public License, version 3 or, at your option, any later version. See the full [license](LICENSE), [upstream trademark notice](TRADEMARKS) and [upstream README](UPSTREAM-DIAMOND.md). Original copyright, license and warranty notices remain in the source files. There is no warranty to the extent permitted by applicable law.
 

@@ -1,6 +1,12 @@
 # CULET 中文说明
 
-CULET 是由 [DIAMOND 2.2.8，build 188](https://github.com/bbuchfink/diamond/tree/v2.2.8) 修改而来的独立分支。CULET 贡献者于 2027 年 1 月 1 日和 2 日修改。按 [GPL-3.0-or-later](LICENSE) 分发。原作者、第三方许可和修改内容见[声明](NOTICE.md)及[逐文件清单](docs/CHANGES.md)。
+[English](README.md) · [参数手册](docs/CLI.md) · [源码修改清单](docs/CHANGES.md) · [基准结果](benchmarks/README.md)
+
+CULET 是基于 [DIAMOND 2.2.8](https://github.com/bbuchfink/diamond/tree/v2.2.8) 的实验性蛋白质序列搜索工具。我们想试着减少 CPU 上的重复计算，也想看看常规搜索遗漏的远缘同源序列能找回多少。
+
+感谢 DIAMOND 作者和贡献者提供搜索引擎。远缘模式的设计也参考了 [PARALLAX](https://github.com/openevidence/parallax) 的 CPU 实现。
+
+项目仍在开发中。用于正式分析前，建议先用自己的数据核对结果。遇到漏检、异常命中或运行变慢，欢迎反馈。
 
 ## 两种搜索模式
 
@@ -38,6 +44,12 @@ python3 tools/smoke.py --culet build/culet
 
 ## 验证范围
 
-本次 Linux CPU 版通过 42 项 CTest 和 34 项小规模功能检查。SCOPe 上常规输出与原版默认一致，远缘输出与旧快档一致。blastx 远缘模式检查了六个阅读框、正反链、移码和长读长选项。尚未评估其在真实核酸大样本上的灵敏度与速度。GPU 路径未验证。
+默认使用 CPU，两套[架构实验](docs/ARCHITECTURE.md)均需手动开启。在 36 物种全库测试中，两版的常规搜索输出都与 DIAMOND 逐字节一致，用时均长于早期 CULET 版本。
+
+实验前的 Linux CPU 版通过 42 项 CTest 和 34 项小规模功能检查。SCOPe 上常规输出与原版默认一致，远缘输出与旧快档一致。blastx 远缘模式检查了六个阅读框、正反链、移码和长读长选项。尚未评估其在真实核酸大样本上的灵敏度与速度。当前版本的 GPU 验证尚未完成。
 
 [基准结果及限制](benchmarks/README.md) · [全部参数](docs/cli/options.tsv) · [输出字段](docs/cli/fields.tsv) · [验证记录](docs/validation/results.json)
+
+## 来源与引用
+
+使用 CULET 时，请引用 [DIAMOND 原始论文](https://doi.org/10.1038/s41592-021-01101-x)，并记录所用版本和参数。CULET 贡献者于 2027 年 1 月 1 日和 2 日修改了 DIAMOND 2.2.8 build 188，项目按 [GPL-3.0-or-later](LICENSE) 分发。详见[修改与署名声明](NOTICE.md)、[上游商标条款](TRADEMARKS)及 [PARALLAX 许可](third_party/parallax/LICENSE)。
